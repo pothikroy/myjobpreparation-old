@@ -41,6 +41,21 @@ def expand(read, s):
     return re.sub(r'\\input\{([^}]+)\}', lambda m: ''.join('\\PIC{' + x + '}' for x in picmacros(read(m.group(1)))) if m.group(1).startswith('figures/') and picmacros(read(m.group(1))) else '\\FIG ' if 'maplib' in m.group(1) or m.group(1).startswith('figures/') else expand(read, read(m.group(1))), s)
 
 
+SYM = {'to': '→', 'rightarrow': '→', 'Rightarrow': '⇒', 'leftrightarrow': '↔', 'leftarrow': '←', 'iff': '⇔', 'times': '×', 'cdot': '·', 'div': '÷', 'pm': '±', 'circ': '°', 'approx': '≈', 'le': '≤', 'leq': '≤', 'ge': '≥', 'geq': '≥',
+       'ne': '≠', 'neq': '≠', 'equiv': '≡', 'angle': '∠', 'triangle': '△', 'infty': '∞', 'cup': '∪', 'cap': '∩', 'dots': '…', 'ldots': '…', 'cdots': '…', 'sum': 'Σ', 'pi': 'π', 'theta': 'θ', 'alpha': 'α', 'beta': 'β', 'gamma': 'γ',
+       'sigma': 'σ', 'omega': 'ω', 'Omega': 'Ω', 'Delta': 'Δ', 'phi': 'φ', 'lambda': 'λ', 'mu': 'μ', 'mid': '|', 'diamond': '◇', 'therefore': '∴', 'checkmark': '✓', 'perp': '⊥', 'parallel': '∥', 'in': '∈'}
+WORDS = {'sin', 'cos', 'tan', 'cot', 'sec', 'log', 'ln', 'lim', 'max', 'min', 'cosec', 'gcd'}
+
+
+def readable(t):
+    """formulas as plain symbols, for search results"""
+    for _ in range(4):
+        t = re.sub(r'\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}', r'\1/\2', t); t = re.sub(r'\\[dt]?frac\s*(\w)\s*(\w)', r'\1/\2', t); t = re.sub(r'\\sqrt\s*\{([^{}]*)\}', r'√(\1)', t)
+        t = re.sub(r'\\(?:text|mathrm|textbf|mathbf|mathbb|bar|dot|overline|operatorname|textsf|vec|hat)\s*\{([^{}]*)\}', r'\1', t); t = re.sub(r'\\(?:begin|end|tag)\{[^{}]*\}(?:\{[^{}]*\})?', ' ', t); t = re.sub(r'([\^_])\{([^{}]*)\}', r'\1\2', t)
+    t = t.replace('^\\circ', '°'); t = re.sub(r'\\([A-Za-z]+) ?', lambda m: SYM.get(m.group(1)) or (m.group(1) + ' ' if m.group(1) in WORDS else ' '), t)
+    return re.sub(r'\s+', ' ', re.sub(r'\\[,;:! \\]', ' ', t).replace('\\%', '%').replace('\\', '').replace('{', '').replace('}', '')).strip()
+
+
 def rawcounts(src, pics=()):
     """counts straight from the LaTeX text, independent of the converter's own bookkeeping"""
     src = re.sub(r'\\(?:re|provide)?newcommand\*?\{?\\\w+\}?[^\n]*', '', src); c = lambda p: len(re.findall(p, src))
@@ -207,11 +222,13 @@ def write(chapters, out, figs, errors):
                     z = figures.size(os.path.join(out, 'fig', m.group(1) + '.svg')); return f'src="content/fig/{m.group(1)}.svg"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
                 s['html'] = re.sub(r'data-fig="(f[0-9a-f]+)"', img, s['html'])
                 if 'id' not in s: c['intro'] = s['html']
+            def pics(x): return re.sub(r'data-fig="(f[0-9a-f]+)"', img, x) if isinstance(x, str) else [pics(y) for y in x] if isinstance(x, list) else {k: pics(y) for k, y in x.items()} if isinstance(x, dict) else x
+            c['q'] = pics(c['q']); cards = pics(cards)
             dump(f'{out}/v{v}/{f}.json', c); dump(f'{out}/v{v}/{f}.cards.json', cards)
             if not parts or parts[-1]['p'] != c['part']: parts.append({'p': c['part'], 't': c['pt'], 'ch': []})
             parts[-1]['ch'].append({'id': c['id'], 'n': c['n'], 't': c['t'], 'nq': sum(q['k'] != 'mt' or 'test' not in q for q in c['q']), 'nc': len(cards), 'nw': sum(len(s.get('w', [])) for s in c['sec']),
                 'sec': [{k: s[k] for k in ('id', 'n', 't', 'x', 'h', 'w') if k in s} for s in c['sec']], 'tests': [{k: t[k] for k in ('id', 't', 'm', 'd', 'min', 'neg', 'x')} | {'n': len(t['q'])} for t in c['tests']]})
-            search += [[c['id'], s['id'], plain(s['t']), plain(re.sub(r'<h5>.*?</h5>', ' ', s['html']))] for s in c['sec']]
+            search += [[c['id'], s['id'], plain(s['t']), readable(plain(re.sub(r'<h5>.*?</h5>', ' ', s['html'])))] for s in c['sec']]
         dump(f'{out}/search/v{v}.json', search); vols.append({'v': v, 't': t, 'en': en, 'c': col, 'parts': parts})
     dump(f'{out}/index.json', {'built': time.strftime('%Y-%m-%d'), 'vols': vols, 'stale': [e.split(' ')[0] for e in errors]})
     keep = {f'{c["id"].split("/")[1]}' for c, _ in chapters}

@@ -82,6 +82,8 @@ function search(entries,query,limit=60){
   for(const w of words){const i=t.includes(w),j=b.indexOf(w);if(!i&&j<0){ok=false;break}s+=i?12:0;if(j>=0){s+=2;let n=0,p=j;while(p>=0&&n<8){n++;p=b.indexOf(w,p+w.length)}s+=n*.5}}
   if(!ok)continue;if(words.length>1){if(t.includes(phrase))s+=20;else if(b.includes(phrase))s+=10}s+=(e.boost||0);hits.push({e,s})}
  return hits.sort((a,b)=>b.s-a.s).slice(0,limit).map(h=>h.e)}
+/* a shorter paper keeps the real proportions and adds up exactly */
+function shares(ns,k){const w=ns.map(n=>n*k),r=w.map(Math.floor);let left=Math.round(w.reduce((a,b)=>a+b,0))-r.reduce((a,b)=>a+b,0);for(const[,i]of w.map((x,i)=>[x-r[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1])){if(left--<=0)break;r[i]++}return r}
 function snippet(text,query,span=150){
  const f=fold(text);const w=fold(query).split(/\s+/).filter(Boolean);let i=f.indexOf(w.join(' '));if(i<0)i=Math.max(0,f.indexOf(w[0]||''));const a=Math.max(0,i-span/3|0);
  const s=text.slice(a,a+span);return(a?'…':'')+s+(a+span<text.length?'…':'')}
@@ -115,4 +117,4 @@ function sayMath(x,lang='bn'){
   .replace(/\\(?:left|right|quad|qquad|,|;|!|:| )/g,' ').replace(/\\([A-Za-z]+)/g,' $1 ').replace(/[{}_\\$]/g,' ').replace(/\s+/g,' ').trim()}
 /* the row to store after an answer: continues the schedule of an older record without copying its counts */
 function next(own,merged,ok,now=Date.now()){const r=own?[...own]:blank();if(!r[A]&&merged)for(const i of[BOX,DUE,LAST,RIGHT])r[i]=merged[i];return answer(r,ok,now)}
-return{next,DAY,STEPS,today,blank,answer,isDue,isWrong,mastered,right,scorable,mark,decodeRow,legacyRows,overlay,fold,search,snippet,runs,sentences,sayMath,A,C,BOX,DUE,LAST,RIGHT,MARK}});
+return{next,DAY,STEPS,today,blank,answer,isDue,isWrong,mastered,right,scorable,mark,decodeRow,legacyRows,overlay,fold,search,snippet,shares,runs,sentences,sayMath,A,C,BOX,DUE,LAST,RIGHT,MARK}});

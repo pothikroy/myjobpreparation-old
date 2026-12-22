@@ -80,10 +80,10 @@ function shine(b,s,e){clear();b.el.classList.add('saying');const r=rangeOf(b,s,e
 function clear(){document.querySelectorAll('.saying').forEach(e=>e.classList.remove('saying','saying-all'));CSS.highlights?.delete('say')}
 async function listen(from){
  if(!synth||!window.SpeechSynthesisUtterance){L.toast('এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome বা Edge ব্যবহার করুন।');return}
- stop();await pick();const root=$('#reader .page');if(!root)return;const blocks=collect(root);let i=0;
+ stop();await pick();const root=$('#reader .page');if(!root||!cur)return;const blocks=collect(root);let i=0;
  if(from){const s=typeof from==='string'?document.getElementById(from):from;i=blocks.findIndex(b=>b.el===s||s.contains(b.el)||s.compareDocumentPosition(b.el)&4)}
  st={blocks,i:Math.max(0,i),j:0,on:true,tok:0,miss:!V.bn};panel();
- if(!V.bn){if(!V.en){how();st=null;panel();return}if(!L.S.pref('nobn')){how();L.S.pref('nobn',1)}L.toast('বাংলা কণ্ঠ নেই; শুধু ইংরেজি অংশ পড়া হচ্ছে।')}
+ if(!V.bn){if(!V.en||cur.c.v!==2){how();st=null;panel();return}L.toast('বাংলা কণ্ঠ নেই; শুধু ইংরেজি অংশ পড়া হচ্ছে।')}
  say()}
 function how(){$('#info-body').innerHTML=HOW;$('#info').showModal()}
 function say(){
