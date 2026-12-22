@@ -45,6 +45,7 @@ function noteView(k){const n=L.S.get('notes')[k];return n?`<p class="pre">${L.es
 function enhance(root){
  for(const e of root.querySelectorAll('.banknote'))e.textContent=(cur.c.v===2?'Codes: ':'সংক্ষেপ: ')+(L.LEGEND[e.dataset.bn]||'');
  for(const e of root.querySelectorAll('.q[data-q]')){const q=cur.q.get(e.dataset.q);if(q)Quiz.card(e,q,{inline:true})}
+ for(const e of root.querySelectorAll('.fig img'))e.style.width=Math.round(e.getAttribute('width')*1.45)+'px';
  for(const e of root.querySelectorAll('.xv,.xr'))if(e.getAttribute('href')?.startsWith('#/'))e.title='এই পাঠে যান';
  for(const e of root.querySelectorAll('.tw')){e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label','সারণি')}
  for(const h of root.querySelectorAll('h3.wr')){const s=h.closest('.sec').id,k=`w:${cur.id}/${s}/${h.id}`;const b=document.createElement('button');b.className='btn ghost draft-b';b.dataset.act='draft';b.dataset.k=k;b.innerHTML=L.ic('pen')+(L.S.get('notes')[k]?'আমার খসড়া':'আগে নিজে লিখুন');h.after(b)}

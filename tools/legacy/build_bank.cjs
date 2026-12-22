@@ -106,9 +106,9 @@ for(const[c,l]of Object.entries(cards)){fs.mkdirSync(path.dirname(path.join(OUT,
 fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(bi));fs.writeFileSync(path.join(OUT,'alias.json'),JSON.stringify(alias));
 fs.writeFileSync(path.join(__dirname,'report.json'),JSON.stringify({collected:all.length,skipped:skip,inBooks:dupBook,duplicatesBetweenTools:dupTools,added:Object.values(out).flat().length,noKey,guessedKey:guess,disputedKey:disp,tools:stat,errorRate:rate,cards:Object.values(cards).flat().length,chapters:bi,conflicts},null,1));
 console.log({inBooks:dupBook,dupTools,added:Object.values(out).flat().length,noKey,guess,disp,cards:Object.values(cards).flat().length,bookConflicts:conflicts.filter(c=>c.type=='book-vs-tool').length});
-// question or card id -> chapter, so revision can find an item without loading every chapter
+// question or card id -> chapter (questions without a key are left out), so revision can find an item without loading every chapter
 {const ix=JSON.parse(fs.readFileSync(path.join(OUT,'..','index.json'))),map={};
 for(const v of ix.vols)for(const p of v.parts)for(const c of p.ch){const rd=f=>{try{return JSON.parse(fs.readFileSync(f))}catch(_){return null}};
  const d=rd(path.join(OUT,'..','v'+c.id+'.json')),k=rd(path.join(OUT,'..','v'+c.id+'.cards.json'))||[],b=rd(path.join(OUT,c.id+'.json'))||[],bc=rd(path.join(OUT,c.id+'.cards.json'))||[];
- map[c.id]=[d.q.map(q=>q.id).join(' '),b.map(q=>q.id).join(' '),[...k,...bc].map(q=>q.id).join(' ')]}
+ map[c.id]=[d.q.map(q=>q.id).join(' '),b.filter(q=>q.u!==3).map(q=>q.id).join(' '),[...k,...bc].map(q=>q.id).join(' ')]}
 fs.writeFileSync(path.join(OUT,'..','qindex.json'),JSON.stringify(map))}
