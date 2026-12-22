@@ -549,8 +549,14 @@ class Converter:
             t = body[z:marks[k + 1][0] if k + 1 < len(marks) else len(body)]; o, j = self.opt(t, 0) if t.lstrip(' ').startswith('[') else (None, 0); r.append((o, t[j:]))
         return r
 
+    def figdeps(self, src):
+        """text of the shared files a picture is drawn from, so a corrected map or clock is drawn again"""
+        t = ''.join(self.read(m) for m in re.findall(r'\\input\{([^}]+)\}', src))
+        lib = self.read('../common/jpfigures.sty'); own = re.findall(r'\\(?:newcommand|NewDocumentCommand|newenvironment|tikzset|def)\*?\s*\{?\\?([A-Za-z]{4,})', lib)
+        return t + (lib if any(re.search(r'[\\{]' + n + r'(?![A-Za-z])', src + self.figdefs) for n in own) else '')
+
     def figure(self, src, b):
-        self.count('figure'); fid = 'f' + hashlib.sha1((src + self.figdefs).encode()).hexdigest()[:11]
+        self.count('figure'); fid = 'f' + hashlib.sha1((src + self.figdefs + self.figdeps(src)).encode()).hexdigest()[:11]
         where = self.subh or (plain(self.cur['t']) if self.cur else self.chapter or '')
         self.figs[fid] = {'src': src, 'defs': self.figdefs, 'vol': self.vol, 'alt': where}
         b.block(f'<figure class="fig"><img data-fig="{fid}" alt="চিত্র: {html.escape(where)}" loading="lazy"></figure>')

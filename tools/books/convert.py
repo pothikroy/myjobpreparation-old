@@ -103,7 +103,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--books', default='D:/Book Generation/books'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--no-figures', action='store_true'); ap.add_argument('--out', default=OUT)
     a = ap.parse_args(); t0 = time.time(); out = a.out; snap = snapshot(a.books); errors = []; warns = []; figs = {}; chapters = []; total = collections.Counter(); gone = []; allids = set()
     for v in VOLS:
-        read = lambda n, v=v: open(os.path.join(snap, f'vol{v}', n + ('' if n.endswith('.tex') else '.tex')), encoding='utf8').read()
+        read = lambda n, v=v: open(os.path.join(snap, f'vol{v}', n + ('' if n.endswith(('.tex', '.sty')) else '.tex')), encoding='utf8').read()
         base = Converter(v, read); mt = strip_comments(read('main'))
         picfiles = [read(x) for x in re.findall(r'\\input\{(figures/[^}]+)\}', mt)]; base.pics |= {x for t in picfiles for x in picmacros(t)}
         for t in [mt] + [strip_comments(t) for t in picfiles] + [strip_comments(open(f, encoding='utf8').read()) for f in glob.glob(f'{snap}/vol{v}/*.sty')]:
