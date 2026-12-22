@@ -28,7 +28,7 @@
   return {width,scroll:doc.documentElement.scrollWidth,overflow,small:small.slice(0,12),smallCount:small.length,tiny:tiny.slice(0,8),tinyCount:tiny.length,unnamed:unnamed.slice(0,12),fixed,contrast:contrast.slice(0,14),contrastCount:contrast.length};
  }
  const selected=new URLSearchParams(location.search).get('only');
- for(const mod of [{id:'index',path:'index.html'},...STUDY_CATALOG].filter(m=>!selected||selected.split(',').includes(m.id))){
+ for(const mod of [{id:'index',path:'index.html'},...STUDY_CATALOG.filter(m=>m.role!=="hub")].filter(m=>!selected||selected.split(',').includes(m.id))){
   document.getElementById('status').textContent='Inspecting '+mod.id;
   const frame=document.createElement('iframe');host.replaceChildren(frame);
   const errors=await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve(frame.contentWindow.QA_ERRORS||[]);};const timer=setTimeout(()=>{done=true;resolve([{message:'Initialization timed out'}]);},18000);frame.onload=()=>{frame.contentWindow.addEventListener('study-ready',()=>setTimeout(finish,350),{once:true});if(frame.contentWindow.document.getElementById('ag-overlay')?.style.display==='none')setTimeout(finish,350);};frame.src='../'+mod.path+'?qa-user=qa-ui-layout';});

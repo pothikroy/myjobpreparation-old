@@ -227,3 +227,44 @@ working against the same hooks.
   the supplied signature video: red is when the pen reached a pixel, green is
   ink coverage. It waits for study-ready, pauses off-screen and honours
   prefers-reduced-motion.
+
+## Five-book library (22 December 2026)
+
+`learn.html` (module `books-hub`, code in `library/`) is the main study page. Its text comes
+from the LaTeX books, which live outside this repository. `CONTENT_INVENTORY.md` records what
+each older tool holds and where it went.
+
+### Rebuild after the books change
+
+Run in this order from the repository root (Python with PyMuPDF, Node, TeX Live and pdftocairo):
+
+1. `python tools/books/convert.py --books "<books folder>"`: chapters, model tests, figures and search
+   text into `content/`. It stops and writes nothing if it meets an unknown command or if its counts
+   differ from the LaTeX source. New figures wait for the shared LaTeX lock; `--no-figures` skips them
+   and lists what is missing.
+2. `node tools/legacy/build_bank.cjs`: questions and cards of the older tools, minus those already in the books.
+3. `python tools/books/media.py`: covers and finished animation clips.
+4. `node tools/legacy/inventory.cjs`: rewrites `CONTENT_INVENTORY.md`.
+5. `node --test tests/*.test.cjs`
+
+Question, section and card IDs survive edits: the converter matches new text to the previous
+`content/` files. So never delete `content/` before a rebuild, or saved progress loses its questions.
+The books' "how to use" page (`common/howto.tex`) describes the printed book and is not converted.
+`library/syllabus.json` (BCS preliminary lines to sections) and `library/resources.json` (checked links)
+are edited by hand; the tests check that every reference still exists.
+
+### Records
+
+- Keys start with `jp_lib_`. Rows are `[attempts, correct, box, dueDay, lastDay, lastRight, bookmark]`
+  with days counted in Dhaka time. Review gaps are 1, 3, 7, 16, 35 and 70 days.
+- Older tools' records are never rewritten or copied. The library reads them through
+  `content/bank/alias.json` and shows them on the matching question.
+- `books-hub` may split its cloud document into parts, as `gre-big-book` does. No Firestore rule changed.
+
+### Limits
+
+- Sign-in needs the network, so the page cannot be opened from scratch offline. Once open it keeps
+  working, and a volume can be saved ahead.
+- Bangla read-aloud needs a Bangla voice on the device. Without one the page says so and explains how to add it.
+- Some browser checks fail in a hidden browser tab, also on the version before this change: four in
+  `navigation-account.html` and the scan rendering in `gre-book.html`.

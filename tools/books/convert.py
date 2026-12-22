@@ -47,6 +47,9 @@ SYM = {'to': '→', 'rightarrow': '→', 'Rightarrow': '⇒', 'leftrightarrow': 
 WORDS = {'sin', 'cos', 'tan', 'cot', 'sec', 'log', 'ln', 'lim', 'max', 'min', 'cosec', 'gcd'}
 
 
+TESTEXAM = {'bcs': 'BCS', 'bbad': 'BB', 'so': 'BANK', 'nsi': 'NSI', 'iba': 'IBA', 'sr': 'SR', 'petro': 'PETRO', 'bcic': 'BCIC'}
+
+
 def readable(t):
     """formulas as plain symbols, for search results"""
     for _ in range(4):
@@ -163,7 +166,9 @@ def build(c, v, f, cid, part, pt, outdir, gone, allids):
         t = {**t, 'q': [q['id'] for q in t['q']]}; src = os.path.basename(t.pop('src') or f); t['id'] = src
         z = (t['m'] + ' ' + t['d']).translate(EN); m1 = re.search(r'(\d+)\s*মিনিট', z); m2 = re.search(r'(\d+)\s*ঘণ্টা', z); neg = re.search(r'প্রতি ভুলে\s*[−-]\s*([\d.]+)', z)
         t['min'] = int(m1.group(1)) if m1 else int(m2.group(1)) * 60; t['neg'] = float(neg.group(1)) if neg else 0
-        t['x'] = {'bcs': 'BCS', 'bbad': 'BB', 'so': 'BANK', 'nsi': 'NSI', 'iba': 'IBA'}[re.match('[a-z]+', src).group(0)]; tests.append(t)
+        t['x'] = TESTEXAM.get(re.match('[a-z]+', src).group(0))
+        if not t['x']: raise ConvertError('model test file with an unknown exam: ' + src)
+        tests.append(t)
         for q in qs:
             if q['id'] in t['q']: q['x'] = [t['x']]
     for q in c.cards: q['sec'] = secs[q['sec'] - 1]['id'] if q['sec'] else ''

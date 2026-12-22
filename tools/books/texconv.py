@@ -286,6 +286,7 @@ class Converter:
             return i
         if name == 'hrule': i += re.match(r'\s*(?:(?:height|width|depth)\s*-?[.\d]+\s*(?:pt|em|ex|mm|cm)\s*)*', s[i:]).end(); return i
         if name == 'raisebox': _, i = self.arg(s, i); a, i = self.arg(s, i); b.add(self.inline(a)); return i
+        if name == 'makebox': _, i = self.opt(s, i); _, i = self.opt(s, i); a, i = self.arg(s, i); b.add(self.inline(a) + ' '); return i
         if name == 'scalebox': _, i = self.arg(s, i); _, i = self.opt(s, i); a, i = self.arg(s, i); b.add(self.inline(a)); return i
         if name == 'centerline': a, i = self.arg(s, i); b.block('<p class="ctr">' + self.inline(a) + '</p>'); return i
         if name in ('newcommand', 'renewcommand', 'providecommand'):
