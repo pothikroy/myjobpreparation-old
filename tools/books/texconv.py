@@ -33,7 +33,7 @@ WRAP = {'textbf': 'b', 'emph': 'em', 'textit': 'i', 'underline': 'u', 'textsubsc
 SPANS = {'textsc': 'sc', 'mirW': 'mir', 'watW': 'wat', 'rotW': 'rot', 'flipL': 'mir', 'vflipL': 'wat', 'optW': 'opt-w', 'fbox': 'fbox',
          'reflectbox': 'mir', 'asof': 'asof'}
 PASS = {'jplat', 'jpsym', 'mbox', 'textsf', 'textrm', 'textnormal', 'hbox', 'text'}
-NATIVE = {'bhab', 'bpart', 'sar', 'spk', 'rchead', 'tr', 'uda', 'sol', 'ans', 'vq', 'tk', 'pc', 'mirW', 'watW', 'rotW', 'flipL', 'vflipL', 'flipEach',
+NATIVE = {'drill', 'bhab', 'bpart', 'sar', 'spk', 'rchead', 'tr', 'uda', 'sol', 'ans', 'vq', 'tk', 'pc', 'mirW', 'watW', 'rotW', 'flipL', 'vflipL', 'flipEach',
           'optW', 'jpstar', 'banknote', 'jplat', 'evtl', 'pq', 'pqr', 'pqE', 'mt', 'mte', 'mtv', 'mtsec', 'kr', 'testhead', 'pqflag', 'tablestart', 'tableend', 'pyqline', 'revlabel', 'revhead', 'revend', 'qfig', 'pqF', 'rr', 'unithead'}
 PQFLAG = ['', 'উৎসের কী সংশোধিত', 'সঠিক উত্তর বিকল্পে নেই', 'বিতর্কিত', 'চিত্রনির্ভর']
 
@@ -297,7 +297,7 @@ class Converter:
             self.user[m.group(1)] = (len(m.group(2)) // 2, None, s[i + m.end() + 1:e]); self.figdefs += '\\def' + src + '\n'; return e + 1
         if name == 'newenvironment':
             (nm,), i = self.args(s, i, 1); _, i = self.opt(s, i); _, i = self.args(s, i, 2)
-            if nm not in ('kobita', 'jptable'): raise ConvertError('new environment needs support in texconv.py: ' + nm)
+            if nm not in ('kobita', 'jptable', 'drills'): raise ConvertError('new environment needs support in texconv.py: ' + nm)
             return i
         if name == 'newtcolorbox':
             nm, i = self.arg(s, i); _, i = self.opt(s, i); _, i = self.opt(s, i); _, i = self.arg(s, i)
@@ -517,6 +517,15 @@ class Converter:
                 (x, y), k = self.args(body, m.end(), 2); rows.append(f'<tr><td>{self.inline(x)}</td><td>{self.inline(y)}</td></tr>')
             if body[k:].strip(): raise ConvertError('text outside \\rr rows: ' + body[k:k + 60])
             b.block('<div class="tw"><table class="n2 rr"><tbody>' + ''.join(rows) + '</tbody></table></div>'); return e
+        if env == 'drills':          # quick question -> answer rows; the answer opens on tap and becomes a flashcard
+            rows = []; k = 0
+            while True:
+                m = re.compile(r'\s*\\drill(?![A-Za-z])').match(body, k)
+                if not m: break
+                (x, y), k = self.args(body, m.end(), 2); x = self.inline(x); y = self.inline(y); self.count('drill'); self.card(x, y, '')
+                rows.append(f'<details class="vq"><summary>{x}</summary><div>{y}</div></details>')
+            if body[k:].strip(): raise ConvertError('text outside \\drill rows: ' + body[k:k + 60])
+            b.block('<div class="drills">' + ''.join(rows) + '</div>'); return e
         if env == 'kobita': b.block('<blockquote class="kobita">' + self.conv(body) + '</blockquote>'); return e
         if env in ('quote', 'quotation'): b.block('<blockquote>' + self.conv(body) + '</blockquote>'); return e
         if env == 'jptimeline':

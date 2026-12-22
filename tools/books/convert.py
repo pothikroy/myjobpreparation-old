@@ -70,7 +70,7 @@ def rawcounts(src, pics=()):
             figs += 1; rest = rest[:m.start()] + rest[i:]
     figs += len(re.findall(r'\\begin\{(?:tikzpicture|dirfig)\}|\\FIG |\\csname jpfig|\\(?:' + '|'.join([*FIGCMD, *pics]) + r')(?![A-Za-z])', rest))
     return {'mcq': c(r'\\mcq(?![A-Za-z])'), 'pq': c(r'\\pq(?![A-Za-z])'), 'mt': c(r'\\mt[ev]?(?![A-Za-z])'), 'kr': c(r'\\kr(?![A-Za-z])'), 'section': c(r'\\section\*?(?=[{\[])'),
-            'written': c(r'\\writtenhead(?![A-Za-z])'), 'table': len(re.findall(r'\\begin\{(?:tabularx|xltabular|longtable|tabular)\}|\\numgrid(?![A-Za-z])', rest)), 'figure': figs, 'mindmap': c(r'\\jpmindmap(?![A-Za-z])'), 'hitschart': c(r'\\hitschart(?![A-Za-z])'), 'vq': c(r'\\vq(?![A-Za-z])')}
+            'written': c(r'\\writtenhead(?![A-Za-z])'), 'table': len(re.findall(r'\\begin\{(?:tabularx|xltabular|longtable|tabular)\}|\\numgrid(?![A-Za-z])', rest)), 'figure': figs, 'mindmap': c(r'\\jpmindmap(?![A-Za-z])'), 'hitschart': c(r'\\hitschart(?![A-Za-z])'), 'vq': c(r'\\vq(?![A-Za-z])'), 'drill': c(r'\\drill(?![A-Za-z])')}
 
 
 def jload(p, d=None):

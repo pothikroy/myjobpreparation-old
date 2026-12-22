@@ -4,9 +4,9 @@
   "bcs-english-command": 3,
   "mod-ad-study": 2
  },
- "inBooks": 2061,
- "duplicatesBetweenTools": 4369,
- "added": 14043,
+ "inBooks": 2058,
+ "duplicatesBetweenTools": 4371,
+ "added": 14044,
  "noKey": 133,
  "guessedKey": 4218,
  "disputedKey": 391,
@@ -19,8 +19,8 @@
   },
   "bangla-sahitya-study-app": {
    "n": 2536,
-   "inBook": 206,
-   "shared": 305,
+   "inBook": 204,
+   "shared": 307,
    "unique": 2025
   },
   "bangladesh-affairs": {
@@ -55,8 +55,8 @@
   },
   "bangla-uttaran-app": {
    "n": 509,
-   "inBook": 178,
-   "shared": 167,
+   "inBook": 177,
+   "shared": 168,
    "unique": 164
   },
   "bangladesh-affairs-study-app": {
@@ -192,7 +192,7 @@
    "bad": 4
   },
   "bangla-sahitya-study-app": {
-   "n": 205,
+   "n": 203,
    "bad": 22
   },
   "bangladesh-affairs": {
@@ -216,7 +216,7 @@
    "bad": 3
   },
   "bangla-uttaran-app": {
-   "n": 177,
+   "n": 176,
    "bad": 0
   },
   "bangladesh-affairs-study-app": {
@@ -288,240 +288,240 @@
    "bad": 0
   }
  },
- "cards": 4254,
+ "cards": 4253,
  "chapters": {
   "3/09-porimiti": {
-   "n": 137,
-   "pyq": 63
+   "n": 136,
+   "pyq": 62
   },
   "3/08-jyamiti": {
-   "n": 127,
-   "pyq": 68
+   "n": 126,
+   "pyq": 67
   },
   "3/05-bijganit": {
-   "n": 214,
+   "n": 211,
    "pyq": 103
   },
   "3/06-suchok-log": {
-   "n": 70,
-   "pyq": 54
+   "n": 72,
+   "pyq": 55
   },
   "4/08-bishwo-bhugol": {
-   "n": 392,
+   "n": 393,
    "pyq": 114,
-   "c": 252
+   "c": 246
   },
   "4/13-ict": {
-   "n": 989,
-   "pyq": 192,
-   "c": 406
+   "n": 995,
+   "pyq": 193,
+   "c": 404
   },
   "3/07-dhara-set": {
-   "n": 131,
-   "pyq": 64
-  },
-  "3/12-manosik": {
-   "n": 549,
-   "pyq": 235
+   "n": 140,
+   "pyq": 63
   },
   "3/13-jantrik-sthanik": {
-   "n": 53,
+   "n": 54,
    "pyq": 28
   },
   "3/01-songkha": {
-   "n": 123,
-   "pyq": 51
+   "n": 113,
+   "pyq": 52
   },
   "2/09-literature": {
-   "n": 1060,
+   "n": 1058,
    "pyq": 308,
    "c": 60
   },
   "1/08-bangladesher-sahitto": {
-   "n": 347,
-   "pyq": 277,
-   "c": 219
+   "n": 323,
+   "pyq": 257,
+   "c": 213
+  },
+  "3/12-manosik": {
+   "n": 546,
+   "pyq": 234
   },
   "3/03-anupat": {
-   "n": 139,
+   "n": 143,
    "pyq": 50
   },
   "3/11-poriscongkhan": {
-   "n": 12,
-   "pyq": 11
+   "n": 13,
+   "pyq": 12
   },
   "1/03-pod-bakko": {
-   "n": 372,
-   "pyq": 296,
-   "c": 191
+   "n": 380,
+   "pyq": 303,
+   "c": 190
   },
   "4/14-noitikota": {
-   "n": 573,
-   "pyq": 267,
-   "c": 45
+   "n": 564,
+   "pyq": 266,
+   "c": 40
   },
   "1/01-dhoni-borno-banan": {
-   "n": 518,
-   "pyq": 347,
+   "n": 521,
+   "pyq": 349,
    "c": 103
   },
   "1/02-shobdo-gothon": {
-   "n": 484,
-   "pyq": 188,
+   "n": 479,
+   "pyq": 184,
    "c": 68
   },
   "1/04-shobdobhandar": {
-   "n": 132,
-   "pyq": 80
+   "n": 131,
+   "pyq": 79
   },
   "1/06-prachin-moddhojug": {
    "n": 573,
-   "pyq": 143,
+   "pyq": 145,
    "c": 398
   },
   "1/07-adhunik-jug": {
-   "n": 458,
-   "pyq": 333,
-   "c": 168
+   "n": 484,
+   "pyq": 355,
+   "c": 175
   },
   "4/11-rosayon": {
-   "n": 249,
-   "pyq": 142,
-   "c": 114
+   "n": 236,
+   "pyq": 138,
+   "c": 116
   },
   "4/12-jibbiggyan": {
-   "n": 281,
-   "pyq": 126,
-   "c": 73
+   "n": 274,
+   "pyq": 123,
+   "c": 68
   },
   "4/10-podartho": {
-   "n": 383,
-   "pyq": 153,
-   "c": 101
+   "n": 385,
+   "pyq": 154,
+   "c": 104
   },
   "4/07-bishwo-orthoniti": {
-   "n": 189,
-   "pyq": 76,
-   "c": 99
+   "n": 197,
+   "pyq": 79,
+   "c": 101
   },
   "4/05-antorjatik-songothon": {
-   "n": 270,
-   "pyq": 150,
-   "c": 137
+   "n": 269,
+   "pyq": 149,
+   "c": 139
   },
   "4/18-antorjatik-somporko": {
-   "n": 110,
-   "pyq": 80,
+   "n": 111,
+   "pyq": 81,
    "c": 5
   },
   "4/06-bishwo": {
-   "n": 586,
-   "pyq": 236,
-   "c": 528
+   "n": 585,
+   "pyq": 233,
+   "c": 531
   },
   "4/16-atlas": {
-   "n": 210,
-   "pyq": 64,
-   "c": 111
+   "n": 214,
+   "pyq": 65,
+   "c": 113
   },
   "4/09-bd-bhugol": {
-   "n": 336,
-   "pyq": 119,
-   "c": 92
+   "n": 334,
+   "pyq": 118,
+   "c": 91
   },
   "4/01-bd-itihas": {
-   "n": 485,
-   "pyq": 184,
-   "c": 6
+   "n": 484,
+   "pyq": 181,
+   "c": 7
   },
   "4/03-bd-orthoniti": {
-   "n": 456,
-   "pyq": 68,
-   "c": 271
+   "n": 460,
+   "pyq": 76,
+   "c": 273
   },
   "4/02-songbidhan": {
-   "n": 456,
-   "pyq": 108,
+   "n": 463,
+   "pyq": 111,
    "c": 3
   },
   "4/04-bd-jonosongkha": {
-   "n": 256,
-   "pyq": 73,
-   "c": 106
+   "n": 248,
+   "pyq": 71,
+   "c": 108
   },
   "1/05-chondo-alonkar": {
-   "n": 66,
-   "pyq": 42,
+   "n": 59,
+   "pyq": 35,
    "c": 3
   },
   "4/15-banking": {
-   "n": 63,
-   "pyq": 28,
-   "c": 15
+   "n": 64,
+   "pyq": 27,
+   "c": 14
   },
   "3/10-trikonmiti": {
    "n": 30,
    "pyq": 25
   },
   "3/04-somoy-kaj": {
-   "n": 82,
+   "n": 81,
    "pyq": 34
   },
   "4/17-rajniti-gonomaddhom": {
-   "n": 103,
-   "pyq": 22,
+   "n": 109,
+   "pyq": 23,
    "c": 47
   },
   "4/10a-torit-electronics": {
-   "n": 85,
-   "pyq": 46,
+   "n": 92,
+   "pyq": 47,
    "c": 3
   },
   "3/02-shotokora": {
    "n": 136,
-   "pyq": 51
+   "pyq": 50
   },
   "3/14-analytical": {
-   "n": 41,
-   "pyq": 23
+   "n": 42,
+   "pyq": 24
   },
   "2/01-parts-of-speech": {
-   "n": 476,
-   "pyq": 133,
+   "n": 471,
+   "pyq": 129,
    "c": 189
   },
   "2/03-voice-narration": {
-   "n": 182,
-   "pyq": 39,
-   "c": 18
+   "n": 181,
+   "pyq": 37,
+   "c": 17
   },
   "2/06-corrections": {
-   "n": 195,
-   "pyq": 87,
-   "c": 41
+   "n": 194,
+   "pyq": 93,
+   "c": 38
   },
   "2/05-transformation": {
-   "n": 387,
-   "pyq": 110,
-   "c": 300
+   "n": 394,
+   "pyq": 115,
+   "c": 301
   },
   "2/02-verbs": {
-   "n": 204,
+   "n": 202,
    "pyq": 88,
-   "c": 73
+   "c": 76
   },
   "2/04-prepositions": {
-   "n": 75,
+   "n": 77,
    "pyq": 52,
    "c": 9
   },
   "2/08-reading": {
    "n": 60,
-   "pyq": 51
+   "pyq": 49
   },
   "2/07-vocabulary": {
-   "n": 138,
-   "pyq": 116
+   "n": 137,
+   "pyq": 113
   }
  },
  "conflicts": [
@@ -1607,12 +1607,12 @@
   },
   {
    "type": "book-vs-tool",
-   "tool": "geography",
-   "ref": "q0175",
+   "tool": "exam-simulator",
+   "ref": "47th#125",
    "ch": "5/01-bcs",
    "s": "বায়ুমণ্ডলের কোন স্তরে ওজোন গ্যাসের স্তর অবস্থান করে?",
-   "book": "স্ট্যাটোমণ্ডল",
-   "toolKey": "স্ট্র্যাটোমণ্ডল",
+   "book": "স্ট্র্যাটোমণ্ডল",
+   "toolKey": "স্ট্যাটোমণ্ডল",
    "tag": "৪৭তম বিসিএস"
   },
   {
@@ -1684,16 +1684,6 @@
    "book": "None",
    "toolKey": "Social business",
    "tag": "Petrobangla AM 2024"
-  },
-  {
-   "type": "book-vs-tool",
-   "tool": "bangla-sahitya-study-app",
-   "ref": "mcq_1844",
-   "ch": "5/06-sub-registrar",
-   "s": "নিচের কোন শব্দটি অশুদ্ধ?",
-   "book": "সুকেশনী",
-   "toolKey": "সুকেশীনী",
-   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
   },
   {
    "type": "book-vs-tool",
@@ -2355,7 +2345,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/15-banking",
+   "ch": "4/03-bd-orthoniti",
    "id": "Lffc699cc3",
    "s": "বাংলাদেশের জিডিপি (GDP) -তে কোন খাতের অবদান সবচেয়ে বেশি?",
    "keys": [
@@ -4387,7 +4377,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/01-bd-itihas",
+   "ch": "4/14-noitikota",
    "id": "L0d6fd4f99",
    "s": "কোন বিদেশী পত্রিকা বঙ্গবন্ধুকে 'রাজনীতির কবি' (Poet of Politics) উপাধি দিয়েছিলেন?",
    "keys": [
@@ -4991,7 +4981,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/11-rosayon",
+   "ch": "4/14-noitikota",
    "id": "Lb142dade7",
    "s": "বজ্রপাতের সময় আপনি নিজের গাড়ি করে যাচ্ছেন। নিজেকে সুরক্ষিত রাখার জন্য আপনি কোন উপায়টি গ্রহণ করবেন?",
    "keys": [
@@ -5318,7 +5308,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/11-rosayon",
+   "ch": "4/12-jibbiggyan",
    "id": "Lbd31d9d9e",
    "s": "ঘন পাতাবিশিষ্ট বৃক্ষের নিচে রাতে ঘুমানো স্বাস্থ্যসম্মত নয়, কারণ গাছ হতে-",
    "keys": [
@@ -5573,7 +5563,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/11-rosayon",
+   "ch": "4/08-bishwo-bhugol",
    "id": "L01edb35bd",
    "s": "আমাদের দেশে বনায়নের ভূমিকা অত্যন্ত গুরুত্বপূর্ণ কারণ-",
    "keys": [
@@ -9148,7 +9138,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/09-bd-bhugol",
+   "ch": "4/08-bishwo-bhugol",
    "id": "L956568f98",
    "s": "নেপোলিয়ানকে কত সালে প্রথমবারের মত নির্বাসনে দেয়া হয়?",
    "keys": [

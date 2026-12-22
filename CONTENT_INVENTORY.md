@@ -4,11 +4,11 @@ What the site held before the five-book library, and where each part is now. Wri
 
 ## Decision
 
-The five books cannot replace the repository completely. They cover every syllabus line, but the older tools hold 14,043 questions that are not in the books, and some tools do a job a book cannot do (GRE tests, trackers, vocabulary drills). So the books are the backbone, the unique questions sit under the matching chapter, and only tools with their own job stay on the shelf.
+The five books cannot replace the repository completely. They cover every syllabus line, but the older tools hold 14,044 questions that are not in the books, and some tools do a job a book cannot do (GRE tests, trackers, vocabulary drills). So the books are the backbone, the unique questions sit under the matching chapter, and only tools with their own job stay on the shelf.
 
-- Books: 5 volumes, 71 chapters, 4,183 questions.
-- Older tools: 20,473 questions read. 2,061 were already in the books, 4,369 repeated between tools, 14,043 added to the library's question bank.
-- Flashcards carried over: 4,254.
+- Books: 5 volumes, 71 chapters, 4,219 questions.
+- Older tools: 20,473 questions read. 2,058 were already in the books, 4,371 repeated between tools, 14,044 added to the library's question bank.
+- Flashcards carried over: 4,253.
 - Kept as tools: 13. Merged: 24. TFP coursework moved to a small separate link: 4. Archived: 1.
 
 ## Removed
@@ -21,7 +21,7 @@ What moved is questions and flashcards. The merged tools' own notes and tables w
 
 - 133 questions have no answer in any tool. They are shown without marking and never used in a test.
 - 391 have tools disagreeing with each other, and 4,218 come from tools with a higher error rate. Both are marked "মিলিয়ে নিন" and are left out of custom tests.
-- "Wrong keys" below counts the questions a tool shares with the books where its key differs from the book's (120 conflicts in all, listed in `tools/legacy/report.json`).
+- "Wrong keys" below counts the questions a tool shares with the books where its key differs from the book's (119 conflicts in all, listed in `tools/legacy/report.json`).
 
 ## Tool by tool
 
@@ -29,7 +29,7 @@ What moved is questions and flashcards. The merged tools' own notes and tables w
 |---|---|---|---:|---:|---:|---:|---|---|
 | BCS প্রস্তুতি প্ল্যাটফর্ম — ৪৪-৫০তম | `exam-simulator` | Question Bank — Previous Year Questions | 1,000 | 481 | 86 | 5/472 | রাখা | ৪৪–৫০তম বিসিএসের পূর্ণ সেট, নিজস্ব টাইমার ও ইতিহাস। প্রশ্নগুলো লাইব্রেরিতেও আছে। |
 | বাংলা ভাষা | `bangla-uttaran-system` | Question Bank — Previous Year Questions | 434 | 176 | 134 | 4/175 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
-| বাংলা সাহিত্য | `bangla-uttaran-app` | Question Bank — Previous Year Questions | 509 | 178 | 164 | 0/177 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
+| বাংলা সাহিত্য | `bangla-uttaran-app` | Question Bank — Previous Year Questions | 509 | 177 | 164 | 0/176 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | English Language | `english-language` | Question Bank — Previous Year Questions | 690 | 132 | 359 | 4/131 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | English Literature | `english-literature` | Question Bank — Previous Year Questions | 209 | 28 | 75 | 0/28 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | বাংলাদেশ বিষয়াবলি | `bangladesh-affairs` | Question Bank — Previous Year Questions | 485 | 66 | 212 | 4/66 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
@@ -41,7 +41,7 @@ What moved is questions and flashcards. The merged tools' own notes and tables w
 | নৈতিকতা, মূল্যবোধ ও সুশাসন | `morality` | Question Bank — Previous Year Questions | 111 | 41 | 44 | 4/41 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | লাল নীল দীপাবলি | `lal-neel-dipaboli` | Bangla Language & Literature | 97 | 2 | 93 | 0/2 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা | `bangla-bhasha-sahitya` | Bangla Language & Literature | 157 | 1 | 156 | 0/1 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
-| বাংলা ভাষা ও সাহিত্য — স্টাডি অ্যাপ | `bangla-sahitya-study-app` | Bangla Language & Literature | 2,536 | 206 | 2,025 | 22/205 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
+| বাংলা ভাষা ও সাহিত্য — স্টাডি অ্যাপ | `bangla-sahitya-study-app` | Bangla Language & Literature | 2,536 | 204 | 2,025 | 22/203 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | শব্দভাণ্ডার | `vocab-mastery-bcs` | English Language & Literature | – | – | – | – | রাখা | শব্দভান্ডারের নিজস্ব রিভিশন ধাপ; বইয়ে এত শব্দ নেই। |
 | BCS English Literature | `english-literature-master` | English Language & Literature | 629 | 3 | 248 | 0/3 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | ইংরেজি কমান্ড | `bcs-english-command` | English Language & Literature | 1,640 | 57 | 209 | 3/57 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
