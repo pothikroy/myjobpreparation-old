@@ -38,23 +38,24 @@ def snapshot(books):
 
 def expand(read, s):
     s = strip_comments(s)
-    return re.sub(r'\\input\{([^}]+)\}', lambda m: '\\FIG ' if 'maplib' in m.group(1) or m.group(1).startswith('figures/') else expand(read, read(m.group(1))), s)
+    return re.sub(r'\\input\{([^}]+)\}', lambda m: ''.join('\\PIC{' + x + '}' for x in picmacros(read(m.group(1)))) if m.group(1).startswith('figures/') and picmacros(read(m.group(1))) else '\\FIG ' if 'maplib' in m.group(1) or m.group(1).startswith('figures/') else expand(read, read(m.group(1))), s)
 
 
-def rawcounts(src):
+def rawcounts(src, pics=()):
     """counts straight from the LaTeX text, independent of the converter's own bookkeeping"""
     src = re.sub(r'\\(?:re|provide)?newcommand\*?\{?\\\w+\}?[^\n]*', '', src); c = lambda p: len(re.findall(p, src))
     figs = 0; rest = src
-    for p in (r'\\resizebox', ):
+    pics = [*pics, *re.findall(r'\\PIC\{(\w+)\}', src)]
+    for p, k in ((r'\\resizebox', 3), (r'\\qfig(?![A-Za-z])', 1)):
         while True:
             m = re.search(p, rest)
             if not m: break
             i = m.end()
-            for _ in range(3): i = rest.index('{', i); i = matchbrace(rest, i) + 1
+            for _ in range(k): i = rest.index('{', i); i = matchbrace(rest, i) + 1
             figs += 1; rest = rest[:m.start()] + rest[i:]
-    figs += len(re.findall(r'\\begin\{(?:tikzpicture|dirfig)\}|\\FIG |\\(?:' + '|'.join(FIGCMD) + r')(?![A-Za-z])', rest))
+    figs += len(re.findall(r'\\begin\{(?:tikzpicture|dirfig)\}|\\FIG |\\csname jpfig|\\(?:' + '|'.join([*FIGCMD, *pics]) + r')(?![A-Za-z])', rest))
     return {'mcq': c(r'\\mcq(?![A-Za-z])'), 'pq': c(r'\\pq(?![A-Za-z])'), 'mt': c(r'\\mt[ev]?(?![A-Za-z])'), 'kr': c(r'\\kr(?![A-Za-z])'), 'section': c(r'\\section\*?(?=[{\[])'),
-            'written': c(r'\\writtenhead(?![A-Za-z])'), 'table': c(r'\\begin\{(?:tabularx|xltabular|longtable|tabular)\}'), 'figure': figs, 'mindmap': c(r'\\jpmindmap(?![A-Za-z])'), 'hitschart': c(r'\\hitschart(?![A-Za-z])'), 'vq': c(r'\\vq(?![A-Za-z])')}
+            'written': c(r'\\writtenhead(?![A-Za-z])'), 'table': len(re.findall(r'\\begin\{(?:tabularx|xltabular|longtable|tabular)\}|\\numgrid(?![A-Za-z])', rest)), 'figure': figs, 'mindmap': c(r'\\jpmindmap(?![A-Za-z])'), 'hitschart': c(r'\\hitschart(?![A-Za-z])'), 'vq': c(r'\\vq(?![A-Za-z])')}
 
 
 def jload(p, d=None):
@@ -86,14 +87,15 @@ def main():
     for v in VOLS:
         read = lambda n, v=v: open(os.path.join(snap, f'vol{v}', n + ('' if n.endswith('.tex') else '.tex')), encoding='utf8').read()
         base = Converter(v, read); mt = strip_comments(read('main'))
-        for t in [mt] + [strip_comments(open(f, encoding='utf8').read()) for f in glob.glob(f'{snap}/vol{v}/*.sty')]:
+        picfiles = [read(x) for x in re.findall(r'\\input\{(figures/[^}]+)\}', mt)]; base.pics |= {x for t in picfiles for x in picmacros(t)}
+        for t in [mt] + [strip_comments(t) for t in picfiles] + [strip_comments(open(f, encoding='utf8').read()) for f in glob.glob(f'{snap}/vol{v}/*.sty')]:
             for m in re.finditer(r'\\(?:re)?newcommand(?=[*{\\])', t): base.define(t, m.end())
         part = 0; pt = ''
         for m in re.finditer(r'\\(part|include)\{([^}]+)\}', mt[mt.index('\\mainmatter'):]):
             if m.group(1) == 'part': part += 1; pt = m.group(2); continue
-            f = os.path.basename(m.group(2)); cid = f'{v}/{f}'; src = read(m.group(2)); c = Converter(v, read, base.user)
+            f = os.path.basename(m.group(2)); cid = f'{v}/{f}'; src = read(m.group(2)); c = Converter(v, read, base.user, base.pics)
             try:
-                c.run(src); raw = rawcounts(expand(read, src)); bad = {k: (n, c.n.get(k, 0)) for k, n in raw.items() if n != c.n.get(k, 0)}
+                c.run(src); raw = rawcounts(expand(read, src), base.pics); bad = {k: (n, c.n.get(k, 0)) for k, n in raw.items() if n != c.n.get(k, 0)}
                 if bad: raise ConvertError('counts differ (source, converted): ' + str(bad))
                 for t in c.tests:
                     if any('a' not in q for q in t['q']): raise ConvertError('test without a full answer key: ' + t['t'])

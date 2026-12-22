@@ -16,7 +16,7 @@ FIGCMD = {'clockfig': 2, 'venntwo': 6, 'vennthree': 10, 'cubegrid': 1, 'dicenet'
 # no visible output; value = signature: m = {arg}, o = [optional], k = swallow a TeX length assignment
 IGNORE = {'zebra': '', 'small': '', 'footnotesize': '', 'scriptsize': '', 'normalsize': '', 'large': '', 'Large': '', 'tiny': '',
           'huge': '', 'noindent': '', 'centering': '', 'raggedright': '', 'raggedleft': '', 'RaggedRight': '', 'raggedcolumns': '',
-          'needspace': 'm', 'setlength': 'mm', 'addtolength': 'mm', 'arraybackslash': '', 'nopagebreak': 'o', 'pagebreak': 'o', 'sffamily': '',
+          'needspace': 'm', 'Needspace': 'm', 'revend': '', 'setlength': 'mm', 'addtolength': 'mm', 'arraybackslash': '', 'nopagebreak': 'o', 'pagebreak': 'o', 'sffamily': '',
           'normalfont': '', 'rmfamily': '', 'addcontentsline': 'mmm', 'markboth': 'mm', 'clearpage': '', 'newpage': '',
           'begingroup': '', 'endgroup': '', 'hfill': '', 'allowbreak': '', 'newcounter': 'm', 'setcounter': 'mm',
           'addtocounter': 'mm', 'stepcounter': 'm', 'phantom': 'm', 'vspace': 'm', 'tablestart': '', 'tableend': '', 'JPshowansfalse': '',
@@ -34,7 +34,7 @@ SPANS = {'textsc': 'sc', 'mirW': 'mir', 'watW': 'wat', 'rotW': 'rot', 'flipL': '
          'reflectbox': 'mir', 'asof': 'asof'}
 PASS = {'jplat', 'jpsym', 'mbox', 'textsf', 'textrm', 'textnormal', 'hbox', 'text'}
 NATIVE = {'bhab', 'bpart', 'sar', 'spk', 'rchead', 'tr', 'uda', 'sol', 'ans', 'vq', 'tk', 'pc', 'mirW', 'watW', 'rotW', 'flipL', 'vflipL', 'flipEach',
-          'optW', 'jpstar', 'banknote', 'jplat', 'evtl', 'pq', 'pqr', 'pqE', 'mt', 'mte', 'mtv', 'mtsec', 'kr', 'testhead', 'pqflag', 'tablestart', 'tableend', 'pyqline', 'revlabel', 'rr', 'unithead'}
+          'optW', 'jpstar', 'banknote', 'jplat', 'evtl', 'pq', 'pqr', 'pqE', 'mt', 'mte', 'mtv', 'mtsec', 'kr', 'testhead', 'pqflag', 'tablestart', 'tableend', 'pyqline', 'revlabel', 'revhead', 'revend', 'qfig', 'pqF', 'rr', 'unithead'}
 PQFLAG = ['', 'উৎসের কী সংশোধিত', 'সঠিক উত্তর বিকল্পে নেই', 'বিতর্কিত', 'চিত্রনির্ভর']
 
 
@@ -46,6 +46,10 @@ def strip_comments(s):
     # a comment eats its line end and the indentation of the next line, as TeX does; a whole-line comment leaves nothing
     s = re.sub(r'(?m)^[ \t]*%[^\n]*\n', '', s)
     return re.sub(r'(?<!\\)((?:\\\\)*)%[^\n]*\n[ \t]*', r'\1', s)
+
+
+def picmacros(s):
+    return [m.group(1) for m in re.finditer(r'(?m)^\\newcommand\{\\(\w+)\}', s) if m.group(1) not in ('qfig', 'hatched')] if re.search(r'(?m)^\\newcommand\{\\qfig\}', s) else []
 
 
 def plain(h):
@@ -117,9 +121,9 @@ class Builder:
 
 
 class Converter:
-    def __init__(self, vol, read, macros=None):
+    def __init__(self, vol, read, macros=None, pics=()):
         self.vol = vol; self.read = read            # read(name) -> text of an \input file
-        self.user = dict(macros or {})              # macros defined in main.tex / *.sty / the chapter
+        self.pics = set(pics); self.pqfig = ''; self.user = dict(macros or {})              # macros defined in main.tex / *.sty / the chapter
         self.figs = {}; self.figdefs = ''; self.warn = []; self.n = {}; self.intro = ''
         self.reset()
 
@@ -280,6 +284,7 @@ class Converter:
             if 'linewidth' in w: b.block('<hr>')
             else: b.add('<span class="blank">____</span>')
             return i
+        if name == 'hrule': i += re.match(r'\s*(?:(?:height|width|depth)\s*-?[.\d]+\s*(?:pt|em|ex|mm|cm)\s*)*', s[i:]).end(); return i
         if name == 'raisebox': _, i = self.arg(s, i); a, i = self.arg(s, i); b.add(self.inline(a)); return i
         if name == 'scalebox': _, i = self.arg(s, i); _, i = self.opt(s, i); a, i = self.arg(s, i); b.add(self.inline(a)); return i
         if name == 'centerline': a, i = self.arg(s, i); b.block('<p class="ctr">' + self.inline(a) + '</p>'); return i
@@ -303,6 +308,8 @@ class Converter:
         if name == 'item': raise ConvertError('\\item outside a list')
         if name == 'input':
             a, i = self.arg(s, i)
+            if a.startswith('figures/') and picmacros(self.read(a)):       # a file of picture commands: each use of one is a picture
+                d = strip_comments(self.read(a)); self.pics |= set(picmacros(d)); self.walk(d, b); return i
             if 'maplib' in a or a.startswith('figures/'): self.figure(s[start:i], b); return i
             self.infile.append(a); old = self.bank; self.bank = a if '/banks/' in a else None
             try: self.walk(strip_comments(self.read(a)), b)
@@ -311,6 +318,13 @@ class Converter:
         if name == 'resizebox':
             if s[i:i + 1] == '*': i += 1
             (_, _, body), i = self.args(s, i, 3); self.figure(s[start:i], b); return i
+        if name == 'csname':          # figures of the solved papers are called by name
+            e = s.index('\\endcsname', i); nm = s[i:e].strip(); i = e + len('\\endcsname')
+            if not nm.startswith('jpfig'): raise ConvertError('unknown \\csname ' + nm)
+            self.figure(s[start:i], b); return i
+        if name == 'pqF': self.pqfig, i = self.arg(s, i); return i
+        if name == 'qfig': a, i = self.arg(s, i); self.figure(s[start:i], b); return i
+        if name in self.pics: _, i = self.args(s, i, self.user[name][0]); self.figure(s[start:i], b); return i
         if name in FIGCMD: _, i = self.args(s, i, FIGCMD[name]); self.figure(s[start:i], b); return i
         return self.book_command(name, s, i, b)
 
@@ -367,7 +381,7 @@ class Converter:
         if name == 'pqE': self.pqfive, i = self.arg(s, i); return i
         if name == 'pq':
             a, i = self.args(s, i, 9); opts = a[3:7] + ([self.pqfive] if self.pqfive.strip() else [])
-            self.question('pq', a[2], opts, a[7], self.pqwhy, '', b, num=a[0], sub=a[1], flag=int(a[8].translate(EN) or 0)); return i
+            self.question('pq', a[2] + ('\\par ' + self.pqfig if self.pqfig.strip() else ''), opts, a[7], self.pqwhy, '', b, num=a[0], sub=a[1], flag=int(a[8].translate(EN) or 0)); return i
         if name == 'pqflag': a, i = self.arg(s, i); f = PQFLAG[int(a)]; b.add(f' <span class="flag">{f}</span>' if f else ''); return i
         if name in ('mt', 'mte', 'mtv'):
             a, i = self.args(s, i, 7 if name == 'mtv' else 6)
@@ -393,6 +407,7 @@ class Converter:
         if name == 'sar': b.flush(); b.add('<b class="c-acc">সারমর্ম:</b> '); return i
         if name == 'spk': a, i = self.arg(s, i); b.flush(); b.add(f'<b class="c-acc spk">{self.inline(a)}:</b> '); return i
         if name in ('pyqline', 'revlabel'): a, i = self.arg(s, i); b.block(f'<h5 class="lab">{"বিগত প্রশ্ন · Past questions · " if name == "pyqline" else ""}{self.inline(a)}</h5>'); return i
+        if name == 'revhead': a, i = self.arg(s, i); b.block(f'<h5 class="lab">নিয়ম ও শর্টকাট · Rule · {self.inline(a)}</h5>'); return i
         if name == 'rchead': a, i = self.arg(s, i); b.block(f'<h4>{self.inline(a)}</h4>'); return i
         if name == 'tr':
             (x, y), i = self.args(s, i, 2); self.trn += 1

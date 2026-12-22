@@ -27,7 +27,7 @@
 <path fill="none" stroke-width="0.797" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(12.156%, 16.076%, 19.999%)" stroke-opacity="1" stroke-dasharray="2.988 2.988" stroke-miterlimit="10" d="M 17.008 0.001 C 17.008 2.819 9.392 5.102 -0.001 5.102 C -9.395 5.102 -17.006 2.819 -17.006 0.001 " transform="matrix(0.992, 0, 0, -0.992, 20.243, 52.607)"/>
 <path fill="none" stroke-width="0.797" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(12.156%, 16.076%, 19.999%)" stroke-opacity="1" stroke-dasharray="2.988 2.988" stroke-miterlimit="10" d="M -0.001 0.001 L 17.008 0.001 " transform="matrix(0.992, 0, 0, -0.992, 20.243, 52.607)"/>
 <g fill="rgb(12.156%, 16.076%, 19.999%)" fill-opacity="1">
-<use xlink:href="#glyph-0-0" x="26.742" y="60.100"/>
+<use xlink:href="#glyph-0-0" x="26.742" y="47.613"/>
 </g>
 <g fill="rgb(12.156%, 16.076%, 19.999%)" fill-opacity="1">
 <use xlink:href="#glyph-0-1" x="41.129" y="33.327"/>

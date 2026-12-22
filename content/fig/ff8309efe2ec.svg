@@ -43,6 +43,7 @@
 </g>
 <path fill="none" stroke-width="0.797" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(41.961%, 44.706%, 50.193%)" stroke-opacity="1" stroke-dasharray="2.988 2.988" stroke-miterlimit="10" d="M 126.992 54.424 L 126.992 0.000 " transform="matrix(0.995, 0, 0, -0.995, 14.851, 70.832)"/>
 <g fill="rgb(41.961%, 44.706%, 50.193%)" fill-opacity="1">
-<use xlink:href="#glyph-1-0" x="139.046" y="80.270"/>
+<use xlink:href="#glyph-1-0" x="145.325" y="46.408"/>
 </g>
+<path fill="none" stroke-width="0.797" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(41.961%, 44.706%, 50.193%)" stroke-opacity="1" stroke-miterlimit="10" d="M 126.992 4.534 L 131.527 4.534 L 131.527 0.000 " transform="matrix(0.995, 0, 0, -0.995, 14.851, 70.832)"/>
 </svg>
