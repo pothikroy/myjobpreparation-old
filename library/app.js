@@ -22,7 +22,7 @@ let legacy={},alias={},ov={s:0};
 const rows=()=>{const own=S.get('rows');if(ov.s!==mem.rows.s||!ov.v){ov={s:mem.rows.s,v:C.overlay(own,alias,legacy)}}return ov.v.rows};
 const legacyNote=id=>{rows();return ov.v.notes[id]||''};
 async function loadLegacy(){
- const mods=(window.STUDY_CATALOG||[]).filter(m=>m.mergedInto);const got={};
+ const mods=(window.STUDY_CATALOG||[]).filter(m=>m.feeds);const got={};
  for(const m of mods)try{const r=C.legacyRows(m.id,await StudyStore.records(m.id),StudyProgress.configs);if(Object.keys(r).length)got[m.id]=r}catch(e){console.warn('Older record not readable:',m.id,e.message)}
  if(Object.keys(got).length){alias=await data('content/bank/alias.json');legacy=got;ov={s:0}}}
 const answer=(id,ok)=>{const m=rows()[id];S.edit('rows',r=>{r[id]=C.next(r[id],m,ok)})};

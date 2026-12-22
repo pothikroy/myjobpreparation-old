@@ -7,6 +7,10 @@
   const all = [...catalog.filter(m => m.storage), hub];
   const cloudRecordsURL = new URL('cloud-records.js?v=16',document.currentScript.src).href;
   const cloudFormat = 'study-text-parts-v1';
+  // Large records may be split into parts; every other module keeps its single document.
+  const split = new Set(['gre-big-book','books-hub']);
+  // The dashboard and the book library read every module; a single tool reads only its own.
+  const whole = page => page.id === 'index' || page.all === true;
   const native = { get:Storage.prototype.getItem, set:Storage.prototype.setItem, remove:Storage.prototype.removeItem, key:Storage.prototype.key };
   const managed = key => all.some(m => matches(m.storage, key)) || key === 'buApp_v1';
   let uid = null, prefix = '', db = null, activePage = null, timer = null, hydrated = false, busy = false;
@@ -135,7 +139,7 @@
   async function readCloud(mod, record, documents) {
     if (record.format !== cloudFormat) { cloudParts.set(mod.id, []); return record.data; }
     const codec = await cloudCodec();
-    if (mod.id !== 'gre-big-book' || !codec.validParts(mod.id,record.parts)) throw new Error('Invalid saved progress manifest.');
+    if (!split.has(mod.id) || !codec.validParts(mod.id,record.parts)) throw new Error('Invalid saved progress manifest.');
     const snapshots = await deadline(Promise.all(record.parts.map(id => documents.get(id) || collection().doc(id).get())));
     const data = codec.decode(snapshots.map(snap => snap.exists ? snap.data().text : null));
     if (!data || typeof data !== 'object' || Array.isArray(data) || Object.entries(data).some(([key,value]) => !matches(mod.storage,key) || typeof value !== 'string')) throw new Error('Invalid saved progress parts.');
@@ -143,7 +147,7 @@
   }
   async function writeCloud(mod, data) {
     const oldParts = cloudParts.get(mod.id) || [];
-    const encoded = mod.id === 'gre-big-book' ? (await cloudCodec()).encode(data) : {data};
+    const encoded = split.has(mod.id) ? (await cloudCodec()).encode(data) : {data};
     let parts = [];
     if (encoded.parts) {
       const revision = Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
@@ -160,10 +164,10 @@
   }
   let syncModules = [];
   async function hydrate() {
-    const snapshots = activePage.id === 'index'
+    const snapshots = whole(activePage)
       ? await deadline(collection().get())
       : await deadline(Promise.all(syncModules.map(m => collection().doc(m.id).get())));
-    const docs = activePage.id === 'index' ? snapshots.docs : snapshots;
+    const docs = whole(activePage) ? snapshots.docs : snapshots;
     const documents = new Map(docs.map(snap => [snap.id,snap]));
     const found = new Set();
     for (const snap of docs) {
@@ -209,7 +213,7 @@
     if (uid !== id) cloudParts.clear();
     db = database; activePage = page;
     await bindUser(id);
-    syncModules = page.id === 'index' ? all : [all.find(m => m.id === page.id), hub].filter(Boolean);
+    syncModules = whole(page) ? all : [all.find(m => m.id === page.id), hub].filter(Boolean);
     state('Loading your progress…');
     try { await hydrate(); state('Cloud synced'); lastSync = Date.now(); }
     catch (e) { state('Saved on this device · sync pending', e.message); }
@@ -292,6 +296,8 @@
         try { await hydrate(); await flush(); } catch (e) { state('Saved on this device · sync pending', e.message); }
       }
     },
+    // Read-only copy of another module's saved record.
+    records:async id => { const mod = all.find(m => m.id === id); return uid && mod ? gather(mod) : {}; },
     changed:id => { mark(id); notify(); },
     onChange:fn => { listeners.add(fn); return () => listeners.delete(fn); },
     status:() => ({ label:cloudState, error:lastError, lastSync, uid }),

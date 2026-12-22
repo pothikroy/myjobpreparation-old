@@ -799,3 +799,21 @@ window.STUDY_CATALOG = [
     }
   }
 ];
+// The five-book library is the main way in. `role` decides where a module stands on the dashboard:
+// hub = the library itself, tool = kept beside it, archive = its questions now live in the library
+// (page and saved records stay available), course = TFP coursework, kept apart from the job exams.
+(function () {
+  const merged = ['bangla-uttaran-system','bangla-uttaran-app','english-language','english-literature','bangladesh-affairs','international-affairs','geography','science-quiz','math','ict','morality','lal-neel-dipaboli','bangla-bhasha-sahitya','bangla-sahitya-study-app','english-literature-master','bcs-english-command','english-lang-lit-study-app','bangladesh-affairs-study-app','international-affairs-study-app','math-mental-ability-study-system','computer-ict-study-system','ethics-values-governance-46th-bcs','geography-study-app','general-science-46th-bcs'];
+  const shared = ['exam-simulator','mod-ad-study','petrobangla-am-study','senior-officer-study'];
+  for (const m of window.STUDY_CATALOG) {
+    m.role = m.category === 'tfp' ? 'course' : merged.includes(m.id) || m.id === 'bcs50-eligibility' ? 'archive' : 'tool';
+    if (merged.includes(m.id)) m.mergedInto = 'books-hub';
+    // answers given in these tools also count for the same question in the library
+    if (merged.includes(m.id) || shared.includes(m.id)) m.feeds = 'books-hub';
+  }
+  window.STUDY_CATALOG.unshift({
+    id:'books-hub', bn:'পাঁচ বইয়ের পাঠাগার', en:'Read, practise, revise and test', path:'learn.html', role:'hub',
+    category:'books', categoryName:'Five-book library', categoryBn:'পাঠাগার', accent:'#14605a', section:'books', sectionName:'Books', subject:'All job exam subjects',
+    storage:{ type:'keys', keys:['jp_lib_rows','jp_lib_cards','jp_lib_read','jp_lib_notes','jp_lib_marks','jp_lib_tests','jp_lib_run','jp_lib_prefs'] }
+  });
+})();

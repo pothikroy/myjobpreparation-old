@@ -49,6 +49,15 @@
   };
   function summarize(mod, raw, now = Date.now()) {
     const out = { id:mod.id, attempted:0, correct:0, mastered:0, studied:0, due:0, bookmarks:0, notes:0, hasData:false };
+    if (mod.id === 'books-hub') {
+      // rows and cards are [attempts, correct, box, dueDay, lastDay, lastRight, bookmarked]; days are Dhaka day numbers
+      const day = Math.floor((now + 21600000) / 86400000), rows = values(parse(raw.jp_lib_rows)), cards = values(parse(raw.jp_lib_cards));
+      for (const r of rows) { out.attempted += num(r[0]); out.correct += Math.min(num(r[1]),num(r[0])); if (r[2] >= 4 && r[5]) out.mastered++; if (r[6] === 1) out.bookmarks++; }
+      out.due = [...rows,...cards].filter(r => r[0] && r[3] && r[3] <= day).length;
+      out.studied = count(parse(raw.jp_lib_read)); out.bookmarks += count(parse(raw.jp_lib_marks)); out.notes = count(parse(raw.jp_lib_notes));
+      out.hasData = !!(out.attempted || out.studied || out.bookmarks || out.notes || cards.length);
+      return out;
+    }
     const cfg = configs[mod.id] || {};
     const primary = cfg.key || (mod.storage && mod.storage.keys && mod.storage.keys[0]);
     const data = parse(raw[primary]);

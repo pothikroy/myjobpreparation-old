@@ -4,7 +4,7 @@ window.Quiz=(function(){
 const $=s=>document.querySelector(s);let sess=null,deck=null,tick=null;const L=()=>window.Lib;
 const LET=q=>q.ch?.[0]==='2'?'ABCDE':'কখগঘঙ';
 const safe=t=>t||'';                                   // question text is escaped by the converter and the bank builder
-const src=q=>[q.e,q.n&&q.test?'':''].filter(Boolean).join(' ');
+
 const warn=q=>q.u===2?'<p class="q-warn">পুরোনো দুটি সূত্রে এই প্রশ্নের উত্তর আলাদা। বই মিলিয়ে নিন।</p>':q.u===1?'<p class="q-warn">এই উত্তর একটি মাত্র পুরোনো সূত্র থেকে নেওয়া; বইয়ের সঙ্গে মেলানো হয়নি।</p>':q.u===3?'<p class="q-warn">এই প্রশ্নের নির্ভরযোগ্য উত্তর পাওয়া যায়নি, তাই নম্বরে ধরা হয় না।</p>':'';
 const ansText=q=>q.a===-1?(q.t||'কোনো বিকল্পই সঠিক নয়'):[].concat(q.a??[]).map(i=>LET(q)[i]+') '+q.o[i]).join(' / ')||q.t||'';
 /* one question; opt.pick = chosen index, opt.show = answer visible */

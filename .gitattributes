@@ -1,3 +1,2 @@
-bank/gre-big-book/gre-big-book.pdf binary
-bank/gre-big-book/vendor/** linguist-vendored=true
-bank/gre-big-book/book-data.js linguist-generated=true
+content/** -text
+assets/vendor/** -text
