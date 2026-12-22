@@ -1,1 +1,1043 @@
-{"links":[],"terms":{}}
+{
+"checked": "2026-12-22",
+"links": [
+{
+"u": "https://bpsc.gov.bd/",
+"t": "বাংলাদেশ সরকারী কর্ম কমিশন",
+"d": "বিসিএস বিজ্ঞপ্তি, সিলেবাস ও ফল",
+"k": "official",
+"at": [
+"5/01-bcs"
+]
+},
+{
+"u": "https://www.bb.org.bd/",
+"t": "বাংলাদেশ ব্যাংক",
+"d": "মুদ্রানীতি, বৈদেশিক মুদ্রা, প্রজ্ঞাপন",
+"k": "official",
+"at": [
+"4/15-banking",
+"4/19-banking-likhito",
+"4/03-bd-orthoniti"
+]
+},
+{
+"u": "https://erecruitment.bb.org.bd/",
+"t": "বাংলাদেশ ব্যাংক নিয়োগ",
+"d": "এডি ও সমন্বিত ব্যাংকের বিজ্ঞপ্তি ও প্রবেশপত্র",
+"k": "official",
+"at": [
+"5/02-bb-ad",
+"5/03-bank-so"
+]
+},
+{
+"u": "https://www.bb.org.bd/en/index.php/monetaryactivity/monetary_policy",
+"t": "মুদ্রানীতি বিবৃতি",
+"d": "নীতি সুদহার ও লক্ষ্যমাত্রার মূল দলিল",
+"k": "official",
+"at": [
+"4/15-banking",
+"4/19-banking-likhito"
+]
+},
+{
+"u": "https://www.bb.org.bd/en/index.php/econdata/index",
+"t": "অর্থনৈতিক উপাত্ত",
+"d": "রিজার্ভ, রেমিট্যান্স, আমদানি-রপ্তানি",
+"k": "official",
+"at": [
+"4/03-bd-orthoniti",
+"4/19-banking-likhito"
+]
+},
+{
+"u": "https://bbs.gov.bd/",
+"t": "বাংলাদেশ পরিসংখ্যান ব্যুরো",
+"d": "জনশুমারি, জিডিপি, মূল্যস্ফীতি",
+"k": "official",
+"at": [
+"4/04-bd-jonosongkha",
+"4/03-bd-orthoniti"
+]
+},
+{
+"u": "http://bdlaws.minlaw.gov.bd/act-367.html",
+"t": "বাংলাদেশের সংবিধান",
+"d": "অনুচ্ছেদ ধরে মূল পাঠ",
+"k": "official",
+"at": [
+"4/02-songbidhan"
+]
+},
+{
+"u": "http://bdlaws.minlaw.gov.bd/",
+"t": "বাংলাদেশের আইন",
+"d": "সব আইনের মূল পাঠ",
+"k": "official",
+"at": [
+"4/02-songbidhan",
+"5/06-sub-registrar"
+]
+},
+{
+"u": "https://minlaw.gov.bd/",
+"t": "আইন, বিচার ও সংসদ বিষয়ক মন্ত্রণালয়",
+"d": "বিজ্ঞপ্তি ও নিবন্ধন সংক্রান্ত তথ্য",
+"k": "official",
+"at": [
+"5/06-sub-registrar"
+]
+},
+{
+"u": "https://rd.gov.bd/",
+"t": "নিবন্ধন অধিদপ্তর",
+"d": "দলিল নিবন্ধনের নিয়ম ও ফি",
+"k": "official",
+"at": [
+"5/06-sub-registrar"
+]
+},
+{
+"u": "https://www.parliament.gov.bd/",
+"t": "জাতীয় সংসদ",
+"d": "সংসদ ও বিল",
+"k": "official",
+"at": [
+"4/02-songbidhan",
+"4/17-rajniti-gonomaddhom"
+]
+},
+{
+"u": "https://cabinet.gov.bd/",
+"t": "মন্ত্রিপরিষদ বিভাগ",
+"d": "সরকারের কাঠামো ও প্রজ্ঞাপন",
+"k": "official",
+"at": [
+"4/02-songbidhan"
+]
+},
+{
+"u": "https://mof.gov.bd/",
+"t": "অর্থ বিভাগ",
+"d": "বাজেট ও অর্থনৈতিক সমীক্ষা",
+"k": "official",
+"at": [
+"4/03-bd-orthoniti",
+"4/19-banking-likhito"
+]
+},
+{
+"u": "https://plancomm.gov.bd/",
+"t": "পরিকল্পনা কমিশন",
+"d": "পঞ্চবার্ষিক পরিকল্পনা ও এডিপি",
+"k": "official",
+"at": [
+"4/03-bd-orthoniti"
+]
+},
+{
+"u": "https://epb.gov.bd/",
+"t": "রপ্তানি উন্নয়ন ব্যুরো",
+"d": "রপ্তানির হিসাব",
+"k": "official",
+"at": [
+"4/03-bd-orthoniti"
+]
+},
+{
+"u": "https://petrobangla.org.bd/",
+"t": "পেট্রোবাংলা",
+"d": "বিজ্ঞপ্তি ও গ্যাস উৎপাদনের তথ্য",
+"k": "official",
+"at": [
+"5/05-petrobangla-bcic",
+"4/03-bd-orthoniti"
+]
+},
+{
+"u": "https://bcic.gov.bd/",
+"t": "বিসিআইসি",
+"d": "বিজ্ঞপ্তি ও কারখানার তথ্য",
+"k": "official",
+"at": [
+"5/05-petrobangla-bcic"
+]
+},
+{
+"u": "https://www.iba-du.edu/",
+"t": "আইবিএ, ঢাকা বিশ্ববিদ্যালয়",
+"d": "এমবিএ ভর্তি বিজ্ঞপ্তি",
+"k": "official",
+"at": [
+"5/07-iba-mba"
+]
+},
+{
+"u": "https://ddm.gov.bd/",
+"t": "দুর্যোগ ব্যবস্থাপনা অধিদপ্তর",
+"d": "দুর্যোগ পরিস্থিতি ও পরিকল্পনা",
+"k": "official",
+"at": [
+"4/09-bd-bhugol"
+]
+},
+{
+"u": "https://bmd.gov.bd/",
+"t": "আবহাওয়া অধিদপ্তর",
+"d": "সংকেত ও পূর্বাভাস",
+"k": "official",
+"at": [
+"4/09-bd-bhugol"
+]
+},
+{
+"u": "https://nctb.gov.bd/",
+"t": "এনসিটিবি",
+"d": "নবম-দশমের পাঠ্যবই",
+"k": "official",
+"at": [
+"1/01-dhoni-borno-banan",
+"1/02-shobdo-gothon",
+"1/03-pod-bakko",
+"4/10-podartho"
+]
+},
+{
+"u": "https://banglaacademy.gov.bd/",
+"t": "বাংলা একাডেমি",
+"d": "প্রমিত বানান ও পুরস্কার",
+"k": "official",
+"at": [
+"1/01-dhoni-borno-banan",
+"1/08-bangladesher-sahitto"
+]
+},
+{
+"u": "https://www.un.org/en/about-us/main-bodies",
+"t": "UN: Main Bodies",
+"d": "জাতিসংঘের ছয় অঙ্গ",
+"k": "official",
+"at": [
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://main.un.org/securitycouncil/en/content/current-members",
+"t": "UN Security Council: Current Members",
+"d": "অস্থায়ী সদস্যদের চলতি তালিকা",
+"k": "official",
+"at": [
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://www.icj-cij.org/home",
+"t": "International Court of Justice",
+"d": "মামলা ও বিচারক",
+"k": "official",
+"at": [
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://sdgs.un.org/goals",
+"t": "The 17 Goals (SDGs)",
+"d": "লক্ষ্য ও সূচক",
+"k": "official",
+"at": [
+"4/08-bishwo-bhugol",
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://www.wto.org/",
+"t": "World Trade Organization",
+"d": "সদস্য ও মন্ত্রী সম্মেলন",
+"k": "official",
+"at": [
+"4/07-bishwo-orthoniti"
+]
+},
+{
+"u": "https://www.nato.int/",
+"t": "NATO",
+"d": "সদস্য ও সম্মেলন",
+"k": "official",
+"at": [
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://www.saarc-sec.org/",
+"t": "SAARC Secretariat",
+"d": "সদস্য ও চুক্তি",
+"k": "official",
+"at": [
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://www.nobelprize.org/prizes/lists/all-nobel-prizes/",
+"t": "All Nobel Prizes",
+"d": "বছর ধরে সব বিজয়ী",
+"k": "official",
+"at": [
+"4/07-bishwo-orthoniti",
+"2/09-literature"
+]
+},
+{
+"u": "https://bn.banglapedia.org/",
+"t": "বাংলাপিডিয়া",
+"d": "বাংলাদেশের ইতিহাস ও সংস্কৃতির বিশ্বকোষ",
+"k": "reference",
+"at": [
+"4/01-bd-itihas",
+"4/04-bd-jonosongkha",
+"1/06-prachin-moddhojug"
+]
+},
+{
+"u": "https://en.banglapedia.org/index.php/Main_Page",
+"t": "Banglapedia (English)",
+"d": "National encyclopedia of Bangladesh",
+"k": "reference",
+"at": [
+"4/01-bd-itihas"
+]
+},
+{
+"u": "https://www.liberationwarmuseumbd.org/",
+"t": "মুক্তিযুদ্ধ জাদুঘর",
+"d": "দলিল ও প্রদর্শনী",
+"k": "reference",
+"at": [
+"4/01-bd-itihas"
+]
+},
+{
+"u": "https://www.tagoreweb.in/",
+"t": "রবীন্দ্র রচনাবলি",
+"d": "রবীন্দ্রনাথের সম্পূর্ণ রচনা",
+"k": "reference",
+"at": [
+"1/07-adhunik-jug"
+]
+},
+{
+"u": "https://nazrul-rachanabali.nltr.org/",
+"t": "নজরুল রচনাবলি",
+"d": "নজরুলের সম্পূর্ণ রচনা",
+"k": "reference",
+"at": [
+"1/07-adhunik-jug"
+]
+},
+{
+"u": "https://accessibledictionary.gov.bd/",
+"t": "বাংলা একাডেমির অনলাইন অভিধান",
+"d": "বাংলা ও ইংরেজি শব্দার্থ",
+"k": "reference",
+"at": [
+"1/04-shobdobhandar",
+"2/07-vocabulary"
+]
+},
+{
+"u": "https://www.ldoceonline.com/",
+"t": "Longman Dictionary",
+"d": "Meaning, collocation and pronunciation",
+"k": "reference",
+"at": [
+"2/07-vocabulary",
+"2/04-prepositions"
+]
+},
+{
+"u": "https://owl.purdue.edu/owl/general_writing/index.html",
+"t": "Purdue OWL",
+"d": "Essays, paragraphs and grammar",
+"k": "reference",
+"at": [
+"2/11-essay",
+"2/12-argument",
+"2/06-corrections"
+]
+},
+{
+"u": "https://www.bbc.co.uk/learningenglish",
+"t": "BBC Learning English",
+"d": "Grammar and vocabulary lessons",
+"k": "reference",
+"at": [
+"2/02-verbs",
+"2/07-vocabulary"
+]
+},
+{
+"u": "https://www.poetryfoundation.org/",
+"t": "Poetry Foundation",
+"d": "Poets and full poems",
+"k": "reference",
+"at": [
+"2/09-literature"
+]
+},
+{
+"u": "https://www.gutenberg.org/",
+"t": "Project Gutenberg",
+"d": "Free classic books",
+"k": "reference",
+"at": [
+"2/09-literature"
+]
+},
+{
+"u": "https://www.mathsisfun.com/percentage.html",
+"t": "Percents explained",
+"d": "Pictures and practice",
+"k": "reference",
+"at": [
+"3/02-shotokora"
+]
+},
+{
+"u": "https://www.mathsisfun.com/combinatorics/combinations-permutations.html",
+"t": "Combinations and permutations",
+"d": "Which one to use, with examples",
+"k": "reference",
+"at": [
+"3/07-dhara-set"
+]
+},
+{
+"u": "https://www.mathsisfun.com/geometry/index.html",
+"t": "Geometry",
+"d": "Every shape and theorem, illustrated",
+"k": "reference",
+"at": [
+"3/08-jyamiti",
+"3/09-porimiti"
+]
+},
+{
+"u": "https://www.desmos.com/calculator",
+"t": "Desmos",
+"d": "সমীকরণ লিখলেই লেখচিত্র",
+"k": "tool",
+"at": [
+"3/05-bijganit",
+"3/10-trikonmiti"
+]
+},
+{
+"u": "https://www.geogebra.org/geometry",
+"t": "GeoGebra Geometry",
+"d": "চিত্র এঁকে উপপাদ্য যাচাই",
+"k": "tool",
+"at": [
+"3/08-jyamiti",
+"3/10-trikonmiti"
+]
+},
+{
+"u": "https://www.wolframalpha.com/",
+"t": "Wolfram Alpha",
+"d": "উত্তর মিলিয়ে দেখা",
+"k": "tool",
+"at": [
+"3/05-bijganit",
+"3/06-suchok-log"
+]
+},
+{
+"u": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+"t": "PhET: Circuit Construction Kit",
+"d": "বর্তনী বানিয়ে ওহমের সূত্র",
+"k": "tool",
+"at": [
+"4/10a-torit-electronics"
+]
+},
+{
+"u": "https://phet.colorado.edu/en/simulations/waves-intro",
+"t": "PhET: Waves Intro",
+"d": "শব্দ, পানি ও আলোর তরঙ্গ",
+"k": "tool",
+"at": [
+"4/10-podartho"
+]
+},
+{
+"u": "https://ptable.com/",
+"t": "Ptable",
+"d": "পর্যায় সারণি, মৌলের ধর্ম",
+"k": "tool",
+"at": [
+"4/11-rosayon"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=Rm6UdfRs3gw",
+"t": "Compound interest introduction",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/02-shotokora"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=inayVc1w72M",
+"t": "Intro to compound interest",
+"d": "Khan Academy India",
+"k": "video",
+"at": [
+"3/02-shotokora"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=pLG5j6isgRs",
+"t": "The Rule of 72",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/02-shotokora"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=EbbLsUKgbhE",
+"t": "অনুপাত, ভগ্নাংশ, দশমিক ও শতকরার তুল্যতা",
+"d": "Math Samachar, বাংলা",
+"k": "video",
+"at": [
+"3/02-shotokora",
+"3/03-anupat"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=tNTapZ2s4zQ",
+"t": "Distance = rate × time word problem",
+"d": "Mathbyfives",
+"k": "video",
+"at": [
+"3/04-somoy-kaj"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=d8vvVjfTbYY",
+"t": "Rate problem using fractions",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/04-somoy-kaj"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=eCz-b90ElFo",
+"t": "Distance, rate, time word problems",
+"d": "You Can Learn Math with Alyssa",
+"k": "video",
+"at": [
+"3/04-somoy-kaj"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=mQTWzLpCcW0",
+"t": "Introduction to Logarithms",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/06-suchok-log"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=_cooC3yG_p0",
+"t": "Introduction to arithmetic sequences",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/07-dhara-set"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=XqQTXW7XfYA",
+"t": "Permutations",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/07-dhara-set"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=bCxMhncR7PU",
+"t": "Combinations",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/07-dhara-set"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=uzkc-qNVoOk",
+"t": "Probability explained",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/07-dhara-set"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=xSc4oLA9e8o",
+"t": "Compound probability of independent events",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/07-dhara-set"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=q28H5NY5UVU",
+"t": "Pythagorean Theorem I (visual proof)",
+"d": "Mathematical Visual Proofs",
+"k": "video",
+"at": [
+"3/08-jyamiti"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=yfGtbNgcrQ8",
+"t": "Pythagorean Theorem II (visual proof)",
+"d": "Mathematical Visual Proofs",
+"k": "video",
+"at": [
+"3/08-jyamiti"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=-UBLutigNMM",
+"t": "Circle Area (classic visual proof)",
+"d": "Mathematical Visual Proofs",
+"k": "video",
+"at": [
+"3/09-porimiti"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=RGBR92dS3_I",
+"t": "Area of a Circle: quick visual proof",
+"d": "tecmath",
+"k": "video",
+"at": [
+"3/09-porimiti"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=F21S9Wpi0y8",
+"t": "Basic Trigonometry",
+"d": "Khan Academy",
+"k": "video",
+"at": [
+"3/10-trikonmiti"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=q8X_mt7kHl0",
+"t": "ত্রিকোণমিতিক অনুপাত মনে রাখার উপায়",
+"d": "Shikhte Chai, বাংলা",
+"k": "video",
+"at": [
+"3/10-trikonmiti"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=38QqDrckyxM",
+"t": "Active and passive voice",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/03-voice-narration"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=nI5zaB6QL-o",
+"t": "Present and past passives",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/03-voice-narration"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=L-wTVCByxzk",
+"t": "How to use reported speech",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/03-voice-narration"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=K-MKAjvvcsw",
+"t": "Zero and first conditional",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/05-transformation"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=3OuqzHxlrHc",
+"t": "The second conditional",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/05-transformation"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=P4_kqBsj2sE",
+"t": "The third conditional",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/05-transformation"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=1iC_rULeuZc",
+"t": "Defining relative clauses",
+"d": "BBC Learning English, 6 Minute Grammar",
+"k": "video",
+"at": [
+"2/05-transformation"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=ppyws3GdZ2E",
+"t": "Defining and non-defining relative clauses",
+"d": "BBC Learning English",
+"k": "video",
+"at": [
+"2/05-transformation"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=vVPT3pbzHis",
+"t": "Subject-verb agreement 1",
+"d": "BBC Learning English",
+"k": "video",
+"at": [
+"2/02-verbs",
+"2/06-corrections"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=te7RwKJ14OA",
+"t": "Subject-verb agreement 2",
+"d": "BBC Learning English",
+"k": "video",
+"at": [
+"2/02-verbs",
+"2/06-corrections"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=yY89V2jX36E",
+"t": "Subject-verb agreement 3",
+"d": "BBC Learning English",
+"k": "video",
+"at": [
+"2/02-verbs",
+"2/06-corrections"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=oA-QfDr1zEU",
+"t": "সমাস কি, কত প্রকার",
+"d": "Darpon School",
+"k": "video",
+"at": [
+"1/02-shobdo-gothon"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=u4XLSyEAhGQ",
+"t": "সমাস নির্ণয়ের সহজ উপায়",
+"d": "VSCE Academy",
+"k": "video",
+"at": [
+"1/02-shobdo-gothon"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=kY3uhNfKbzo",
+"t": "চর্যাপদ: প্রাচীন যুগ",
+"d": "BCS Tube",
+"k": "video",
+"at": [
+"1/06-prachin-moddhojug"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=yajC_DcAdpo",
+"t": "Stop Genocide (1971)",
+"d": "জহির রায়হানের প্রামাণ্যচিত্র",
+"k": "video",
+"at": [
+"4/01-bd-itihas"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=QoIafzc0k74",
+"t": "How does the United Nations work?",
+"d": "RMIT University",
+"k": "video",
+"at": [
+"4/05-antorjatik-songothon"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=eo5XndJaz-Y",
+"t": "The simple story of photosynthesis and food",
+"d": "TED-Ed",
+"k": "video",
+"at": [
+"4/12-jibbiggyan"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=ZoqMiFKspAA",
+"t": "How Computers Work: Circuits & Logic",
+"d": "Code.org series",
+"k": "video",
+"at": [
+"4/13-ict"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=1GSjbWt0c9M",
+"t": "Representing numbers and letters with binary",
+"d": "CrashCourse",
+"k": "video",
+"at": [
+"4/13-ict"
+]
+},
+{
+"u": "https://www.youtube.com/watch?v=ewokFOSxabs",
+"t": "Binary & Data",
+"d": "Khan Academy and Code.org",
+"k": "video",
+"at": [
+"4/13-ict"
+]
+},
+{
+"u": "https://www.bssnews.net/news/440038",
+"t": "এলডিসি উত্তরণ তিন বছর পেছাল",
+"d": "বাসস, অক্টোবর ২০২৬",
+"k": "news",
+"at": [
+"4/03-bd-orthoniti",
+"5/10-current-affairs",
+"1/11-rochona-onubad"
+]
+},
+{
+"u": "https://en.prothomalo.com/bangladesh/addcsizr3s",
+"t": "LDC graduation postponed to November 2029",
+"d": "Prothom Alo English",
+"k": "news",
+"at": [
+"5/10-current-affairs",
+"2/11-essay"
+]
+},
+{
+"u": "https://en.prothomalo.com/bangladesh/oh4b879mho",
+"t": "Parliament passes Tk 9.38 trillion budget for FY26-27",
+"d": "Prothom Alo English",
+"k": "news",
+"at": [
+"4/03-bd-orthoniti",
+"5/10-current-affairs"
+]
+},
+{
+"u": "https://thefinancialexpress.com.bd/bangladesh/js-passes-tk-938-trillion-budget-for-fy27",
+"t": "JS passes Tk 9.38 trillion budget for FY27",
+"d": "The Financial Express",
+"k": "news",
+"at": [
+"4/19-banking-likhito",
+"5/10-current-affairs"
+]
+},
+{
+"u": "https://www.bssnews.net/",
+"t": "বাসস",
+"d": "সরকারি বার্তা সংস্থা",
+"k": "news",
+"at": [
+"5/10-current-affairs"
+]
+},
+{
+"u": "https://www.prothomalo.com/",
+"t": "প্রথম আলো",
+"d": "দৈনিক",
+"k": "news",
+"at": [
+"5/10-current-affairs"
+]
+},
+{
+"u": "https://www.thedailystar.net/",
+"t": "The Daily Star",
+"d": "English daily",
+"k": "news",
+"at": [
+"5/10-current-affairs"
+]
+},
+{
+"u": "https://www.tbsnews.net/",
+"t": "The Business Standard",
+"d": "Economy and business",
+"k": "news",
+"at": [
+"5/10-current-affairs"
+]
+},
+{
+"u": "https://www.bbc.com/bengali",
+"t": "বিবিসি বাংলা",
+"d": "আন্তর্জাতিক খবর",
+"k": "news",
+"at": [
+"5/10-current-affairs"
+]
+}
+],
+"terms": {
+"চর্যাপদ": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%A6",
+"শ্রীকৃষ্ণকীর্তন": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%95%E0%A7%83%E0%A6%B7%E0%A7%8D%E0%A6%A3%E0%A6%95%E0%A7%80%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%A8",
+"মঙ্গলকাব্য": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A7%8D%E0%A6%AF",
+"মনসামঙ্গল": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%A8%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2",
+"চণ্ডীমঙ্গল": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%80%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2",
+"অন্নদামঙ্গল": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%A6%E0%A6%BE%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2",
+"বৈষ্ণব পদাবলি": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%88%E0%A6%B7%E0%A7%8D%E0%A6%A3%E0%A6%AC_%E0%A6%AA%E0%A6%A6%E0%A6%BE%E0%A6%AC%E0%A6%B2%E0%A6%BF",
+"আলাওল": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%93%E0%A6%B2",
+"সৈয়দ সুলতান": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6_%E0%A6%B8%E0%A7%81%E0%A6%B2%E0%A6%A4%E0%A6%BE%E0%A6%A8",
+"শাহ মুহম্মদ সগীর": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%BE%E0%A6%B9_%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6_%E0%A6%B8%E0%A6%97%E0%A7%80%E0%A6%B0",
+"ভারতচন্দ্র রায়": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A6%BE%E0%A6%B0%E0%A6%A4%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+"মালাধর বসু": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%A7%E0%A6%B0_%E0%A6%AC%E0%A6%B8%E0%A7%81",
+"কৃত্তিবাস ওঝা": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B8_%E0%A6%93%E0%A6%9D%E0%A6%BE",
+"কাশীরাম দাস": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%B6%E0%A7%80%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%A6%E0%A6%BE%E0%A6%B8",
+"দৌলত কাজী": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A7%8C%E0%A6%B2%E0%A6%A4_%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80",
+"ফোর্ট উইলিয়াম কলেজ": "https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F_%E0%A6%89%E0%A6%87%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE_%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C",
+"ঈশ্বরচন্দ্র বিদ্যাসাগর": "https://bn.wikipedia.org/wiki/%E0%A6%88%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A6%B0",
+"মাইকেল মধুসূদন দত্ত": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%87%E0%A6%B2_%E0%A6%AE%E0%A6%A7%E0%A7%81%E0%A6%B8%E0%A7%82%E0%A6%A6%E0%A6%A8_%E0%A6%A6%E0%A6%A4%E0%A7%8D%E0%A6%A4",
+"বঙ্কিমচন্দ্র চট্টোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+"রবীন্দ্রনাথ ঠাকুর": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%A0%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A6%B0",
+"কাজী নজরুল ইসলাম": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%9C%E0%A7%80_%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%81%E0%A6%B2_%E0%A6%87%E0%A6%B8%E0%A6%B2%E0%A6%BE%E0%A6%AE",
+"জীবনানন্দ দাশ": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A7%80%E0%A6%AC%E0%A6%A8%E0%A6%BE%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6_%E0%A6%A6%E0%A6%BE%E0%A6%B6",
+"মীর মশাররফ হোসেন": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%80%E0%A6%B0_%E0%A6%AE%E0%A6%B6%E0%A6%BE%E0%A6%B0%E0%A6%B0%E0%A6%AB_%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8",
+"দীনবন্ধু মিত্র": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A7%80%E0%A6%A8%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%81_%E0%A6%AE%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0",
+"প্যারীচাঁদ মিত্র": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A7%80%E0%A6%9A%E0%A6%BE%E0%A6%81%E0%A6%A6_%E0%A6%AE%E0%A6%BF%E0%A6%A4%E0%A7%8D%E0%A6%B0",
+"শরৎচন্দ্র চট্টোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%B0%E0%A7%8E%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+"মানিক বন্দ্যোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%95_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+"বিভূতিভূষণ বন্দ্যোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A7%82%E0%A6%A4%E0%A6%BF%E0%A6%AD%E0%A7%82%E0%A6%B7%E0%A6%A3_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+"সৈয়দ ওয়ালীউল্লাহ": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%88%E0%A6%AF%E0%A6%BC%E0%A6%A6_%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%89%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9",
+"শামসুর রাহমান": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%BE%E0%A6%AE%E0%A6%B8%E0%A7%81%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%B9%E0%A6%AE%E0%A6%BE%E0%A6%A8",
+"আল মাহমুদ": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2_%E0%A6%AE%E0%A6%BE%E0%A6%B9%E0%A6%AE%E0%A7%81%E0%A6%A6",
+"মুনীর চৌধুরী": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%80%E0%A6%B0_%E0%A6%9A%E0%A7%8C%E0%A6%A7%E0%A7%81%E0%A6%B0%E0%A7%80",
+"জহির রায়হান": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%B9%E0%A6%BF%E0%A6%B0_%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%B9%E0%A6%BE%E0%A6%A8",
+"ফররুখ আহমদ": "https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A6%B0%E0%A6%B0%E0%A7%81%E0%A6%96_%E0%A6%86%E0%A6%B9%E0%A6%AE%E0%A6%A6",
+"সুফিয়া কামাল": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%AB%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B2",
+"আখতারুজ্জামান ইলিয়াস": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%96%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%9C%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%A8_%E0%A6%87%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B8",
+"হুমায়ূন আহমেদ": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A7%81%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%82%E0%A6%A8_%E0%A6%86%E0%A6%B9%E0%A6%AE%E0%A7%87%E0%A6%A6",
+"সেলিম আল দীন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%87%E0%A6%B2%E0%A6%BF%E0%A6%AE_%E0%A6%86%E0%A6%B2_%E0%A6%A6%E0%A7%80%E0%A6%A8",
+"হাসান আজিজুল হক": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8_%E0%A6%86%E0%A6%9C%E0%A6%BF%E0%A6%9C%E0%A7%81%E0%A6%B2_%E0%A6%B9%E0%A6%95",
+"বেগম রোকেয়া": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%97%E0%A6%AE_%E0%A6%B0%E0%A7%8B%E0%A6%95%E0%A7%87%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+"মুহম্মদ শহীদুল্লাহ": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6_%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6%E0%A7%81%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9",
+"সুনীতিকুমার চট্টোপাধ্যায়": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A6%BE%E0%A6%B0_%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AA%E0%A6%BE%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AF%E0%A6%BC",
+"বাংলা একাডেমি": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%8F%E0%A6%95%E0%A6%BE%E0%A6%A1%E0%A7%87%E0%A6%AE%E0%A6%BF",
+"কল্লোল যুগ": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%B2_%E0%A6%AF%E0%A7%81%E0%A6%97",
+"সবুজপত্র": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%AC%E0%A7%81%E0%A6%9C%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%B0",
+"সওগাত": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%93%E0%A6%97%E0%A6%BE%E0%A6%A4",
+"পুণ্ড্র": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%81%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A7%E0%A6%A8",
+"বরেন্দ্র": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%B0%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0",
+"হরিকেল": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2",
+"সমতট": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%AE%E0%A6%A4%E0%A6%9F",
+"বঙ্গ": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%99%E0%A7%8D%E0%A6%97",
+"মহাস্থানগড়": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%A1%E0%A6%BC",
+"ময়নামতি": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%A4%E0%A6%BF",
+"পাহাড়পুর": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%AC%E0%A7%8C%E0%A6%A6%E0%A7%8D%E0%A6%A7_%E0%A6%AC%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B0",
+"উয়ারী-বটেশ্বর": "https://bn.wikipedia.org/wiki/%E0%A6%89%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0%E0%A7%80-%E0%A6%AC%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0",
+"শশাঙ্ক": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A6%B6%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%95",
+"বখতিয়ার খলজি": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A6_%E0%A6%AC%E0%A6%96%E0%A6%A4%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0_%E0%A6%96%E0%A6%B2%E0%A6%9C%E0%A6%BF",
+"আলাউদ্দিন হোসেন শাহ": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%A8_%E0%A6%B9%E0%A7%8B%E0%A6%B8%E0%A7%87%E0%A6%A8_%E0%A6%B6%E0%A6%BE%E0%A6%B9",
+"বারো ভূঁইয়া": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A7%8B_%E0%A6%AD%E0%A7%82%E0%A6%81%E0%A6%87%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+"ঈসা খান": "https://bn.wikipedia.org/wiki/%E0%A6%88%E0%A6%B6%E0%A6%BE_%E0%A6%96%E0%A6%BE%E0%A6%81",
+"মুর্শিদকুলী খান": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%B6%E0%A6%BF%E0%A6%A6%E0%A6%95%E0%A7%81%E0%A6%B2%E0%A6%BF_%E0%A6%96%E0%A6%BE%E0%A6%81",
+"সিরাজউদ্দৌলা": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%A6%E0%A7%8C%E0%A6%B2%E0%A6%BE",
+"পলাশীর যুদ্ধ": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%B2%E0%A6%BE%E0%A6%B6%E0%A7%80%E0%A6%B0_%E0%A6%AF%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%A7",
+"চিরস্থায়ী বন্দোবস্ত": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BF%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8B%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A4",
+"ছিয়াত্তরের মন্বন্তর": "https://bn.wikipedia.org/wiki/%E0%A6%9B%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0",
+"ফরায়েজি আন্দোলন": "https://bn.wikipedia.org/wiki/%E0%A6%AB%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9C%E0%A6%BF_%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8B%E0%A6%B2%E0%A6%A8",
+"তিতুমীর": "https://bn.wikipedia.org/wiki/%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A7%81%E0%A6%AE%E0%A7%80%E0%A6%B0",
+"হাজী শরীয়তুল্লাহ": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%9C%E0%A7%80_%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%A4%E0%A7%81%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9",
+"লাহোর প্রস্তাব": "https://bn.wikipedia.org/wiki/%E0%A6%B2%E0%A6%BE%E0%A6%B9%E0%A7%8B%E0%A6%B0_%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%AC",
+"ভাষা আন্দোলন": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AD%E0%A6%BE%E0%A6%B7%E0%A6%BE_%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8B%E0%A6%B2%E0%A6%A8",
+"যুক্তফ্রন্ট": "https://bn.wikipedia.org/wiki/%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%9F",
+"আগরতলা ষড়যন্ত্র মামলা": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%97%E0%A6%B0%E0%A6%A4%E0%A6%B2%E0%A6%BE_%E0%A6%B7%E0%A6%A1%E0%A6%BC%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%B0_%E0%A6%AE%E0%A6%BE%E0%A6%AE%E0%A6%B2%E0%A6%BE",
+"মুজিবনগর সরকার": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%9C%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0",
+"অপারেশন সার্চলাইট": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B6%E0%A6%A8_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9A%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%9F",
+"বীরশ্রেষ্ঠ": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%80%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B7%E0%A7%8D%E0%A6%A0",
+"মুক্তিবাহিনী": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A6%BF%E0%A6%A8%E0%A7%80",
+"জাতীয় স্মৃতিসৌধ": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%B8%E0%A7%8D%E0%A6%AE%E0%A7%83%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A7%8C%E0%A6%A7",
+"কেন্দ্রীয় শহীদ মিনার": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%B6%E0%A6%B9%E0%A7%80%E0%A6%A6_%E0%A6%AE%E0%A6%BF%E0%A6%A8%E0%A6%BE%E0%A6%B0",
+"সুন্দরবন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%A8",
+"সেন্ট মার্টিন দ্বীপ": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F_%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8_%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA",
+"চলন বিল": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%B2%E0%A6%A8_%E0%A6%AC%E0%A6%BF%E0%A6%B2",
+"কাপ্তাই বাঁধ": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%87_%E0%A6%AC%E0%A6%BE%E0%A6%81%E0%A6%A7",
+"পদ্মা সেতু": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%A6%E0%A7%8D%E0%A6%AE%E0%A6%BE_%E0%A6%B8%E0%A7%87%E0%A6%A4%E0%A7%81",
+"চট্টগ্রাম বন্দর": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0",
+"মোংলা বন্দর": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%8B%E0%A6%82%E0%A6%B2%E0%A6%BE_%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%B0",
+"চাকমা": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BE%E0%A6%95%E0%A6%AE%E0%A6%BE",
+"মারমা": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A6%BE",
+"সাঁওতাল": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BE%E0%A6%81%E0%A6%93%E0%A6%A4%E0%A6%BE%E0%A6%B2",
+"গারো": "https://bn.wikipedia.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8B",
+"খাসিয়া": "https://bn.wikipedia.org/wiki/%E0%A6%96%E0%A6%BE%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+"জাতিসংঘ": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%B8%E0%A6%82%E0%A6%98",
+"সার্ক": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3_%E0%A6%8F%E0%A6%B6%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%86%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%B2%E0%A6%BF%E0%A6%95_%E0%A6%B8%E0%A6%B9%E0%A6%AF%E0%A7%8B%E0%A6%97%E0%A6%BF%E0%A6%A4%E0%A6%BE_%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE",
+"আসিয়ান": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%A8",
+"বিশ্ব বাণিজ্য সংস্থা": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC_%E0%A6%AC%E0%A6%BE%E0%A6%A3%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%AF_%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE",
+"এশীয় উন্নয়ন ব্যাংক": "https://bn.wikipedia.org/wiki/%E0%A6%8F%E0%A6%B6%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%AF%E0%A6%BC%E0%A6%A8_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95",
+"ন্যাটো": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9F%E0%A7%8B",
+"ইউরোপীয় ইউনিয়ন": "https://bn.wikipedia.org/wiki/%E0%A6%87%E0%A6%89%E0%A6%B0%E0%A7%8B%E0%A6%AA%E0%A7%80%E0%A6%AF%E0%A6%BC_%E0%A6%87%E0%A6%89%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%A8",
+"আন্তর্জাতিক আদালত": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95_%E0%A6%AC%E0%A6%BF%E0%A6%9A%E0%A6%BE%E0%A6%B0_%E0%A6%86%E0%A6%A6%E0%A6%BE%E0%A6%B2%E0%A6%A4",
+"ব্রিকস": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%8D%E2%80%8C%E0%A6%B8",
+"বিমসটেক": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%B8%E0%A6%9F%E0%A7%87%E0%A6%95",
+"ওপেক": "https://bn.wikipedia.org/wiki/%E0%A6%93%E0%A6%AA%E0%A7%87%E0%A6%95",
+"জেনেভা কনভেনশন": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A7%87%E0%A6%A8%E0%A7%87%E0%A6%AD%E0%A6%BE_%E0%A6%95%E0%A6%A8%E0%A6%AD%E0%A7%87%E0%A6%A8%E0%A6%B6%E0%A6%A8",
+"প্যারিস চুক্তি": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%B8_%E0%A6%9A%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF",
+"সুয়েজ খাল": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%9C_%E0%A6%96%E0%A6%BE%E0%A6%B2",
+"পানামা খাল": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%BE_%E0%A6%96%E0%A6%BE%E0%A6%B2",
+"মুদ্রাস্ফীতি": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%AB%E0%A7%80%E0%A6%A4%E0%A6%BF",
+"মোট দেশজ উৎপাদন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A7%82%E0%A6%B2_%E0%A6%85%E0%A6%AD%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%80%E0%A6%A3_%E0%A6%89%E0%A7%8E%E0%A6%AA%E0%A6%BE%E0%A6%A6%E0%A6%A8",
+"সালোকসংশ্লেষণ": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A7%8B%E0%A6%95%E0%A6%B8%E0%A6%82%E0%A6%B6%E0%A7%8D%E0%A6%B2%E0%A7%87%E0%A6%B7%E0%A6%A3",
+"ট্রানজিস্টর": "https://bn.wikipedia.org/wiki/%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%9C%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%B0",
+"অর্ধপরিবাহী": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A7%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%80",
+"ট্রান্সফরমার": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A7%82%E0%A6%AA%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A6%95",
+"ডিএনএ": "https://bn.wikipedia.org/wiki/%E0%A6%A1%E0%A6%BF%E0%A6%8F%E0%A6%A8%E0%A6%8F",
+"হিমোগ্লোবিন": "https://bn.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BF%E0%A6%AE%E0%A7%8B%E0%A6%97%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%AC%E0%A6%BF%E0%A6%A8",
+"ওজোন স্তর": "https://bn.wikipedia.org/wiki/%E0%A6%93%E0%A6%9C%E0%A7%8B%E0%A6%A8_%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%B0",
+"ব্লকচেইন": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8D%E0%A6%B2%E0%A6%95%E0%A6%9A%E0%A7%87%E0%A6%87%E0%A6%A8",
+"কৃত্রিম বুদ্ধিমত্তা": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A6%BF%E0%A6%AE_%E0%A6%AC%E0%A7%81%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A6%BF%E0%A6%AE%E0%A6%A4%E0%A7%8D%E0%A6%A4%E0%A6%BE",
+"অপারেটিং সিস্টেম": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%9F%E0%A6%BF%E0%A6%82_%E0%A6%B8%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%AE",
+"সুশাসন": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%B6%E0%A6%BE%E0%A6%B8%E0%A6%A8"
+}
+}
