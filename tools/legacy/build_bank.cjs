@@ -61,8 +61,18 @@ for(const v of idx.vols)for(const p of v.parts)for(const c of p.ch){const d=JSON
 // ---- duplicates: exact stem+options, then near-identical stems sharing the option set ----
 const okey=o=>o.map(norm).filter(Boolean).sort().join('|');const byStem=new Map(),byOpt=new Map(),groups=[];
 const grams=s=>{const n=norm(s),r=new Set();for(let i=0;i<n.length-2;i++)r.add(n.slice(i,i+3));return r};const sim=(a,b)=>{let k=0;for(const x of a)if(b.has(x))k++;return k/Math.max(1,a.size+b.size-k)};
-function find(s,o,g){const k=norm(s),ok=okey(o);for(const x of byStem.get(k)||[]){const A=new Set(ok.split('|'));const B=x.ok.split('|');if(B.filter(y=>A.has(y)).length>=Math.min(2,B.length))return x}
- for(const x of byOpt.get(ok)||[])if(sim(g,x.g)>=.55)return x;return null}
+// norm() forgives spelling and LaTeX, so it also forgets minus signs and decimal points: never trust it alone to say which option is right.
+const strict=s=>plain(s).normalize('NFC').replace(/[০-৯]/g,c=>BN.indexOf(c)).replace(/[−–]/g,'-').replace(/\\(?:left|right|text|,|;|quad)/g,'').toLowerCase().replace(/[\s'"‘’“”।{}$\\]/g,'');
+// the place, in the shared option list, of the option a tool marks right (-1: not there)
+const place=(x,q)=>{const t=q.o[q.a];if(q.o.length===x.o.length&&q.o.every((v,i)=>norm(v)===norm(x.o[i])))return q.a;const h=x.o.map((v,i)=>i).filter(i=>strict(x.o[i])===strict(t));if(h.length===1)return h[0];const l=x.o.map((v,i)=>i).filter(i=>norm(x.o[i])===norm(t));if(l.length===1)return l[0];if(l.length)return -1;const m=x.o.map((v,i)=>[lev(norm(v),norm(t)),i]).sort((a,b)=>a[0]-b[0]);return /\d/.test(norm(t))||norm(t).length<5||m[0][0]>2||m[1]&&m[1][0]<=m[0][0]+1?-1:m[0][1]};
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+// two stems that swap one thing for another ('river' for 'Dhaka', 12 for 15) are two questions however alike they look
+const bare=s=>plain(s).normalize('NFC').replace(/[০-৯]/g,c=>BN.indexOf(c)).replace(/[−–]/g,'-').replace(/[(\[][^)\]]*(?:BCS|বিসিএস|ব্যাংক|Bank|পরীক্ষা)[^)\]]*[)\]]/gi,' ').replace(/\\[a-z]+/gi,' ').toLowerCase();
+const nums=s=>(bare(s).match(/\d+(?:\.\d+)?/g)||[]).sort().join(),neg=s=>(bare(s).match(/(?:^|[\s=(,+*/])-\s*[\da-z(]/g)||[]).length;
+const swapped=(a,b)=>{const T=s=>[...new Set(bare(s).match(/[\p{L}\p{M}\p{N}]+/gu)||[])],A=T(a),B=T(b),near=(x,l)=>l.some(y=>x===y||(Math.min(x.length,y.length)>3&&(x.startsWith(y)||y.startsWith(x)||lev(x,y)<=(Math.max(x.length,y.length)>5?2:1))));return A.some(x=>!near(x,B))&&B.some(x=>!near(x,A))};
+const same=(a,b)=>nums(a)===nums(b)&&neg(a)===neg(b);
+function find(s,o,g){const k=norm(s),ok=okey(o);for(const x of byStem.get(k)||[]){const A=new Set(ok.split('|'));const B=x.ok.split('|');if(B.filter(y=>A.has(y)).length>=Math.min(2,B.length)&&same(s,x.s))return x}
+ for(const x of byOpt.get(ok)||[])if(sim(g,x.g)>=.55&&same(s,x.s)&&!swapped(s,x.s))return x;return null}
 function put(x){const k=norm(x.s);(byStem.get(k)||byStem.set(k,[]).get(k)).push(x);(byOpt.get(x.ok)||byOpt.set(x.ok,[]).get(x.ok)).push(x);groups.push(x)}
 for(const b of book)if(b.q.o.length>1){const o=b.q.o.map(plain);const g=grams(b.q.s);if(!find(b.q.s,o,g))put({book:b,s:b.q.s,o,ok:okey(o),g,a:Array.isArray(b.q.a)?b.q.a[0]:b.q.a??-1,src:[]})}
 const conflicts=[];for(const q of all){const g=grams(q.s);let x=find(q.s,q.o,g);if(!x){x={s:q.s,o:q.o,ok:okey(q.o),g,src:[]};put(x)}x.src.push(q)}
@@ -78,17 +88,19 @@ function classify(x){const ws=[];for(const q of x.src){ws.push(...words(q.s),...
  if(!c){let bs=-1;for(const d of docs){if(!SV[sj].includes(d.c.v))continue;if(/likhito|rochona|bhabsom|potro|essay|argument|letters|translation|comprehension|porishishto/.test(d.c.id))continue;let k=0;for(const w of ws){const y=d.w.get(w);if(y)k+=y*Math.log((docs.length+1)/df.get(w)+.01)}k/=d.n;if(INT.test(topic)&&/bd-/.test(d.c.id))k*=.6;if(k>bs){bs=k;c=d.c}}}
  return{c,sec:section(c,ws)}}
 // how often each tool's key disagrees with the verified book key (spelling variants do not count)
-const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
-const rate={};for(const x of groups)if(x.book&&x.a>=0)for(const q of x.src)if(q.a!=null){const t=rate[q.m]??={n:0,bad:0};t.n++;if(lev(norm(q.o[q.a]),norm(x.o[x.a]))>2)t.bad++}
+const rate={};for(const x of groups)if(x.book&&x.a>=0)for(const q of x.src)if(q.a!=null){const t=rate[q.m]??={n:0,bad:0};t.n++;if(place(x,q)!==x.a&&lev(norm(q.o[q.a]),norm(x.o[x.a]))>2)t.bad++}
 const LOW=new Set(Object.keys(rate).filter(m=>rate[m].bad>=3&&rate[m].bad/rate[m].n>=.07));console.log('answers marked "verify" when nothing else confirms them:',[...LOW]);
 const out={},alias={},stat={};let dupBook=0,dupTools=0,noKey=0,guess=0,disp=0;const id=x=>'L'+crypto.createHash('sha1').update(norm(x.s)+'|'+x.ok).digest('hex').slice(0,9);const usedIds=new Set();
 const EX=[['BCS',/বিসিএস|BCS|\dth|তম/i],['BB',/বাংলাদেশ ব্যাংক|Bangladesh Bank/i],['NSI',/এনএসআই|NSI/],['PETRO',/পেট্রো|Petro|গ্যাস|Gas/i],['SR',/সাব-?রেজি/],['IBA',/আইবিএ|IBA/],['BANK',/(?<!বাংলাদেশ )ব্যাংক|(?<!Bangladesh )Bank|সিনিয়র অফিসার/i],['OTHER',/প্রতিরক্ষা|পিএসসি|DGFI/]];
-for(const x of groups){if(!x.src.length)continue;const votes={};for(const q of x.src)if(q.a!=null){const t=norm(q.o[q.a]);const w=q.g?.5:1;votes[t]=(votes[t]||0)+w}const rank=Object.entries(votes).sort((a,b)=>b[1]-a[1]);
+// two old tools disagree on these spellings; checked, one is right
+const SURE=[['কোন বানানটি শুদ্ধ?','মরীচিকা'],['কোনটি শুদ্ধ?','উপর্যুক্ত']];
+for(const x of groups){if(!x.src.length)continue;const votes=new Map();for(const q of x.src)if(q.a!=null){const i=place(x,q),t=i<0?'?'+norm(q.o[q.a]):i;const w=(q.g?.5:1)*(LOW.has(q.m)?.7:1);votes.set(t,(votes.get(t)||0)+w)}const rank=[...votes].sort((a,b)=>b[1]-a[1]);
  for(const q of x.src){const s=stat[q.m]??={n:0,inBook:0,shared:0,unique:0};s.n++;if(x.book)s.inBook++;else if(new Set(x.src.map(k=>k.m)).size>1)s.shared++;else s.unique++}
- if(x.book){dupBook+=x.src.length;const qid=x.book.q.id;for(const q of x.src)(alias[q.m]??={})[q.r]=qid;const bk=x.a>=0?norm(x.o[x.a]):null;if(bk)for(const q of x.src)if(q.a!=null&&norm(q.o[q.a])!==bk)conflicts.push({type:'book-vs-tool',tool:q.m,ref:q.r,ch:x.book.ch,s:plain(x.s).slice(0,160),book:plain(x.o[x.a]),toolKey:q.o[q.a],tag:q.e});continue}
+ if(x.book){dupBook+=x.src.length;const qid=x.book.q.id;for(const q of x.src)(alias[q.m]??={})[q.r]=qid;if(x.a>=0)for(const q of x.src)if(q.a!=null&&place(x,q)!==x.a&&norm(q.o[q.a])!==norm(x.o[x.a]))conflicts.push({type:'book-vs-tool',tool:q.m,ref:q.r,ch:x.book.ch,s:plain(x.s).slice(0,160),book:plain(x.o[x.a]),toolKey:q.o[q.a],tag:q.e});continue}
  dupTools+=x.src.length-1;let qid=id(x);while(usedIds.has(qid))qid+='x';usedIds.add(qid);for(const q of x.src)(alias[q.m]??={})[q.r]=qid;
  const o={id:qid,s:nl(x.s),o:x.o.map(esc)};const {c,sec}=classify(x);o.sec=sec;
- if(rank.length){o.a=x.o.findIndex(t=>norm(t)===rank[0][0]);if(o.a<0)o.a=x.src.find(q=>q.a!=null).a}else{noKey++;o.u=3}
+ if(rank.length){const k=rank.find(r=>typeof r[0]==='number');if(k)o.a=k[0];else{noKey++;o.u=3}}else{noKey++;o.u=3}
+ const sure=SURE.find(k=>k[0]===x.s&&x.o.includes(k[1]));if(sure){o.a=x.o.indexOf(sure[1]);rank.length=1}
  if(rank.length>1){o.u=2;disp++;conflicts.push({type:'tools-disagree',ch:c.id,id:qid,s:x.s.slice(0,160),keys:x.src.filter(q=>q.a!=null).map(q=>[q.m,q.o[q.a]]),tag:x.src.map(q=>q.e).filter(Boolean)[0]||''})}else if(rank.length&&x.src.filter(q=>q.a!=null).every(q=>q.g||LOW.has(q.m))&&new Set(x.src.map(q=>q.m)).size===1){o.u=1;guess++}
  const w=x.src.map(q=>q.w).filter(Boolean).sort((a,b)=>b.length-a.length)[0];if(w)o.w=nl(w);const e=[...new Set(x.src.map(q=>String(q.e).trim()).filter(Boolean))];if(e.length){o.e=esc(e[0]);const t=e.join(' ');const k=EX.filter(([k,r])=>r.test(t)).map(k=>k[0]);if(k.length)o.x=k}
  if(x.src.some(q=>q.fig))o.fig=1;o.m=[...new Set(x.src.map(q=>q.m))];(out[c.id]??=[]).push(o)}

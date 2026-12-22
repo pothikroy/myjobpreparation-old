@@ -39,6 +39,11 @@ test('converted chapters agree with the index and hold no raw LaTeX',()=>{
   const h=d.intro+d.sec.map(s=>s.html).join('')+d.q.map(q=>[q.s,...q.o,q.w,q.t].join(' ')).join(' '),plain=h.replace(/<(span|div) class="[mM]">[\s\S]*?<\/\1>/g,'').replace(/<code>[\s\S]*?<\/code>/g,'');assert.ok(!/\\[a-zA-Z]{2,}/.test(plain),c.id+' '+(plain.match(/.{30}\\[a-zA-Z]{2,}.{20}/)||''));
   assert.ok(!/_kb\/|topic_priority|\.md\b/.test(h),c.id+' names an internal file');assert.ok(!h.includes('data-fig='),c.id+' has a picture without a file');for(const m of h.matchAll(/data-q="(\w+)"/g))assert.ok(d.q.some(q=>q.id===m[1]));for(const m of h.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,m[1])),m[1]);
   for(const m of h.matchAll(/href="#\/([^"]+)"/g)){const[v,k,s]=m[1].split('/');const t=chapters.find(x=>x.id===v+'/'+k)||(!k&&v>0&&v<6);assert.ok(t&&(!s||t.sec.some(x=>x.id===s)),c.id+' broken link '+m[1])}}});
+test('older questions keep the option their app marked right, sign and all',()=>{
+ const bank=ch=>JSON.parse(fs.readFileSync(path.join(__dirname,'../content/bank/'+ch+'.json'),'utf8'));
+ const q=bank('3/05-bijganit').find(q=>/x\+5y=16/.test(q.s));assert.equal(q.o[q.a],'2');
+ const h=bank('3/05-bijganit').find(q=>/x³\+hx\+10=0/.test(q.s));assert.equal(h.o[h.a],'−9');
+});
 test('the content version changes with the content, so saved copies are replaced',()=>assert.equal(IX.rev,require('../tools/books/rev.cjs').rev(),'run node tools/legacy/inventory.cjs after a rebuild'));
 test('every formula renders',()=>{const r=require('./books-math.cjs').check();assert.ok(r.n>4000);assert.deepEqual(r.bad,[])});
 test('syllabus lines and resource links point to existing lessons',()=>{
