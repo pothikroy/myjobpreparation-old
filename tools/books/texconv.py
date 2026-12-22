@@ -606,7 +606,8 @@ class Converter:
         self.lastrows = rows
         if self.bank and heads: self.bankcards(rows, heads)
         td = lambda c, t: f'<{t}' + (f' colspan="{c[1]}"' if c[1] > 1 else '') + (f' class="{c[2]}"' if c[2] != 'l' else '') + f'>{c[0]}</{t}>'
-        out = f'<div class="tw"><table class="n{len(cols)}">'
+        num = ' num' if heads and re.sub(r'<[^>]+>', '', rows[0][0][0]).strip() in ('#', 'ক্রম', 'নং') else ''
+        out = f'<div class="tw"><table class="n{len(cols)}{num}">'
         if heads: out += '<thead>' + ''.join('<tr>' + ''.join(td(c, 'th') for c in r) + '</tr>' for r in rows[:heads]) + '</thead>'
         out += '<tbody>' + ''.join('<tr' + (' class="grp"' if len(r) == 1 and r[0][1] > 1 else '') + '>' + ''.join(td(c, 'td') for c in r) + '</tr>' for r in rows[heads:]) + '</tbody></table></div>'
         return out

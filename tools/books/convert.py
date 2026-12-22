@@ -83,10 +83,11 @@ def jload(p, d=None):
 
 def keep_ids(new, old, key, prefix=''):
     """give items the ids they had last time: exact text first, then the closest text in the same chapter"""
-    byhash = {key(o): o['id'] for o in old}; used = set(); left = []
+    byhash = collections.defaultdict(list); used = set(); left = []
+    for o in old: byhash[key(o)].append(o['id'])   # twins with the same text keep their order, so their ids never swap
     for q in new:
-        i = byhash.get(key(q))
-        if i and i not in used: q['id'] = i; used.add(i)
+        same = byhash.get(key(q))
+        if same: q['id'] = same.pop(0); used.add(q['id'])
         else: left.append(q)
     free = [o for o in old if o['id'] not in used]; moved = 0
     for q in left:

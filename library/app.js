@@ -52,7 +52,7 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 function tex(root){if(!window.katex)return;for(const e of root.querySelectorAll('.m:not([data-tex]),.M:not([data-tex])')){const x=e.textContent;e.dataset.tex=x;try{katex.render(x,e,{throwOnError:false,strict:false,displayMode:e.classList.contains('M')})}catch(_){e.textContent=x}}fitSoon()}
 // A long inline formula cannot wrap: on a narrow screen it scrolls by itself, so the page never does.
 let fitT=0;function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(()=>{const w=document.documentElement.clientWidth,a=[...document.querySelectorAll('.m')];a.forEach(e=>e.classList.remove('wide'));const b=a.filter(e=>[...e.querySelectorAll('.base')].some(x=>{const r=x.getBoundingClientRect();return r.width&&r.width>(e.closest('p,li,div,td,th,button,label')?.clientWidth||w)+1}));b.forEach(e=>e.classList.add('wide'))})}
-addEventListener('resize',fitSoon);document.addEventListener('toggle',fitSoon,true);
+document.fonts?.addEventListener('loadingdone',fitSoon);addEventListener('resize',fitSoon);document.addEventListener('toggle',fitSoon,true);
 const bar=(v,t,l)=>`<span class="bar" role="img" aria-label="${esc(l||'')} ${bn(Math.round(t?v/t*100:0))}%"><i style="width:${t?Math.min(100,v/t*100):0}%"></i></span>`;
 const secKey=(c,s)=>c+'#'+s;
 const isRead=(c,s)=>!!S.get('read')[secKey(c,s)];
