@@ -4,24 +4,24 @@
   "bcs-english-command": 3,
   "mod-ad-study": 2
  },
- "inBooks": 2058,
- "duplicatesBetweenTools": 4371,
- "added": 14044,
+ "inBooks": 2064,
+ "duplicatesBetweenTools": 4370,
+ "added": 14039,
  "noKey": 133,
- "guessedKey": 4218,
+ "guessedKey": 4217,
  "disputedKey": 391,
  "tools": {
   "bangla-uttaran-system": {
    "n": 434,
-   "inBook": 176,
+   "inBook": 177,
    "shared": 124,
-   "unique": 134
+   "unique": 133
   },
   "bangla-sahitya-study-app": {
    "n": 2536,
-   "inBook": 204,
+   "inBook": 205,
    "shared": 307,
-   "unique": 2025
+   "unique": 2024
   },
   "bangladesh-affairs": {
    "n": 485,
@@ -37,9 +37,9 @@
   },
   "mod-ad-study": {
    "n": 970,
-   "inBook": 89,
+   "inBook": 92,
    "shared": 109,
-   "unique": 772
+   "unique": 769
   },
   "math-mental-ability-study-system": {
    "n": 1425,
@@ -55,9 +55,9 @@
   },
   "bangla-uttaran-app": {
    "n": 509,
-   "inBook": 177,
+   "inBook": 178,
    "shared": 168,
-   "unique": 164
+   "unique": 163
   },
   "bangladesh-affairs-study-app": {
    "n": 1830,
@@ -188,11 +188,11 @@
  },
  "errorRate": {
   "bangla-uttaran-system": {
-   "n": 175,
+   "n": 176,
    "bad": 4
   },
   "bangla-sahitya-study-app": {
-   "n": 203,
+   "n": 204,
    "bad": 22
   },
   "bangladesh-affairs": {
@@ -204,7 +204,7 @@
    "bad": 5
   },
   "mod-ad-study": {
-   "n": 88,
+   "n": 91,
    "bad": 6
   },
   "math-mental-ability-study-system": {
@@ -216,7 +216,7 @@
    "bad": 3
   },
   "bangla-uttaran-app": {
-   "n": 176,
+   "n": 177,
    "bad": 0
   },
   "bangladesh-affairs-study-app": {
@@ -307,14 +307,14 @@
    "pyq": 55
   },
   "4/08-bishwo-bhugol": {
-   "n": 393,
-   "pyq": 114,
-   "c": 246
+   "n": 379,
+   "pyq": 109,
+   "c": 236
   },
   "4/13-ict": {
    "n": 995,
    "pyq": 193,
-   "c": 404
+   "c": 405
   },
   "3/07-dhara-set": {
    "n": 140,
@@ -334,9 +334,9 @@
    "c": 60
   },
   "1/08-bangladesher-sahitto": {
-   "n": 323,
-   "pyq": 257,
-   "c": 213
+   "n": 329,
+   "pyq": 263,
+   "c": 216
   },
   "3/12-manosik": {
    "n": 546,
@@ -353,16 +353,16 @@
   "1/03-pod-bakko": {
    "n": 380,
    "pyq": 303,
-   "c": 190
+   "c": 191
   },
   "4/14-noitikota": {
-   "n": 564,
-   "pyq": 266,
+   "n": 562,
+   "pyq": 265,
    "c": 40
   },
   "1/01-dhoni-borno-banan": {
-   "n": 521,
-   "pyq": 349,
+   "n": 520,
+   "pyq": 348,
    "c": 103
   },
   "1/02-shobdo-gothon": {
@@ -371,106 +371,106 @@
    "c": 68
   },
   "1/04-shobdobhandar": {
-   "n": 131,
-   "pyq": 79
+   "n": 132,
+   "pyq": 80
   },
   "1/06-prachin-moddhojug": {
-   "n": 573,
-   "pyq": 145,
-   "c": 398
+   "n": 572,
+   "pyq": 144,
+   "c": 397
   },
   "1/07-adhunik-jug": {
-   "n": 484,
-   "pyq": 355,
-   "c": 175
+   "n": 478,
+   "pyq": 349,
+   "c": 172
   },
   "4/11-rosayon": {
-   "n": 236,
+   "n": 239,
    "pyq": 138,
-   "c": 116
+   "c": 119
   },
   "4/12-jibbiggyan": {
-   "n": 274,
-   "pyq": 123,
-   "c": 68
+   "n": 273,
+   "pyq": 122,
+   "c": 67
   },
   "4/10-podartho": {
-   "n": 385,
+   "n": 386,
    "pyq": 154,
-   "c": 104
+   "c": 105
   },
   "4/07-bishwo-orthoniti": {
-   "n": 197,
+   "n": 195,
    "pyq": 79,
-   "c": 101
+   "c": 109
   },
   "4/05-antorjatik-songothon": {
-   "n": 269,
-   "pyq": 149,
+   "n": 276,
+   "pyq": 153,
    "c": 139
   },
   "4/18-antorjatik-somporko": {
-   "n": 111,
-   "pyq": 81,
+   "n": 113,
+   "pyq": 83,
    "c": 5
   },
   "4/06-bishwo": {
    "n": 585,
    "pyq": 233,
-   "c": 531
+   "c": 533
   },
   "4/16-atlas": {
-   "n": 214,
-   "pyq": 65,
+   "n": 209,
+   "pyq": 64,
    "c": 113
   },
   "4/09-bd-bhugol": {
-   "n": 334,
-   "pyq": 118,
+   "n": 341,
+   "pyq": 119,
    "c": 91
   },
   "4/01-bd-itihas": {
-   "n": 484,
-   "pyq": 181,
+   "n": 485,
+   "pyq": 182,
    "c": 7
   },
   "4/03-bd-orthoniti": {
-   "n": 460,
-   "pyq": 76,
-   "c": 273
+   "n": 461,
+   "pyq": 74,
+   "c": 274
   },
   "4/02-songbidhan": {
-   "n": 463,
+   "n": 461,
    "pyq": 111,
    "c": 3
   },
   "4/04-bd-jonosongkha": {
-   "n": 248,
-   "pyq": 71,
-   "c": 108
+   "n": 249,
+   "pyq": 72,
+   "c": 107
   },
   "1/05-chondo-alonkar": {
-   "n": 59,
-   "pyq": 35,
+   "n": 57,
+   "pyq": 33,
    "c": 3
   },
   "4/15-banking": {
-   "n": 64,
-   "pyq": 27,
-   "c": 14
+   "n": 62,
+   "pyq": 29,
+   "c": 11
   },
   "3/10-trikonmiti": {
-   "n": 30,
-   "pyq": 25
+   "n": 29,
+   "pyq": 24
   },
   "3/04-somoy-kaj": {
    "n": 81,
    "pyq": 34
   },
   "4/17-rajniti-gonomaddhom": {
-   "n": 109,
-   "pyq": 23,
-   "c": 47
+   "n": 113,
+   "pyq": 22,
+   "c": 46
   },
   "4/10a-torit-electronics": {
    "n": 92,
@@ -482,16 +482,16 @@
    "pyq": 50
   },
   "3/14-analytical": {
-   "n": 42,
-   "pyq": 24
+   "n": 43,
+   "pyq": 25
   },
   "2/01-parts-of-speech": {
-   "n": 471,
-   "pyq": 129,
+   "n": 475,
+   "pyq": 131,
    "c": 189
   },
   "2/03-voice-narration": {
-   "n": 181,
+   "n": 180,
    "pyq": 37,
    "c": 17
   },
@@ -511,8 +511,8 @@
    "c": 76
   },
   "2/04-prepositions": {
-   "n": 77,
-   "pyq": 52,
+   "n": 73,
+   "pyq": 50,
    "c": 9
   },
   "2/08-reading": {
@@ -2345,7 +2345,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/03-bd-orthoniti",
+   "ch": "4/15-banking",
    "id": "Lffc699cc3",
    "s": "বাংলাদেশের জিডিপি (GDP) -তে কোন খাতের অবদান সবচেয়ে বেশি?",
    "keys": [
@@ -3514,7 +3514,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "2/04-prepositions",
+   "ch": "2/01-parts-of-speech",
    "id": "L7d91bd832",
    "s": "What are you so angry ___?",
    "keys": [
@@ -9138,7 +9138,7 @@
   },
   {
    "type": "tools-disagree",
-   "ch": "4/08-bishwo-bhugol",
+   "ch": "4/09-bd-bhugol",
    "id": "L956568f98",
    "s": "নেপোলিয়ানকে কত সালে প্রথমবারের মত নির্বাসনে দেয়া হয়?",
    "keys": [

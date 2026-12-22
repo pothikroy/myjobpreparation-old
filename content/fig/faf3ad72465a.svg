@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="57.599" height="57.599" viewBox="0 0 57.599 57.599">
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 0 0 L 57.199 0 L 57.199 57.199 L 0 57.199 Z M 0 0 "/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="0.597" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(12.156%, 16.076%, 19.999%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000 0.001 L 51.025 0.001 M 0.000 25.510 L 51.025 25.510 M 0.000 51.014 L 51.025 51.014 M 0.000 0.001 L 0.000 51.022 M 25.512 0.001 L 25.512 51.022 M 51.013 0.001 L 51.013 51.022 M 0.000 0.001 L 51.025 51.022 M 0.000 51.022 L 51.025 0.001 M 0.000 25.510 L 25.512 51.022 L 51.025 25.510 L 25.512 0.001 Z M 0.000 25.510 " transform="matrix(0.993, 0, 0, -0.993, 3.265, 53.935)"/>
+</g>
+</svg>
