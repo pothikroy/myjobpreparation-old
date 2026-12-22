@@ -55,9 +55,9 @@
   function toast(message) { $('toast').textContent = message; $('toast').classList.add('visible'); clearTimeout(toast.timer); toast.timer = setTimeout(() => $('toast').classList.remove('visible'),4500); }
   // The five volumes of the library stand first; the study tools stand on the shelves below them.
   const volumes = [
-    { v:1, bn:'বাংলা ভাষা ও সাহিত্য', en:'Bangla', tone:172 }, { v:2, bn:'English', en:'Language and literature', tone:222 },
-    { v:3, bn:'গণিত ও মানসিক দক্ষতা', en:'Math, mental ability, analytical', tone:265 }, { v:4, bn:'সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি', en:'GK, science, ICT, banking', tone:27 },
-    { v:5, bn:'পরীক্ষাভিত্তিক প্লেবুক', en:'Exam playbooks and model tests', tone:345 }
+    { v:1, bn:'বাংলা ভাষা ও সাহিত্য', en:'Bangla', tone:172, deep:'#094944' }, { v:2, bn:'English', en:'Language and literature', tone:222, deep:'#102D7D' },
+    { v:3, bn:'গণিত ও মানসিক দক্ষতা', en:'Math, mental ability, analytical', tone:265, deep:'#472189' }, { v:4, bn:'সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি', en:'GK, science, ICT, banking', tone:27, deep:'#763605' },
+    { v:5, bn:'পরীক্ষাভিত্তিক প্লেবুক', en:'Exam playbooks and model tests', tone:345, deep:'#750B25' }
   ];
   const shelves = [
     { id:'tool', group:'Beside the books', name:'Study tools', tones:[172,38,352,212,266,24,146] },
@@ -68,7 +68,7 @@
   const look = {};
   for (const shelf of shelves) modules.filter(m => m.role === shelf.id).forEach((m,i) => { look[m.id] = { tone:shelf.tones[i % shelf.tones.length], height:heights[(i*3 + shelf.id.length) % heights.length] }; });
   const href = mod => mod.role === 'hub' ? mod.path : '#study/' + mod.id;
-  const volume = b => `<article class="book volume" style="--tone:${b.tone};--book-h:232px"><a class="book-cover" href="learn.html#/${b.v}" title="${esc(b.bn)}"><span class="book-shelfmark">Volume ${b.v}</span><span class="book-title">${esc(b.bn)}</span><span class="book-sub">${esc(b.en)}</span><img src="content/media/cover-${b.v}.jpg" alt="" onerror="this.remove()"></a></article>`;
+  const volume = b => `<article class="book volume" style="--tone:${b.tone};--deep:${b.deep};--book-h:232px"><a class="book-cover" href="learn.html#/${b.v}" title="${esc(b.bn)}"><span class="book-shelfmark">Volume ${b.v}</span><span class="book-title">${esc(b.bn)}</span><span class="book-sub">${esc(b.en)}</span><img src="content/media/cover-${b.v}.jpg?v=2" alt="" onerror="this.remove()"></a></article>`;
   const volumeShelf = list => list.length ? `<section class="shelf"><header class="shelf-plate"><span>Job exams</span><h2>Five-book library</h2><small><a class="text-link" href="learn.html">Open the library</a></small></header><div class="shelf-row volumes">${list.map(volume).join('')}</div></section>` : '';
   function card(mod) {
     const s = metric(mod.id), data = StudyStore.hubData(), saved = !!(data.saved || {})[mod.id], style = look[mod.id] || { tone:172, height:216 };

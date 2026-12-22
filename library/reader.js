@@ -12,7 +12,7 @@ async function open(id,sec,h,alive){
  cur={id,c,d,q:new Map(d.q.map(q=>[q.id,{...q,ch:id}]))};document.title=c.t+' · পথিক পাঠাগার';
  const i=L.order.indexOf(c),prev=L.order[i-1],next=L.order[i+1],e=L.exam();
  const toc=`<ol>${c.sec.map(s=>`<li><a href="#/${id}/${s.id}" data-toc="${s.id}">${s.n?`<small>${L.esc(s.n)}</small>`:''}<span>${L.esc(s.t)}</span>${L.stars(L.weight(s,e))}</a></li>`).join('')}</ol>`;
- L.main.innerHTML=`<div id="reader" class="reader" style="--tone:${L.TONE[c.v]}">
+ L.main.innerHTML=`<div id="reader" class="reader" style="--tone:${L.TONE[c.v]};--deep:${L.DEEP[c.v]}">
  <aside class="toc" id="toc" aria-label="সূচি"><div class="toc-h"><b>এই অধ্যায়ে</b><button class="ib only-s" data-act="toc" aria-label="সূচি বন্ধ">${L.ic('close')}</button></div>${toc}</aside>
  <article class="page">
  ${L.crumbs([[L.SHORT[c.v],'#/'+c.v],[c.t]])}

@@ -263,6 +263,7 @@ dialog form>.button{width:100%;margin-top:16px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.book:hover,.book:focus-within,.stat-card:hover,.button:hover{transform:none}}
 
 /* The five volumes, and the shelves that support them */
+.volume .book-cover{background:var(--deep);color:#fff}.volume .book-shelfmark{color:#f4c557}
 .volume .book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .shelf-row.volumes{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 summary.shelf-plate{cursor:pointer;align-items:center;list-style:none;padding-bottom:16px;border-radius:10px}summary.shelf-plate::-webkit-details-marker{display:none}
