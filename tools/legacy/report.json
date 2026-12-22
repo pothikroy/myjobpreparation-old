@@ -1,0 +1,9174 @@
+{
+ "collected": 20473,
+ "skipped": {
+  "bcs-english-command": 3,
+  "mod-ad-study": 2
+ },
+ "inBooks": 2047,
+ "duplicatesBetweenTools": 4374,
+ "added": 14052,
+ "noKey": 132,
+ "guessedKey": 4879,
+ "disputedKey": 391,
+ "tools": {
+  "bangla-uttaran-system": {
+   "n": 434,
+   "inBook": 176,
+   "shared": 124,
+   "unique": 134
+  },
+  "bangla-sahitya-study-app": {
+   "n": 2536,
+   "inBook": 206,
+   "shared": 305,
+   "unique": 2025
+  },
+  "bangladesh-affairs": {
+   "n": 485,
+   "inBook": 66,
+   "shared": 207,
+   "unique": 212
+  },
+  "exam-simulator": {
+   "n": 1000,
+   "inBook": 481,
+   "shared": 435,
+   "unique": 84
+  },
+  "mod-ad-study": {
+   "n": 970,
+   "inBook": 88,
+   "shared": 109,
+   "unique": 773
+  },
+  "math-mental-ability-study-system": {
+   "n": 1425,
+   "inBook": 89,
+   "shared": 164,
+   "unique": 1172
+  },
+  "petrobangla-am-study": {
+   "n": 321,
+   "inBook": 24,
+   "shared": 12,
+   "unique": 285
+  },
+  "bangla-uttaran-app": {
+   "n": 509,
+   "inBook": 178,
+   "shared": 167,
+   "unique": 164
+  },
+  "bangladesh-affairs-study-app": {
+   "n": 1830,
+   "inBook": 40,
+   "shared": 261,
+   "unique": 1529
+  },
+  "english-language": {
+   "n": 690,
+   "inBook": 130,
+   "shared": 201,
+   "unique": 359
+  },
+  "bcs-english-command": {
+   "n": 1640,
+   "inBook": 57,
+   "shared": 1374,
+   "unique": 209
+  },
+  "english-lang-lit-study-app": {
+   "n": 1711,
+   "inBook": 64,
+   "shared": 1441,
+   "unique": 206
+  },
+  "english-literature": {
+   "n": 209,
+   "inBook": 28,
+   "shared": 106,
+   "unique": 75
+  },
+  "math": {
+   "n": 520,
+   "inBook": 125,
+   "shared": 156,
+   "unique": 239
+  },
+  "international-affairs-study-app": {
+   "n": 1009,
+   "inBook": 20,
+   "shared": 212,
+   "unique": 777
+  },
+  "geography": {
+   "n": 235,
+   "inBook": 37,
+   "shared": 77,
+   "unique": 121
+  },
+  "geography-study-app": {
+   "n": 679,
+   "inBook": 9,
+   "shared": 72,
+   "unique": 598
+  },
+  "international-affairs": {
+   "n": 686,
+   "inBook": 63,
+   "shared": 231,
+   "unique": 392
+  },
+  "general-science-46th-bcs": {
+   "n": 864,
+   "inBook": 20,
+   "shared": 174,
+   "unique": 670
+  },
+  "science-quiz": {
+   "n": 460,
+   "inBook": 65,
+   "shared": 203,
+   "unique": 192
+  },
+  "ict": {
+   "n": 197,
+   "inBook": 34,
+   "shared": 56,
+   "unique": 107
+  },
+  "morality": {
+   "n": 111,
+   "inBook": 41,
+   "shared": 26,
+   "unique": 44
+  },
+  "bangla-bhasha-sahitya": {
+   "n": 157,
+   "inBook": 1,
+   "shared": 0,
+   "unique": 156
+  },
+  "english-literature-master": {
+   "n": 629,
+   "inBook": 3,
+   "shared": 378,
+   "unique": 248
+  },
+  "lal-neel-dipaboli": {
+   "n": 97,
+   "inBook": 2,
+   "shared": 2,
+   "unique": 93
+  },
+  "computer-ict-study-system": {
+   "n": 740,
+   "inBook": 0,
+   "shared": 14,
+   "unique": 726
+  },
+  "budget-2026-27": {
+   "n": 129,
+   "inBook": 0,
+   "shared": 0,
+   "unique": 129
+  },
+  "ethics-values-governance-46th-bcs": {
+   "n": 100,
+   "inBook": 0,
+   "shared": 5,
+   "unique": 95
+  },
+  "senior-officer-study": {
+   "n": 100,
+   "inBook": 0,
+   "shared": 0,
+   "unique": 100
+  }
+ },
+ "errorRate": {
+  "bangla-uttaran-system": {
+   "n": 175,
+   "bad": 4
+  },
+  "bangla-sahitya-study-app": {
+   "n": 205,
+   "bad": 22
+  },
+  "bangladesh-affairs": {
+   "n": 66,
+   "bad": 4
+  },
+  "exam-simulator": {
+   "n": 470,
+   "bad": 5
+  },
+  "mod-ad-study": {
+   "n": 87,
+   "bad": 6
+  },
+  "math-mental-ability-study-system": {
+   "n": 89,
+   "bad": 1
+  },
+  "petrobangla-am-study": {
+   "n": 24,
+   "bad": 3
+  },
+  "bangla-uttaran-app": {
+   "n": 177,
+   "bad": 0
+  },
+  "bangladesh-affairs-study-app": {
+   "n": 40,
+   "bad": 3
+  },
+  "english-language": {
+   "n": 129,
+   "bad": 3
+  },
+  "bcs-english-command": {
+   "n": 57,
+   "bad": 3
+  },
+  "english-lang-lit-study-app": {
+   "n": 64,
+   "bad": 3
+  },
+  "english-literature": {
+   "n": 28,
+   "bad": 0
+  },
+  "math": {
+   "n": 124,
+   "bad": 0
+  },
+  "international-affairs-study-app": {
+   "n": 20,
+   "bad": 0
+  },
+  "geography": {
+   "n": 37,
+   "bad": 1
+  },
+  "geography-study-app": {
+   "n": 9,
+   "bad": 3
+  },
+  "international-affairs": {
+   "n": 61,
+   "bad": 1
+  },
+  "general-science-46th-bcs": {
+   "n": 20,
+   "bad": 3
+  },
+  "science-quiz": {
+   "n": 62,
+   "bad": 3
+  },
+  "ict": {
+   "n": 34,
+   "bad": 0
+  },
+  "morality": {
+   "n": 41,
+   "bad": 4
+  },
+  "bangla-bhasha-sahitya": {
+   "n": 1,
+   "bad": 0
+  },
+  "english-literature-master": {
+   "n": 3,
+   "bad": 0
+  },
+  "lal-neel-dipaboli": {
+   "n": 2,
+   "bad": 0
+  }
+ },
+ "cards": 4254,
+ "chapters": {
+  "3/09-porimiti": {
+   "n": 138,
+   "pyq": 64
+  },
+  "3/08-jyamiti": {
+   "n": 126,
+   "pyq": 67
+  },
+  "3/05-bijganit": {
+   "n": 211,
+   "pyq": 100
+  },
+  "3/06-suchok-log": {
+   "n": 69,
+   "pyq": 55
+  },
+  "4/08-bishwo-bhugol": {
+   "n": 405,
+   "pyq": 118,
+   "c": 258
+  },
+  "4/13-ict": {
+   "n": 987,
+   "pyq": 190,
+   "c": 406
+  },
+  "3/07-dhara-set": {
+   "n": 133,
+   "pyq": 66
+  },
+  "3/13-jantrik-sthanik": {
+   "n": 52,
+   "pyq": 27
+  },
+  "3/01-songkha": {
+   "n": 126,
+   "pyq": 53
+  },
+  "2/09-literature": {
+   "n": 1062,
+   "pyq": 312,
+   "c": 60
+  },
+  "1/08-bangladesher-sahitto": {
+   "n": 345,
+   "pyq": 275,
+   "c": 218
+  },
+  "3/12-manosik": {
+   "n": 551,
+   "pyq": 236
+  },
+  "3/03-anupat": {
+   "n": 139,
+   "pyq": 50
+  },
+  "3/11-poriscongkhan": {
+   "n": 13,
+   "pyq": 12
+  },
+  "1/03-pod-bakko": {
+   "n": 373,
+   "pyq": 294,
+   "c": 191
+  },
+  "4/14-noitikota": {
+   "n": 578,
+   "pyq": 271,
+   "c": 43
+  },
+  "1/01-dhoni-borno-banan": {
+   "n": 524,
+   "pyq": 351,
+   "c": 103
+  },
+  "1/02-shobdo-gothon": {
+   "n": 478,
+   "pyq": 186,
+   "c": 68
+  },
+  "1/04-shobdobhandar": {
+   "n": 130,
+   "pyq": 79
+  },
+  "1/06-prachin-moddhojug": {
+   "n": 573,
+   "pyq": 143,
+   "c": 398
+  },
+  "1/07-adhunik-jug": {
+   "n": 460,
+   "pyq": 335,
+   "c": 169
+  },
+  "4/11-rosayon": {
+   "n": 257,
+   "pyq": 141,
+   "c": 101
+  },
+  "4/12-jibbiggyan": {
+   "n": 283,
+   "pyq": 128,
+   "c": 71
+  },
+  "4/10-podartho": {
+   "n": 387,
+   "pyq": 155,
+   "c": 103
+  },
+  "4/07-bishwo-orthoniti": {
+   "n": 178,
+   "pyq": 72,
+   "c": 81
+  },
+  "4/05-antorjatik-songothon": {
+   "n": 278,
+   "pyq": 152,
+   "c": 140
+  },
+  "4/18-antorjatik-somporko": {
+   "n": 126,
+   "pyq": 94,
+   "c": 6
+  },
+  "4/06-bishwo": {
+   "n": 575,
+   "pyq": 225,
+   "c": 528
+  },
+  "4/16-atlas": {
+   "n": 202,
+   "pyq": 64,
+   "c": 109
+  },
+  "4/09-bd-bhugol": {
+   "n": 324,
+   "pyq": 114,
+   "c": 84
+  },
+  "4/01-bd-itihas": {
+   "n": 458,
+   "pyq": 181,
+   "c": 6
+  },
+  "4/03-bd-orthoniti": {
+   "n": 452,
+   "pyq": 75,
+   "c": 294
+  },
+  "4/02-songbidhan": {
+   "n": 458,
+   "pyq": 106,
+   "c": 4
+  },
+  "4/04-bd-jonosongkha": {
+   "n": 276,
+   "pyq": 73,
+   "c": 114
+  },
+  "1/05-chondo-alonkar": {
+   "n": 67,
+   "pyq": 43,
+   "c": 3
+  },
+  "4/15-banking": {
+   "n": 56,
+   "pyq": 24,
+   "c": 11
+  },
+  "3/10-trikonmiti": {
+   "n": 31,
+   "pyq": 26
+  },
+  "3/04-somoy-kaj": {
+   "n": 83,
+   "pyq": 34
+  },
+  "4/17-rajniti-gonomaddhom": {
+   "n": 108,
+   "pyq": 21,
+   "c": 51
+  },
+  "4/10a-torit-electronics": {
+   "n": 86,
+   "pyq": 46,
+   "c": 4
+  },
+  "3/02-shotokora": {
+   "n": 137,
+   "pyq": 52
+  },
+  "3/14-analytical": {
+   "n": 41,
+   "pyq": 23
+  },
+  "2/01-parts-of-speech": {
+   "n": 491,
+   "pyq": 139,
+   "c": 185
+  },
+  "2/03-voice-narration": {
+   "n": 185,
+   "pyq": 42,
+   "c": 18
+  },
+  "2/05-transformation": {
+   "n": 373,
+   "pyq": 104,
+   "c": 293
+  },
+  "2/02-verbs": {
+   "n": 200,
+   "pyq": 88,
+   "c": 70
+  },
+  "2/04-prepositions": {
+   "n": 71,
+   "pyq": 51,
+   "c": 9
+  },
+  "2/06-corrections": {
+   "n": 183,
+   "pyq": 75,
+   "c": 55
+  },
+  "2/07-vocabulary": {
+   "n": 158,
+   "pyq": 130
+  },
+  "2/08-reading": {
+   "n": 55,
+   "pyq": 45
+  }
+ },
+ "conflicts": [
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_76",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "বাংলা ভাষার উদ্ভব হয়েছে নিম্নোক্ত একটি ভাষা থেকে—",
+   "book": "প্রাকৃত",
+   "toolKey": "অপভ্রংশ",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_1_4",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "বাংলা ভাষার উদ্ভব হয়েছে নিম্নোক্ত একটি ভাষা থেকে—",
+   "book": "প্রাকৃত",
+   "toolKey": "অপভ্রংশ",
+   "tag": "১৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_2_11",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "নিচের কোনটি অঘোষ অল্পপ্রাণ ধ্বনি?",
+   "book": "চ",
+   "toolKey": "ফ",
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_277",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "নিচের কোনটি ধ্বনি পরিবর্তনের উদাহরণ নয়?",
+   "book": "প্রাতিপদিক",
+   "toolKey": "প্রাতিপাদিক",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_2_10",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "নিচের কোনটি ধ্বনি পরিবর্তনের উদাহরণ নয়?",
+   "book": "প্রাতিপদিক",
+   "toolKey": "প্রতিপাদিক",
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1848",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "কোনটি শুদ্ধ বানান?",
+   "book": "স্বায়ত্তশাসন",
+   "toolKey": "স্বায়ত্বশাসন",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1944",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "কোনটি শুদ্ধ বানান?",
+   "book": "প্রোজ্জ্বল",
+   "toolKey": "প্রোজ্বল",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-system",
+   "ref": "q355",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "কোনটি শুদ্ধ বাক্য?",
+   "book": "একটি গোপন কথা বলি",
+   "toolKey": "একটা গোপনীয় কথা বলি",
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l8pyq_36",
+   "ch": "1/01-dhoni-borno-banan",
+   "s": "শুদ্ধ বাক্য কোনটি?",
+   "book": "দুর্বলতাবশত অনাথা বসে পড়ল",
+   "toolKey": "দুর্বলবশত অনাথা বসে পড়ল",
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l8pyq_07",
+   "ch": "1/02-shobdo-gothon",
+   "s": "‘মেছো’ শব্দের প্রকৃতি-প্রত্যয় কী?",
+   "book": "মাছ + উয়া",
+   "toolKey": "মাছ + উয়া > ও",
+   "tag": "২৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l8pyq_16",
+   "ch": "1/02-shobdo-gothon",
+   "s": "‘দোলনা’ শব্দের সঠিক প্রকৃতি-প্রত্যয় কোনটি?",
+   "book": "দুল্‌ + অনা",
+   "toolKey": "দুল্‌ + না",
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-system",
+   "ref": "q164",
+   "ch": "1/02-shobdo-gothon",
+   "s": "বহুব্রীহি সমাসবদ্ধ পদ কোনটি?",
+   "book": "অনমনীয়",
+   "toolKey": "অনন্যমনা",
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_l6_21",
+   "ch": "1/02-shobdo-gothon",
+   "s": "বহুব্রীহি সমাসবদ্ধ পদ কোনটি?",
+   "book": "অনমনীয়",
+   "toolKey": "জনশ্রুতি",
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l10pyq_07",
+   "ch": "1/03-pod-bakko",
+   "s": "‘সুন্দর মাত্রেরই একটা আকর্ষণ শক্তি আছে’ – এই বাক্যে ‘সুন্দর’ শব্দটি কোন পদ?",
+   "book": "বিশেষ্য",
+   "toolKey": "বিশেষণ",
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l10pyq_19",
+   "ch": "1/03-pod-bakko",
+   "s": "‘তুমি এতক্ষণ কী করছ?’ – এ বাক্যে ‘কী’ কোন পদ?",
+   "book": "সর্বনাম",
+   "toolKey": "অব্যয়",
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_462",
+   "ch": "1/03-pod-bakko",
+   "s": "লিঙ্গান্তর হয় না এমন শব্দ কোনটি?",
+   "book": "কবিরাজ",
+   "toolKey": "দেবযাই",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_l4_36",
+   "ch": "1/03-pod-bakko",
+   "s": "লিঙ্গান্তর হয় না এমন শব্দ কোনটি?",
+   "book": "কবিরাজ",
+   "toolKey": "সাহেব",
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "petrobangla-am-study",
+   "ref": "pb11-q08",
+   "ch": "1/03-pod-bakko",
+   "s": "কোনটি একবচনের উদাহরণ?",
+   "book": "শিক্ষক ছাত্রদের পড়াচ্ছেন",
+   "toolKey": "শিক্ষক ছাত্র পড়াচ্ছেন",
+   "tag": "Petrobangla AM 2011"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l12pyq_3",
+   "ch": "1/03-pod-bakko",
+   "s": "সার্থক বাক্যের গুণ নয় কোনটি?",
+   "book": "আসক্তি",
+   "toolKey": "আকাঙ্ক্ষা",
+   "tag": "৩৮তম / ৩৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "dgfi2025-bn-9",
+   "ch": "1/03-pod-bakko",
+   "s": "সার্থক বাক্যের গুণ নয় কোনটি?",
+   "book": "আসক্তি",
+   "toolKey": "রীতি",
+   "tag": "প্রতিরক্ষা মন্ত্রণালয় DGFI AD ২০২৫"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_l6_38",
+   "ch": "1/04-shobdobhandar",
+   "s": "কোনটি ‘বাতাস’ শব্দের সমার্থক নয়?",
+   "book": "পাবক",
+   "toolKey": "মারুত",
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-system",
+   "ref": "q386",
+   "ch": "1/04-shobdobhandar",
+   "s": "প্রথম বাংলা ‘থিসরাস’ বা সমার্থক শব্দের অভিধান সংকলন করেন—",
+   "book": "অশোক মুখোপাধ্যায়",
+   "toolKey": "মুহাম্মদ হাবিবুর রহমান",
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1604",
+   "ch": "1/05-chondo-alonkar",
+   "s": "মুক্তাক্ষর এক মাত্রা এবং বদ্ধাক্ষরও এক মাত্রা গণনা করা হয় কোন ছন্দে?",
+   "book": "স্বরবৃত্ত",
+   "toolKey": "মুক্তক",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l11pyq_44",
+   "ch": "1/05-chondo-alonkar",
+   "s": "রবীন্দ্রনাথের ‘সোনার তরী’ কবিতা কোন ছন্দে রচিত?",
+   "book": "মাত্রাবৃত্ত",
+   "toolKey": "মন্দাক্রান্তা",
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-app",
+   "ref": "q209",
+   "ch": "1/05-chondo-alonkar",
+   "s": "‘চতুর্দশপদী কবিতাবলী’ কার রচনা?",
+   "book": "মাইকেল মধুসূদন দত্ত",
+   "toolKey": "মাইকেল মধুসুদন দত্ত",
+   "tag": "২১তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_410",
+   "ch": "1/06-prachin-moddhojug",
+   "s": "শৃঙ্গার রসকে বৈষ্ণব পদাবলিতে কী রস বলে?",
+   "book": "মধুর রস",
+   "toolKey": "ভাবরস",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "pyq_l7_6",
+   "ch": "1/06-prachin-moddhojug",
+   "s": "দোভাষী পুঁথি বলতে কী বোঝায়?",
+   "book": "কয়েকটি ভাষার শব্দ ব্যবহার করে রচিত পুঁথি",
+   "toolKey": "কয়েকটি ভাষার শব্দ ব্যবহার করে মিশ্রিত ভাষায় রচিত পুঁথি",
+   "tag": "২২তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l9pyq_09",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘রাজা প্রতাপাদিত্য চরিত্র’ গ্রন্থটির প্রণেতা—",
+   "book": "রামরাম বসু",
+   "toolKey": "গোলক নাথ শর্মা",
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l9pyq_17",
+   "ch": "1/07-adhunik-jug",
+   "s": "কোনটি ঈশ্বরচন্দ্র বিদ্যাসাগরের আত্মজীবনী?",
+   "book": "আত্মচরিত",
+   "toolKey": "স্মৃতি কথামালা",
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l9pyq_13",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘সমাচার দর্পণ’ পত্রিকার সম্পাদক ছিলেন—",
+   "book": "জন ক্লার্ক মার্শম্যান",
+   "toolKey": "উইলিয়াম কেরি",
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l9pyq_22",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘ইয়ংবেঙ্গল’ গোষ্ঠীর মুখপত্ররূপে কোন পত্রিকা প্রকাশিত হয়?",
+   "book": "জ্ঞানান্বেষণ",
+   "toolKey": "সংবাদ প্রভাকর",
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-app",
+   "ref": "q153",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘সওগাত’ পত্রিকার সম্পাদক কে ছিলেন?",
+   "book": "মোহাম্মদ নাসিরউদ্দিন",
+   "toolKey": "মোহাম্মদ নাসিরউদ্দীন",
+   "tag": "২২তম, ১৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l9pyq_32",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘কপালকুণ্ডলা’ কোন প্রকৃতির রচনা?",
+   "book": "রোমান্সমূলক উপন্যাস",
+   "toolKey": "বিয়োগান্তক নাটক",
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l9pyq_35",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘বিষাদ-সিন্ধু’ কার রচনা?",
+   "book": "মীর মশাররফ হোসেন",
+   "toolKey": "মোজাম্মেল হক",
+   "tag": "২০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l11pyq_20",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘মৃন্ময়ী’ রবীন্দ্রনাথ ঠাকুরের কোন ছোটগল্পের নায়িকা?",
+   "book": "সমাপ্তি",
+   "toolKey": "পোস্টমাস্টার",
+   "tag": "২৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l11pyq_42",
+   "ch": "1/07-adhunik-jug",
+   "s": "‘তোমার সৃষ্টির পথ রেখেছ আকীর্ণ করি’ – রবীন্দ্রনাথের কোন কাব্যের কবিতা?",
+   "book": "শেষলেখা",
+   "toolKey": "আকাশ প্রদীপ",
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-app",
+   "ref": "q307",
+   "ch": "1/07-adhunik-jug",
+   "s": "নজরুল ইসলামের প্রথম প্রকাশিত গ্রন্থ কোনটি?",
+   "book": "ব্যথার দান",
+   "toolKey": "ব্যাথার দান",
+   "tag": "২০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1509",
+   "ch": "1/07-adhunik-jug",
+   "s": "কাজী নজরুল ইসলামের প্রথম প্রকাশিত লেখা কোনটি?",
+   "book": "বাউণ্ডেলের আত্মকাহিনী",
+   "toolKey": "হেনা",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l13pyq_25",
+   "ch": "1/07-adhunik-jug",
+   "s": "কাজী নজরুল ইসলাম রচিত গল্প কোনটি?",
+   "book": "পদ্মগোখরা",
+   "toolKey": "পদ্মগোখরো",
+   "tag": "৩২তম বিসিএস পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "45th#63",
+   "ch": "1/07-adhunik-jug",
+   "s": "নিচের কোনটি বিভূতিভূষণ বন্দ্যোপাধ্যায়ের গল্পগ্রন্থ নয়?",
+   "book": "ইছামতী",
+   "toolKey": "ইছামতি",
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-app",
+   "ref": "q336",
+   "ch": "1/07-adhunik-jug",
+   "s": "নিচের কোনটি বিভূতিভূষণ বন্দ্যোপাধ্যায়ের গল্পগ্রন্থ নয়?",
+   "book": "ইছামতী",
+   "toolKey": "ইছামতি",
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1663",
+   "ch": "1/07-adhunik-jug",
+   "s": "কোনটি জসীমউদ্দীনের রচনা?",
+   "book": "ঠাকুরবাড়ির আঙিনা",
+   "toolKey": "ঠাকুরবাড়ির আঙিনায়",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "l17pyq_24",
+   "ch": "1/08-bangladesher-sahitto",
+   "s": "কোনটি মুক্তিযুদ্ধভিত্তিক উপন্যাস?",
+   "book": "আগুনের পরশমণি",
+   "toolKey": "আগুনের পরশমনি",
+   "tag": "২০তম বিসিএস পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1999",
+   "ch": "1/08-bangladesher-sahitto",
+   "s": "কোনটি শামসুর রাহমানের রচনা?",
+   "book": "নিরালোকে দিব্যরথ",
+   "toolKey": "নিরলোকে দিব্যরথ",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs-study-app",
+   "ref": "Q_pyq_L14_14",
+   "ch": "1/08-bangladesher-sahitto",
+   "s": "‘সূর্য দীঘল বাড়ি’ চলচ্চিত্রের পরিচালক কে?",
+   "book": "শেখ নিয়ামত আলী ও মসিহউদ্দিন শাকের",
+   "toolKey": "শেখ নিয়ামত শাকের",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "44th#77",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "Common",
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-language",
+   "ref": "EL-0001",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "Common",
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-language",
+   "ref": "EL-0006",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "Collective",
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-language",
+   "ref": "EL-0007",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "Common",
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bcs-english-command",
+   "ref": "L9-tsw-36",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "collective",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-lang-lit-study-app",
+   "ref": "q1044",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "collective",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-lang-lit-study-app",
+   "ref": "q1074",
+   "ch": "2/01-parts-of-speech",
+   "s": "What kind of noun is  Dhaka ?",
+   "book": "Proper",
+   "toolKey": "collective",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-lang-lit-study-app",
+   "ref": "q1142",
+   "ch": "2/01-parts-of-speech",
+   "s": " The French  refers to",
+   "book": "the French people",
+   "toolKey": "the French language",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bcs-english-command",
+   "ref": "L4-bcs-23",
+   "ch": "2/02-verbs",
+   "s": "We waited until the plane  ____ .",
+   "book": "had taken off",
+   "toolKey": "took off",
+   "tag": "23th BCS"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bcs-english-command",
+   "ref": "L8-bcs-12",
+   "ch": "2/04-prepositions",
+   "s": "I count  ____  your help.",
+   "book": "on",
+   "toolKey": "upon",
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-lang-lit-study-app",
+   "ref": "q692",
+   "ch": "2/04-prepositions",
+   "s": "I count  ____  your help.",
+   "book": "on",
+   "toolKey": "upon",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-lang-lit-study-app",
+   "ref": "q973",
+   "ch": "2/04-prepositions",
+   "s": "I count  ____  your help.",
+   "book": "on",
+   "toolKey": "upon",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bcs-english-command",
+   "ref": "L5-bcs-5",
+   "ch": "2/04-prepositions",
+   "s": "Credit Tk 5000  ____  my account.",
+   "book": "to",
+   "toolKey": "with",
+   "tag": "39th BCS"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bcs-english-command",
+   "ref": "L6-practice-18",
+   "ch": "2/08-reading",
+   "s": "Cloze:  Hardly had he reached the station  ____  the train left. ",
+   "book": "when",
+   "toolKey": "than",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-lang-lit-study-app",
+   "ref": "q799",
+   "ch": "2/08-reading",
+   "s": "Cloze:  Hardly had he reached the station  ____  the train left. ",
+   "book": "when",
+   "toolKey": "than",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math-mental-ability-study-system",
+   "ref": "cd1",
+   "ch": "3/01-songkha",
+   "s": "নিচের কোনটি মৌলিক সংখ্যা?",
+   "book": "47",
+   "toolKey": "৮৭",
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math",
+   "ref": "q0064",
+   "ch": "3/02-shotokora",
+   "s": "চিনির মূল্য 10% কমে যাওয়ায় চিনির ব্যবহার শতকরা কত ভাগ বাড়ালে চিনি বাবদ খরচ একই থাকবে?",
+   "book": " 11\\frac19\\% ",
+   "toolKey": "১১⅑%",
+   "tag": "৪১তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math",
+   "ref": "q0105",
+   "ch": "3/02-shotokora",
+   "s": "সরল সুদের হার শতকরা কত টাকা হলে যেকোনো মূলধন 8 বছরে সুদে-আসলে তিনগুণ হবে?",
+   "book": "25 টাকা",
+   "toolKey": "১২.৫০ টাকা",
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math",
+   "ref": "q0053",
+   "ch": "3/04-somoy-kaj",
+   "s": "8 জন লোক একটি কাজ 12 দিনে করতে পারে। দুজন লোক কমিয়ে দিলে কাজটি সমাধা করতে শতকরা কত দিন বেশি লাগবে?",
+   "book": " 33\\frac13 %",
+   "toolKey": "৩৩⅓%",
+   "tag": "২১তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math-mental-ability-study-system",
+   "ref": "l5sw17",
+   "ch": "3/04-somoy-kaj",
+   "s": "8 জন লোক একটি কাজ 12 দিনে করতে পারে। দুজন লোক কমিয়ে দিলে কাজটি সমাধা করতে শতকরা কত দিন বেশি লাগবে?",
+   "book": " 33\\frac13 %",
+   "toolKey": "৩৩%",
+   "tag": "২১তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math-mental-ability-study-system",
+   "ref": "l7cd_st8",
+   "ch": "3/12-manosik",
+   "s": "Four girls are up a ladder: A is further up than P, B is lower than P, S is in between P and B. Who is second from the bottom?",
+   "book": "S",
+   "toolKey": "B",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "math-mental-ability-study-system",
+   "ref": "l11sw_gap46",
+   "ch": "3/15-likhito",
+   "s": "Man has an inborn desire to  ____  the unknown.",
+   "book": "Discover",
+   "toolKey": "know",
+   "tag": "18th BCS"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "44th#147",
+   "ch": "4/01-bd-itihas",
+   "s": "বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
+   "book": "পুণ্ড্র",
+   "toolKey": "গৌড়",
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs",
+   "ref": "c1-040",
+   "ch": "4/01-bd-itihas",
+   "s": "কোন মুঘল সম্রাট বাংলার নাম দেন “জান্নাতাবাদ”?",
+   "book": "হুমায়ুন",
+   "toolKey": "হুমায়ূন",
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs",
+   "ref": "c9-069",
+   "ch": "4/01-bd-itihas",
+   "s": "জাতীয় স্মৃতিসৌধের স্থপতি কে?",
+   "book": "সৈয়দ মাইনুল হোসেন",
+   "toolKey": "মইনুল হোসেন",
+   "tag": "১৪তম, ১৩তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs-study-app",
+   "ref": "Q_pyq_L15_37",
+   "ch": "4/01-bd-itihas",
+   "s": "জাতীয় স্মৃতিসৌধের স্থপতি কে?",
+   "book": "সৈয়দ মাইনুল হোসেন",
+   "toolKey": "মইনুল হোসেন",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs-study-app",
+   "ref": "Q_pyq_L12_20",
+   "ch": "4/04-bd-jonosongkha",
+   "s": "খাসিয়া গ্রামগুলো কী নামে পরিচিত?",
+   "book": "পুঞ্জি",
+   "toolKey": "পাড়া",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "international-affairs-study-app",
+   "ref": "pyq330",
+   "ch": "4/05-antorjatik-songothon",
+   "s": "জাতিসংঘের প্রথম মহাসচিব কে ছিলেন?",
+   "book": "ট্রিগভে লি",
+   "toolKey": "ট্রাইগভে লি",
+   "tag": "১০ম ও ২৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "ca-54",
+   "ch": "4/05-antorjatik-songothon",
+   "s": "জাতিসংঘ সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি কে?",
+   "book": "ড. খলিলুর রহমান",
+   "toolKey": "খলিলুর রহমান",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "international-affairs",
+   "ref": "539",
+   "ch": "4/06-bishwo",
+   "s": "১৭৮৩ সালে ভার্সাইতে কয়টি চুক্তি স্বাক্ষরিত হয়?",
+   "book": "৩",
+   "toolKey": "৪",
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "international-affairs-study-app",
+   "ref": "pyq250",
+   "ch": "4/06-bishwo",
+   "s": "১৭৮৩ সালে ভার্সাইতে কয়টি চুক্তি স্বাক্ষরিত হয়?",
+   "book": "৩",
+   "toolKey": "৪",
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "44th#8",
+   "ch": "4/07-bishwo-orthoniti",
+   "s": "নিচের কোন দেশটি ডি-৮ এর সদস্য নয়?",
+   "book": "জর্ডান",
+   "toolKey": "জর্দান",
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "ca-29",
+   "ch": "4/07-bishwo-orthoniti",
+   "s": "২০২৬ সালে সাহিত্যে নোবেল পান কে?",
+   "book": "অ্যান কারসন",
+   "toolKey": "লাসলো ক্রাসনাহোরকাই",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "geography",
+   "ref": "q0072",
+   "ch": "4/08-bishwo-bhugol",
+   "s": "আফ্রিকার সাব-সাহারা অঞ্চলকে কী নামে অভিহিত করা হয়?",
+   "book": "সাভানা",
+   "toolKey": "সাহেল",
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "science-quiz",
+   "ref": "q0144",
+   "ch": "4/10-podartho",
+   "s": "কোন পদার্থটি চৌম্বক পদার্থ নয়?",
+   "book": "অ্যালুমিনিয়াম",
+   "toolKey": "এলুমিনিয়াম",
+   "tag": "২০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "geography-study-app",
+   "ref": "rq096",
+   "ch": "4/10-podartho",
+   "s": "কোন পদার্থটি চৌম্বক পদার্থ নয়?",
+   "book": "অ্যালুমিনিয়াম",
+   "toolKey": "এলুমিনিয়াম",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "p2023-22",
+   "ch": "4/10-podartho",
+   "s": "কোন পদার্থটি চৌম্বক পদার্থ নয়?",
+   "book": "অ্যালুমিনিয়াম",
+   "toolKey": "এলুমিনিয়াম",
+   "tag": "প্রতিরক্ষা মন্ত্রণালয় AD 2023"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "general-science-46th-bcs",
+   "ref": "4:pyq:15",
+   "ch": "4/10-podartho",
+   "s": "জামাল নজরুল ইসলাম কে?",
+   "book": "বিজ্ঞানী",
+   "toolKey": "বৈজ্ঞানিক",
+   "tag": "৩৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "science-quiz",
+   "ref": "q0114",
+   "ch": "4/10a-torit-electronics",
+   "s": "নিচের কোনটির বিদ্যুৎ পরিবাহিতা সবচেয়ে বেশি?",
+   "book": "রুপা",
+   "toolKey": "রূপা",
+   "tag": "৩৪তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "general-science-46th-bcs",
+   "ref": "7:pyq:14",
+   "ch": "4/10a-torit-electronics",
+   "s": "ডিজিটাল ঘড়ি বা ক্যালকুলেটরে কালচে অনুজ্জ্বল যে লেখা ফুটে ওঠে তা কিসের ভিত্তিতে তৈরি?",
+   "book": "এলসিডি",
+   "toolKey": "সিলিকন চিপ",
+   "tag": "২৬তম; ১৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "general-science-46th-bcs",
+   "ref": "6:pyq:17",
+   "ch": "4/11-rosayon",
+   "s": "নিচের কোনটি পানিতে দ্রবীভূত হয় না?",
+   "book": "ক্যালসিয়াম কার্বোনেট",
+   "toolKey": "ক্যালসিয়াম কার্বনেট",
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "general-science-46th-bcs",
+   "ref": "9:pyq:17",
+   "ch": "4/12-jibbiggyan",
+   "s": "কিসের অভাবে ফসলের পরিপক্কতা বিলম্বিত হয়?",
+   "book": "ফসফরাস",
+   "toolKey": "সালফার",
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "geography",
+   "ref": "q0138",
+   "ch": "4/12-jibbiggyan",
+   "s": "নিচের কোনটি জলজ উদ্ভিদ নয়?",
+   "book": "গজারি",
+   "toolKey": "গজারী",
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "science-quiz",
+   "ref": "q0352",
+   "ch": "4/12-jibbiggyan",
+   "s": "চা পাতায় কোন ভিটামিন থাকে?",
+   "book": "ভিটামিন বি",
+   "toolKey": "ভিটামিন বি কমপ্লেক্স",
+   "tag": "৩৭তম, ২৮তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "morality",
+   "ref": "morality-ch2-q27",
+   "ch": "4/14-noitikota",
+   "s": "সামাজিক মূল্যবোধের ভিত্তি কী?",
+   "book": "সবগুলোই",
+   "toolKey": "উপরের সবগুলো",
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "mock3-67",
+   "ch": "4/16-atlas",
+   "s": "আয়তনে বাংলাদেশের ক্ষুদ্রতম জেলা—",
+   "book": "নারায়ণগঞ্জ",
+   "toolKey": "মেহেরপুর",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "international-affairs",
+   "ref": "434",
+   "ch": "5/01-bcs",
+   "s": "কোন প্রাক্তন রাষ্ট্রপ্রধান প্রথম ‘ইন্দো-প্যাসিফিক’ (Indo-Pacific) শব্দটি জনপ্রিয় করেন?",
+   "book": "শিনজো আবে",
+   "toolKey": "শিনজো অ্যাবে",
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "morality",
+   "ref": "morality-ch3-q07",
+   "ch": "5/01-bcs",
+   "s": "বিশ্বব্যাংক বর্ণিত সুশাসন সূচকে কোনো দেশের সূচক ০.০০ হলে, সে দেশের সু-শাসনের অবস্থা কি বলে পরিগণিত হবে?",
+   "book": "মাঝারি মানের",
+   "toolKey": "নিচু মানের",
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "english-language",
+   "ref": "EL-0215",
+   "ch": "5/01-bcs",
+   "s": "‘To have a shot’ means:",
+   "book": "to make a try",
+   "toolKey": "to make try",
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "geography-study-app",
+   "ref": "l3q069",
+   "ch": "5/01-bcs",
+   "s": "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
+   "book": "পদ্মা",
+   "toolKey": "ব্রহ্মপুত্র",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "geography-study-app",
+   "ref": "l8qa066",
+   "ch": "5/01-bcs",
+   "s": "বাংলাদেশের দীর্ঘতম নদী কোনটি?",
+   "book": "পদ্মা",
+   "toolKey": "ব্রহ্মপুত্র",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-system",
+   "ref": "q394",
+   "ch": "5/01-bcs",
+   "s": "‘প্রাচ্য’ শব্দের বিপরীত শব্দ কোনটি?",
+   "book": "প্রতীচ্য",
+   "toolKey": "প্রতীচী",
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "morality",
+   "ref": "morality-ch3-q10",
+   "ch": "5/01-bcs",
+   "s": "সংবাদপত্রের স্বাধীনতা কোন ধরনের অধিকার?",
+   "book": "রাষ্ট্রীয়",
+   "toolKey": "সামাজিক",
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "bcs50-10",
+   "ch": "5/01-bcs",
+   "s": "কোনটি ‘ভাত’ এর প্রতিশব্দ?",
+   "book": "তণ্ডুল",
+   "toolKey": "তণডুল",
+   "tag": "৫০তম বিসিএস প্রিলিমিনারি (২০২৬)"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "morality",
+   "ref": "morality-ch3-q01",
+   "ch": "5/01-bcs",
+   "s": "টেকসই উন্নয়নের জন্য সু-শাসন অপরিহার্য কারণ এটি-",
+   "book": "অর্থনৈতিক প্রবৃদ্ধি ও সামাজিক ন্যায়পরায়ণতার ভারসাম্য রক্ষা করে",
+   "toolKey": "অর্থনৈতিক প্রবৃদ্ধি ও সামাজিক ন্যায়ের ভারসাম্য রক্ষা করে",
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#21",
+   "ch": "5/01-bcs",
+   "s": "‘ব্যাং’ শব্দটি ং দিয়ে লিখতে হবে, কারণ-",
+   "book": "ঙ-এর হসন্ত উচ্চারণ ং হয়",
+   "toolKey": "ড -এর হসন্ত উচ্চারণ ং হয়",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-uttaran-system",
+   "ref": "q84",
+   "ch": "5/01-bcs",
+   "s": "‘ব্যাং’ শব্দটি ং দিয়ে লিখতে হবে, কারণ-",
+   "book": "ঙ-এর হসন্ত উচ্চারণ ং হয়",
+   "toolKey": "ঙ-এর হ্রস্ব উচ্চারণ ং হয়",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs",
+   "ref": "c1-053",
+   "ch": "5/01-bcs",
+   "s": "কোন মুসলিম চিন্তাবিদ প্রথম ‘দ্বি-জাতি তত্ত্ব’ সম্পর্কে স্পষ্ট ধারণা দেন?",
+   "book": "সৈয়দ আহমদ খান",
+   "toolKey": "স্যার সৈয়দ আহমদ খান",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#83",
+   "ch": "5/01-bcs",
+   "s": "বাংলাদেশের মতো উন্নয়নশীল দেশগুলোর ক্ষেত্রে মূল্যস্ফীতি সহনশীল মাত্রা হলো-",
+   "book": "০৬-০৮ শতাংশ",
+   "toolKey": "০৯-১২ শতাংশ",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs",
+   "ref": "c5-032",
+   "ch": "5/01-bcs",
+   "s": "বাংলাদেশ ব্যাংকের রিজার্ভ থেকে চুরি করা অর্থ পাচার করা হয়-",
+   "book": "যুক্তরাষ্ট্র ও ফিলিপাইনে",
+   "toolKey": "শ্রীলংকা ও ফিলিপাইনে",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangladesh-affairs",
+   "ref": "c5-002",
+   "ch": "5/01-bcs",
+   "s": "বাংলাদেশের বৃহত্তম সার কারখানার নাম-",
+   "book": "যমুনা ফার্টিলাইজার কোম্পানি লিমিটেড",
+   "toolKey": "পলাশ ইউরিয়া ফার্টিলাইজার কোম্পানি লিমিটেড",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#92",
+   "ch": "5/01-bcs",
+   "s": "জুলাই শহিদ দিবস কোনটি?",
+   "book": "১৬ জুলাই",
+   "toolKey": "২৯ জুলাই",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "geography",
+   "ref": "q0175",
+   "ch": "5/01-bcs",
+   "s": "বায়ুমণ্ডলের কোন স্তরে ওজোন গ্যাসের স্তর অবস্থান করে?",
+   "book": "স্ট্যাটোমণ্ডল",
+   "toolKey": "স্ট্র্যাটোমণ্ডল",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#132",
+   "ch": "5/01-bcs",
+   "s": "হিগ্‌স কণার (Higgs Particle) প্রকৃতির সাথে কোন বাংলাদেশি বিজ্ঞানীর নাম জড়িয়ে আছে?",
+   "book": "সত্যেন্দ্র নাথ বসু",
+   "toolKey": "ড. কুদরত-ই-খুদা",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#149",
+   "ch": "5/01-bcs",
+   "s": "কম্পিউটার সিস্টেমের বেঞ্চমার্কিং করা হয় কী পরিমাপের জন্য?",
+   "book": "সিস্টেমের কর্ম ক্ষমতা (Performance)",
+   "toolKey": "শুধু বিদ্যুৎ শক্তি খরচের পরিমাণ",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#172",
+   "ch": "5/01-bcs",
+   "s": "(0, 0) এবং (3, 3) বিন্দুগামী সরলরেখার সমীকরণ কোনটি?",
+   "book": "y = x",
+   "toolKey": "y = 3x",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "science-quiz",
+   "ref": "q0022",
+   "ch": "5/01-bcs",
+   "s": "যখন দুটি বস্তুর সংঘর্ষ হয় এবং তারা একসাথে লেগে থাকে, তখন তাকে কোন ধরনের সংঘর্ষ বলে?",
+   "book": "অস্থিতিস্থাপক সংঘর্ষ",
+   "toolKey": "প্লাস্টিক সংঘর্ষ",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "exam-simulator",
+   "ref": "47th#197",
+   "ch": "5/01-bcs",
+   "s": "সুশাসন বিষয়ক ধারণাটি প্রথম কোন খ্রিষ্টাব্দে একটি আন্তর্জাতিক সংস্থা তাদের রিপোর্টে বিস্তারিতভাবে তুলে ধরে?",
+   "book": "১৯৯২ খ্রিষ্টাব্দে",
+   "toolKey": "১৯৯০ খ্রিষ্টাব্দে",
+   "tag": "৪৭তম বিসিএস"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "petrobangla-am-study",
+   "ref": "pb24-q48",
+   "ch": "5/05-petrobangla-bcic",
+   "s": "The design capacity of the wind power plant in Cox’s Bazar is ___ MW.",
+   "book": "66",
+   "toolKey": "None",
+   "tag": "Petrobangla AM 2024"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "petrobangla-am-study",
+   "ref": "pb24-q50",
+   "ch": "5/05-petrobangla-bcic",
+   "s": "What was the theme of the Paris Olympics 2024?",
+   "book": "None",
+   "toolKey": "Social business",
+   "tag": "Petrobangla AM 2024"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_1844",
+   "ch": "5/06-sub-registrar",
+   "s": "নিচের কোন শব্দটি অশুদ্ধ?",
+   "book": "সুকেশনী",
+   "toolKey": "সুকেশীনী",
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "bangla-sahitya-study-app",
+   "ref": "mcq_448",
+   "ch": "5/06-sub-registrar",
+   "s": "‘নবান্ন’ শব্দটি কোন প্রক্রিয়ায় গঠিত?",
+   "book": "সমাস",
+   "toolKey": "সন্ধি",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "prEn-15",
+   "ch": "5/08-model-test",
+   "s": "Synonym of ‘meticulous’",
+   "book": "careful and precise",
+   "toolKey": "careful",
+   "tag": ""
+  },
+  {
+   "type": "book-vs-tool",
+   "tool": "mod-ad-study",
+   "ref": "mock1-35",
+   "ch": "5/08-model-test",
+   "s": "Synonym of ‘meticulous’",
+   "book": "careful and precise",
+   "toolKey": "careful",
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/05-bijganit",
+   "id": "L799528abf",
+   "s": "যদি x + 1/x = 0 হয়, তবে √x + 1/√x এর মান কত?",
+   "keys": [
+    [
+     "exam-simulator",
+     "1"
+    ],
+    [
+     "math",
+     "√2"
+    ]
+   ],
+   "tag": "৫০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L422668494",
+   "s": "In which sentence 'Like' is used as a preposition?",
+   "keys": [
+    [
+     "exam-simulator",
+     "He climed the tree like a cat"
+    ],
+    [
+     "english-language",
+     "He climbed the tree like a cat"
+    ],
+    [
+     "mod-ad-study",
+     "He climbed the tree like a cat"
+    ]
+   ],
+   "tag": "৪৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/04-shobdobhandar",
+   "id": "L29c805293",
+   "s": "'Pedagogy' শব্দের পরিভাষা-",
+   "keys": [
+    [
+     "exam-simulator",
+     "শিক্ষাতত্ব"
+    ],
+    [
+     "bangla-uttaran-system",
+     "শিক্ষাতত্ত্ব"
+    ]
+   ],
+   "tag": "৪৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Lf7825ad43",
+   "s": "কোন বানানটি শুদ্ধ?",
+   "keys": [
+    [
+     "exam-simulator",
+     "মুলা"
+    ],
+    [
+     "bangla-uttaran-system",
+     "মুলো"
+    ]
+   ],
+   "tag": "৪৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L0ad2aa4d8",
+   "s": "দীনবন্ধু মিত্রের 'নীলদর্পণ' নাটকের ইংরেজি অনুবাদক-",
+   "keys": [
+    [
+     "exam-simulator",
+     "মাইকেল মধুসূদন দত্ত"
+    ],
+    [
+     "bangla-uttaran-app",
+     "মাইকেল মধুসূদন দত্ত"
+    ],
+    [
+     "mod-ad-study",
+     "মাইকেল মধুসুদন দত্ত"
+    ]
+   ],
+   "tag": "৪৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "L89f009eb4",
+   "s": "''একুশ মানে মাথা নত না করা''- এই অমর পঙ্‌ক্তির রচয়িতা-",
+   "keys": [
+    [
+     "exam-simulator",
+     "আবুল ফজল"
+    ],
+    [
+     "bangla-uttaran-app",
+     "আবুল ফজল"
+    ],
+    [
+     "mod-ad-study",
+     "আবদুল গাফফার চৌধুরী"
+    ]
+   ],
+   "tag": "৪৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "L3290c1efa",
+   "s": "বাংলাদেশের প্রথম রাষ্ট্রপতি কে?",
+   "keys": [
+    [
+     "exam-simulator",
+     "বঙ্গবন্ধু শেখ মুজিবুর রহমান"
+    ],
+    [
+     "bangladesh-affairs",
+     "শেখ মুজিবুর রহমান"
+    ]
+   ],
+   "tag": "৪৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le8cf7c957",
+   "s": "Who is not a Victorian poet?",
+   "keys": [
+    [
+     "exam-simulator",
+     "William Wordsworth"
+    ],
+    [
+     "english-literature",
+     "William Wordsworth"
+    ],
+    [
+     "english-literature",
+     "Alexander Pope"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "La8c2d8dae",
+   "s": "কোথায় ঐতিহাসিক ট্রয় নগর অবস্থিত?",
+   "keys": [
+    [
+     "exam-simulator",
+     "তুরষ্ক"
+    ],
+    [
+     "international-affairs",
+     "তুরস্ক"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "Lfc9cda4f7",
+   "s": "কোথায় ইউরোপীয় কেন্দ্রীয় ব্যাংক অবস্থিত?",
+   "keys": [
+    [
+     "exam-simulator",
+     "ফ্রাঙ্কফুর্ট"
+    ],
+    [
+     "international-affairs",
+     "ফ্রাংকফুর্ট"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "L488b3dba8",
+   "s": "যুক্তরাষ্ট্রের ৪৫তম প্রেসিডেন্ট কে ছিলেন?",
+   "keys": [
+    [
+     "exam-simulator",
+     "ডনাল্ড ট্রাম্প"
+    ],
+    [
+     "international-affairs",
+     "ডোনাল্ড ট্রাম্প"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Lb8cd5c7b6",
+   "s": "পানিতে দ্রবীভূত অক্সিজেন কোথায় অবস্থান করে?",
+   "keys": [
+    [
+     "exam-simulator",
+     "পানির আন্তঃআণবিক স্থানে"
+    ],
+    [
+     "science-quiz",
+     "পানির উপরিভাগে"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L1fe49437b",
+   "s": "সহস্রাব্দ উন্নয়ন লক্ষ্য অর্জনে সুশাসনের কোন দিকটির উপর গুরুত্ব দেওয়া হয়েছে?",
+   "keys": [
+    [
+     "exam-simulator",
+     "সামাজিক দিক"
+    ],
+    [
+     "morality",
+     "অর্থনৈতিক দিক"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L7b320a4a4",
+   "s": "অণুজীব বিজ্ঞানের জনক কে?",
+   "keys": [
+    [
+     "exam-simulator",
+     "এ্যান্টনি ভন লিউয়েনহুক"
+    ],
+    [
+     "science-quiz",
+     "এন্টনি ভন লিউয়েনহুক"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "L2038e93fc",
+   "s": "এমবেডেড সিস্টেমে সাধারণত কোন ধরনের মেমোরি ব্যবহৃত হয়?",
+   "keys": [
+    [
+     "exam-simulator",
+     "RAM"
+    ],
+    [
+     "ict",
+     "ফ্ল্যাশ মেমোরি"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/03-bd-orthoniti",
+   "id": "Lb8f4e0378",
+   "s": "বাংলাদেশে বন গবেষণা কেন্দ্র কোথায় অবস্থিত?",
+   "keys": [
+    [
+     "exam-simulator",
+     "কুমিল্লা"
+    ],
+    [
+     "geography",
+     "চট্টগ্রাম"
+    ]
+   ],
+   "tag": "৪৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "L088599ecd",
+   "s": "ইসলাম ও সুফিমতের প্রভাবে ভারতবর্ষে ঘটেছিল-",
+   "keys": [
+    [
+     "exam-simulator",
+     "চিত্তাবিপ্লব"
+    ],
+    [
+     "bangla-uttaran-app",
+     "চিত্তবিপ্লব"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "Lbf66a6579",
+   "s": "নিচের কোন ব্যক্তি 'বুদ্ধির মুক্তি' আন্দোলনের সঙ্গে যুক্ত ছিলেন না?",
+   "keys": [
+    [
+     "exam-simulator",
+     "আবুল ফজল"
+    ],
+    [
+     "bangla-uttaran-app",
+     "এস ওয়াজেদ আলি"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L04bcba577",
+   "s": "Francis Bacon is an illustrious-",
+   "keys": [
+    [
+     "exam-simulator",
+     "novelist"
+    ],
+    [
+     "english-literature",
+     "essayist"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lc92256ac2",
+   "s": "\"All changed, changed utterly: A terrible beauty is born.\" This extract is taken from W.B. Yeats poem titled-",
+   "keys": [
+    [
+     "exam-simulator",
+     "The Second Coming"
+    ],
+    [
+     "english-literature",
+     "Easter 1916"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lac73e5e48",
+   "s": "'All for Love' is a drama written by-",
+   "keys": [
+    [
+     "exam-simulator",
+     "John Bunyan"
+    ],
+    [
+     "english-literature",
+     "John Dryden"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lf780a9deb",
+   "s": "Caliban is an important character from Shakespeare's-",
+   "keys": [
+    [
+     "exam-simulator",
+     "Macbeth"
+    ],
+    [
+     "english-literature",
+     "The Tempest"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L85e14690d",
+   "s": "'Caesar and Cleopatra' is-",
+   "keys": [
+    [
+     "exam-simulator",
+     "a novel by S.T. Coleridge"
+    ],
+    [
+     "english-literature",
+     "a play by Bernard Shaw"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/06-suchok-log",
+   "id": "Le745567c7",
+   "s": "যদি log₁₀ x = −1 হয়, তাহলে নিচের কোনটি x এর মান?",
+   "keys": [
+    [
+     "exam-simulator",
+     "0.01"
+    ],
+    [
+     "math",
+     "0.1"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/07-dhara-set",
+   "id": "L85104beca",
+   "s": "1 − 1 + 1 − 1 + 1 − 1 + ......n সংখ্যক পদের যোগফল হবে-",
+   "keys": [
+    [
+     "exam-simulator",
+     "[1 + (−1)ⁿ]"
+    ],
+    [
+     "math",
+     "½[1−(−1)ⁿ]"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "Ld7c0fb871",
+   "s": "কোন ধরনের শিলায় জীবাশ্ম থাকার সম্ভাবনা রয়েছে?",
+   "keys": [
+    [
+     "exam-simulator",
+     "পাললিক শিলা"
+    ],
+    [
+     "geography",
+     "পালিক শিলা"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "L8b7a80227",
+   "s": "COP 26-এ COP মানে কী?",
+   "keys": [
+    [
+     "exam-simulator",
+     "কনফারেন্স অব প্যারিস"
+    ],
+    [
+     "geography",
+     "কনফারেন্স অব দ্য পার্টিস"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/09-bd-bhugol",
+   "id": "L013f38557",
+   "s": "ডাউকি ফল্ট বরাবর একটি প্রচণ্ড ভূমিকম্পের পর বাংলাদেশের কোন নদী তার গতিপথ পরিবর্তন করে?",
+   "keys": [
+    [
+     "exam-simulator",
+     "কর্ণফুলি নদী"
+    ],
+    [
+     "geography",
+     "ব্রহ্মপুত্র নদী"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10a-torit-electronics",
+   "id": "L863e3291f",
+   "s": "সুপরিবাহী পদার্থে Valence Band এবং conduction band-",
+   "keys": [
+    [
+     "exam-simulator",
+     "আলাদা থাকে"
+    ],
+    [
+     "science-quiz",
+     "ওভারল্যাপ থাকে"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L68deb0ebf",
+   "s": "পরম শূন্য তাপমাত্রা কোনটি?",
+   "keys": [
+    [
+     "exam-simulator",
+     "০° কেলভিন"
+    ],
+    [
+     "science-quiz",
+     "০ কেলভিন"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10a-torit-electronics",
+   "id": "L1289b93eb",
+   "s": "আদর্শ ভোল্টেজ উৎসের অভ্যন্তরীণ রোধ কত?",
+   "keys": [
+    [
+     "exam-simulator",
+     "অসীম"
+    ],
+    [
+     "science-quiz",
+     "শূন্য"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Laa4d30e81",
+   "s": "নিচের কোনটি Structured Query Language নয়?",
+   "keys": [
+    [
+     "exam-simulator",
+     "MySQL"
+    ],
+    [
+     "ict",
+     "উপরের সবগুলো"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "Laffb32aa2",
+   "s": "SCSI- এর পূর্ণরূপ কী?",
+   "keys": [
+    [
+     "exam-simulator",
+     "Small Computer Storage Interface"
+    ],
+    [
+     "ict",
+     "Small Computer System Interface"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/14-analytical",
+   "id": "Lf53a5a9b7",
+   "s": "নিচের কোনটি System Software নয়?",
+   "keys": [
+    [
+     "exam-simulator",
+     "Mozila Firefox"
+    ],
+    [
+     "ict",
+     "Mozilla Firefox"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L106886652",
+   "s": "বঙ্গভঙ্গের কারণে কোন নতুন প্রদেশ সৃষ্টি হয়েছিল?",
+   "keys": [
+    [
+     "exam-simulator",
+     "পূর্ববঙ্গ ও উড়িয়্যা"
+    ],
+    [
+     "bangladesh-affairs",
+     "পূর্ববঙ্গ ও আসাম"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L78694dca6",
+   "s": "'তমদ্দুন মজলিশ' কে প্রতিষ্ঠা করেন?",
+   "keys": [
+    [
+     "exam-simulator",
+     "শেরে বাংলা এ কে ফজলুল হক"
+    ],
+    [
+     "bangladesh-affairs",
+     "আবুল কাশেম"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/03-bd-orthoniti",
+   "id": "Lffc699cc3",
+   "s": "বাংলাদেশের জিডিপি (GDP) -তে কোন খাতের অবদান সবচেয়ে বেশি?",
+   "keys": [
+    [
+     "exam-simulator",
+     "বাণিজ্য"
+    ],
+    [
+     "bangladesh-affairs",
+     "সেবা"
+    ]
+   ],
+   "tag": "৪৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L75e0880b5",
+   "s": "বাংলা কথ্য ভাষার আদি গ্রন্থ কোনটি?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "কৃপার শাস্ত্রের অর্থভেদ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ফুলমণি ও করুণার বিবরণ"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Ld51660465",
+   "s": "মুহম্মদ আবদুল হাই রচিত ধ্বনিবিজ্ঞান বিষয়ক গ্রন্থের নাম কী?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব"
+    ],
+    [
+     "bangla-uttaran-app",
+     "ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বাংলা ধ্বনিবিজ্ঞান"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব"
+    ]
+   ],
+   "tag": "৩৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L120ee7a96",
+   "s": "বাংলা ভাষায় প্রথম ব্যাকরণ রচনা করেন কে?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "রাজা রামমোহন রায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মানুয়েল ডি আসসুম্পসাম"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Lbbb0f545c",
+   "s": "'ভাষা প্রকাশ বাঙ্গালা ব্যাকরণ' কে রচনা করেন?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "সুনীতিকুমার চট্টোপাধ্যায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+    ]
+   ],
+   "tag": "২২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Lcb4de7f19",
+   "s": "বাংলা বর্ণমালায় মাত্রাবিহীন বর্ণের সংখ্যা কয়টি?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "দশটি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দশটি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "নয়টি"
+    ]
+   ],
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Lc7a2b3e54",
+   "s": "কোন বানানটি শুদ্ধ নয়?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "ঊর্ধ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উর্দ্ধ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উর্দ্ধ"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "উদ্ধু"
+    ]
+   ],
+   "tag": "৩৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L5847ebdbe",
+   "s": "কোনটি শুদ্ধ বানান?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "আকাঙ্ক্ষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আকাঙ্ক্ষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আকাঙ্খা"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "আকাঙ্ক্ষা"
+    ]
+   ],
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Le4ea005f4",
+   "s": "কোন বানানটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "শুচিস্মিতা"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "সুচিস্মিতা"
+    ]
+   ],
+   "tag": "২১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Laace6de4b",
+   "s": "কোন বানানটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "শুশ্রূষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "শুশ্রূষা"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "অশ্রষা"
+    ]
+   ],
+   "tag": "২০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "La27564799",
+   "s": "কোন বানানটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "সমীচান"
+    ],
+    [
+     "mod-ad-study",
+     "সমীচীন"
+    ],
+    [
+     "petrobangla-am-study",
+     "সমীচীন"
+    ]
+   ],
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "Lce5f042ad",
+   "s": "প্রত্যয়গত ভাবে শুদ্ধ কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "উৎকর্ষ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উৎকৃষ্ট"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উৎকৃষ্ট"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L8a4c84ab9",
+   "s": "'পেয়ারা' কোনভাষা থেকে আগত শব্দ?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "পর্তুগীজ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "পর্তুগিজ"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L23dff904a",
+   "s": "ধাতুর পর কোন প্রত্যয় যুক্ত করে ভাববাচক বিশেষ্য বুঝায়?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "আন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আও"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আই"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আই"
+    ]
+   ],
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "La74a2245f",
+   "s": "'সর্বাঙ্গীণ' শব্দের সঠিক প্রকৃতি-প্রত্যয়-",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "সর্বাঙ্গ + ঈন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "সর্বঙ্গ+ঈন"
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L5708dc42e",
+   "s": "বাংলা কৃৎ-প্রত্যয় সাধিত শব্দ কোনটি?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "মোড়ক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মোড়ক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ধারালো"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মোড়ক"
+    ]
+   ],
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L75c0edb1b",
+   "s": "নিচের কোন শব্দটি প্রত্যয়সাধিত?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "খণ্ডিত"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "খণ্ডিত"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "খণ্ডিত"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "নিঃশ্বাস"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "Ld57dab774",
+   "s": "'অচিন' শব্দের 'অ' উপসর্গটি কোন অর্থে ব্যবহৃত?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "নঞর্থক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "অজানা"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L308dc357d",
+   "s": "'ইচ্ছা' বিশেষ্যের বিশেষণ নির্দেশ করুন।",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "ঐচ্ছিক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ইচ্ছুক"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L15a8f86e8",
+   "s": "বিভক্তিযুক্ত শব্দ ও ধাতুকে বলে-",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "পদ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ক্রিয়াপদ"
+    ]
+   ],
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L8efddb175",
+   "s": "'মা ছিল না বলে কেউ তার চুল বেঁধে দেয়নি।'- এটি একটি-",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "সরল বাক্য"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "সরল বাক্য"
+    ],
+    [
+     "mod-ad-study",
+     "জটিল বাক্য"
+    ]
+   ],
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L59ff94433",
+   "s": "কোন বাক্যটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "তাহার জীবন সংশয়পূর্ণ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "তাহার জীবন সংশয়পূর্ণ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "তাহার জীবন সংশয়াভরা"
+    ]
+   ],
+   "tag": "২৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L76b965055",
+   "s": "'তুমি না বলেছিলে আগামীকাল আসবে?-এখানে 'না'-এর ব্যবহার কি অর্থে?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "হ্যাঁ-বাচক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "প্রশ্নবোধক"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L70b187d7f",
+   "s": "কোন বাক্যটি দ্বারা অনুরোধ বুঝায়?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "কাল একবার এসো"
+    ],
+    [
+     "petrobangla-am-study",
+     "কাল একবার আসতে পারবে"
+    ]
+   ],
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L11c5770ef",
+   "s": "কোন বাক্যটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "দৈন্য সর্বদা মহত্বের পরিচায়ক নয়।"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দৈন্য সর্বদা মহত্ত্বের পরিচায়ক নয়"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/04-shobdobhandar",
+   "id": "Lf7ae19582",
+   "s": "কোন শব্দজোড় বিপরীতার্থক নয়?",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "হট্ট-পুষ্ট"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "হৃষ্ট-পুষ্ট"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L7de36044d",
+   "s": "Anatomy শব্দের অর্থ-",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "শারীরবিদ্যা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "শরীরবিদ্যা"
+    ]
+   ],
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "L7e85c1495",
+   "s": "নারীকে সম্বোধনের ক্ষেত্রে প্রযোজ্য হবে-",
+   "keys": [
+    [
+     "bangla-uttaran-system",
+     "কল্যাণীয়াসু"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "কল্যাণীয়েষু"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lf4511f5dc",
+   "s": "গঠনরীতিতে 'শ্রীকৃষ্ণকীর্তন' কাব্য মূলত-",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "নাট্গীতি (নাট্যগীতি)"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "নাট্‌গীতি"
+    ]
+   ],
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L39ab440b6",
+   "s": "মঙ্গলকাব্যের কবি নন কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "দাশু রায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দও রায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দাঁউ রায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দাঁউ রায়"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Ld27aeb247",
+   "s": "কবি আলাওলের জন্মস্থান কোনটি?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "চট্টগ্রামের জোবরা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ফরিদপুরের সুরেশ্বর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "চট্টগ্রামের জোবরা"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L7de1b47d5",
+   "s": "কবি গানের প্রথম কবি কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "গোঁজলা গুই"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "গোজলা পুট (গুই)"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "গোজলা পুট"
+    ]
+   ],
+   "tag": "৩৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L2d0c86506",
+   "s": "'আমীর হামজা' কাব্য রচনা করেন কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "ফকির গরীবুল্লাহ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "সৈয়দ হামজা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ফকীর গরীবুল্লাহ"
+    ]
+   ],
+   "tag": "১৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "La6f2a46c7",
+   "s": "লোকসাহিত্য কাকে বলে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "লোকের মুখে মুখে প্রচলিত কাহিনি, গান, ছড়া ইত্যাদি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "লোকের মুখে মুখে প্রচলিত কাহিনী, ছড়া, গান ইত্যাদিকে"
+    ]
+   ],
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L286f102d6",
+   "s": "কোন সাহিত্যাদর্শের মর্মে নৈরাশ্যবাদ আছে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "উত্তরাধুনিকতাবাদ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উত্তরাধিকতাবাদ"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L8258f9403",
+   "s": "ফোর্ট উইলিয়াম কলেজের অধ্যক্ষ কে ছিলেন?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "উইলিয়াম কেরি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মৃত্যুঞ্জয় বিদ্যালঙ্কার"
+    ]
+   ],
+   "tag": "৩৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L2113fa79b",
+   "s": "বাংলা গদ্যের জনক কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উইলিয়াম কেরী"
+    ]
+   ],
+   "tag": "৩১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L3246288bf",
+   "s": "'আধ্যাত্মিকা' উপন্যাসের লেখক কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "প্যারীচাঁদ মিত্র"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "প্যারীচাঁদ মিত্র"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+    ]
+   ],
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "La0057b8a7",
+   "s": "'কাঁঠালপাড়ায়' জন্মগ্রহণ করেন কোন লেখক?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "শরৎচন্দ্র চট্টোপাধ্যায়"
+    ]
+   ],
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "La47fbd601",
+   "s": "'সাম্য' গ্রন্থের রচয়িতা কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মোহাম্মদ বরকতউল্লাহ"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "Lf13d28c0c",
+   "s": "রোহিণী-বিনোদিনী-কিরণময়ী কোন গ্রন্থগুচ্ছের চরিত্র?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "কৃষ্ণকান্তের উইল-চোখের বালি-চরিত্রহীন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দুর্গেশনন্দিনী-চোখের বালি-গৃহদাহ"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L7ed86fa12",
+   "s": "'কুলীন কুলসর্বস্ব' নাটকটি কার লেখা?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "রামনারায়ণ তর্করত্ন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "রামনারায়ণ তর্করত্ন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "রামায়ণ তর্করত্ন"
+    ]
+   ],
+   "tag": "৩৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L477c85fba",
+   "s": "রবীন্দ্রনাথ ঠাকুরের পূর্বপুরুষের আদিবসতি কোথায় ছিল?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "যশোরের কেশবপুর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "খুলনার দক্ষিণ ডিহি"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L5e2de0b58",
+   "s": "রবীন্দ্রনাথ ঠাকুরের কোন গ্রন্থটি উপন্যাস?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "শেষের কবিতা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ডাকঘর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "শেষের কবিতা"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L8257ca7e0",
+   "s": "কোন উপন্যাসটির রচয়িতা রবীন্দ্রনাথ?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "ঘরে-বাইরে"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ঘরে বাইরে"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "Ldbeb2fdfc",
+   "s": "'জীবনস্মৃতি' কার রচনা?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "রবীন্দ্রনাথ ঠাকুর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ঈশ্বরচন্দ্র বিদ্যাসাগর"
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "La83ed9de8",
+   "s": "'আমি এ কথা, এ ব্যাথা, সুখব্যাকুলতা কাহার চরণতলে দিব নিছনি'- রবীন্দ্রনাথের এ গানে 'নিছনি' কী অর্থে ব্যবহৃত হয়েছে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "পূজা অর্থে"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "উপহার অর্থে"
+    ]
+   ],
+   "tag": "৩৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L4ebe1c534",
+   "s": "'চন্দরা' চরিত্রের স্রষ্টা কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "রবীন্দ্রনাথ ঠাকুর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "সৈয়দ শামসুল হক"
+    ]
+   ],
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L88e40a1da",
+   "s": "নিচের কোন চরিত্র দুটি রবীন্দ্রনাথের 'ঘরে বাইরে' উপন্যাসের?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "নিখিলেস-বিমলা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "নিখিলেশ-বিমলা"
+    ]
+   ],
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "Ld78310f0e",
+   "s": "'কিন্তু আরম্ভের পূর্বেও আরম্ভ আছে। সন্ধ্যাবেলায় দীপ জ্বালার আগে সকালবেলায় সলতে পাকানো।'- বাক্যদ্বয় কোন রচনা থেকে উদ্ধৃত?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "যোগাযোগ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "চোখের বালি"
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "Le53ed41da",
+   "s": "নিচের কোনটি ভ্রমণসাহিত্য বিষয়ক গ্রন্থ নয়?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "চার ইয়ারী কথা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "চার-ইয়ারি কথা"
+    ]
+   ],
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L4c529caec",
+   "s": "'দারিদ্র্য' কবিতাটি নজরুল ইসলামের কোন কাব্যের অন্তর্ভুক্ত?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "সিন্ধু হিন্দোল"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "সাম্যবাদী"
+    ],
+    [
+     "mod-ad-study",
+     "সিন্ধু-হিন্দোল"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "Ledb60dc43",
+   "s": "কোনটি কাজী নজরুল ইসলাম রচিত গ্রন্থ?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "বিষের বাঁশী"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বিষের বাঁশি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বিষের বাঁশী"
+    ]
+   ],
+   "tag": "২১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L3a80b2aaa",
+   "s": "'উদাসীন পথিকের মনের কথা' কোন জাতীয় রচনা?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "আত্মজৈবনিক উপন্যাস"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "কাব্য"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "Lf712b03a2",
+   "s": "'সোনালী কাবিন' এর রচয়িতা কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "আল-মাহমুদ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আল মাহমুদ"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "Le4ac15be6",
+   "s": "মুক্তিযুদ্ধভিত্তিক উপন্যাস কোনটি?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "জাহাম্ম হইতে বিদায়"
+    ],
+    [
+     "mod-ad-study",
+     "জাহান্নাম হইতে বিদায়"
+    ]
+   ],
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "L6db6aed7b",
+   "s": "'নদী ও নারী' উপন্যাসের রচয়িতা কে?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "হুমায়ুন কবির"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "হুমায়ূন কবির"
+    ]
+   ],
+   "tag": "৩৮তম, ২০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "L3d5a298f9",
+   "s": "বাংলা একাডেমির 'আঞ্চলিক অভিধান' সম্পাদনা কে করেন?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "মুহাম্মদ শহীদুল্লাহ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মুহম্মদ শহীদুল্লাহ"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "Lb078f3289",
+   "s": "কোনটি মুহম্মদ এনামুল হকের রচনা?",
+   "keys": [
+    [
+     "bangla-uttaran-app",
+     "মনীষা মঞ্জুষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মনীষা-মঞ্জুষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মনীষা মঞ্জুষা"
+    ]
+   ],
+   "tag": "২৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L9567cf98d",
+   "s": "Almost everyone fails ___ one the first try.",
+   "keys": [
+    [
+     "english-language",
+     "to have passed his driver's test"
+    ],
+    [
+     "bcs-english-command",
+     "in passing his driver’s test"
+    ],
+    [
+     "bcs-english-command",
+     "in passing his drivers test"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "to have passed his driver's test"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "in passing his drivers test"
+    ]
+   ],
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "Lad0176d9f",
+   "s": "The man died ___ over eating.",
+   "keys": [
+    [
+     "english-language",
+     "from"
+    ],
+    [
+     "bcs-english-command",
+     "of"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "of"
+    ]
+   ],
+   "tag": "২৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L7d91bd832",
+   "s": "What are you so angry ___?",
+   "keys": [
+    [
+     "english-language",
+     "about"
+    ],
+    [
+     "bcs-english-command",
+     "about"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "at"
+    ]
+   ],
+   "tag": "২৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/04-prepositions",
+   "id": "L29fda62b1",
+   "s": "The captain left the boat, because it ___.",
+   "keys": [
+    [
+     "english-language",
+     "turned over"
+    ],
+    [
+     "bcs-english-command",
+     "turned over"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "turned up"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "Lecd61fa3f",
+   "s": "Identify the correct sentence-",
+   "keys": [
+    [
+     "english-language",
+     "She had faith in and hopes for the future."
+    ],
+    [
+     "bcs-english-command",
+     "She had faith and hopes in the future"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "She had faith and hopes in the future"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "She had faith in and hopes for the future"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "L7ae75cdca",
+   "s": "Which of the following sentences is correct?",
+   "keys": [
+    [
+     "english-language",
+     "I forbade him to go"
+    ],
+    [
+     "bcs-english-command",
+     "I forbade him from going"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "L8bbcdf2ed",
+   "s": "Choose the correct sentence.",
+   "keys": [
+    [
+     "english-language",
+     "The man who said that was a fool"
+    ],
+    [
+     "bcs-english-command",
+     "The man which said that was a fool"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The man who said that was a fool."
+    ]
+   ],
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L0a17c1725",
+   "s": "'Subject-Verb Agreement' refers to-",
+   "keys": [
+    [
+     "english-language",
+     "number and person"
+    ],
+    [
+     "bcs-english-command",
+     "number only"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "number and person"
+    ]
+   ],
+   "tag": "৩৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L68c391fb1",
+   "s": "Three fourths of the work ___ finished.",
+   "keys": [
+    [
+     "english-language",
+     "has been"
+    ],
+    [
+     "bcs-english-command",
+     "has been"
+    ],
+    [
+     "bcs-english-command",
+     "has been"
+    ],
+    [
+     "bcs-english-command",
+     "has been"
+    ],
+    [
+     "bcs-english-command",
+     "has been"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "has been"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "has been"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "has been"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "were"
+    ],
+    [
+     "petrobangla-am-study",
+     "has been"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L08f0bdebc",
+   "s": "Complete the sentence with the correct verb from: 'Neela ___ her hand when she was cooking dinner.",
+   "keys": [
+    [
+     "english-language",
+     "burnt"
+    ],
+    [
+     "bcs-english-command",
+     "burnt"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "is burning"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L9eb690167",
+   "s": "Just now he ___ his dinner but he says he will see you when he's finished.",
+   "keys": [
+    [
+     "english-language",
+     "has had"
+    ],
+    [
+     "bcs-english-command",
+     "has had"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "was having"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "is having"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "Laa4f5c9d4",
+   "s": "As they waited Rahim argued against war-",
+   "keys": [
+    [
+     "english-language",
+     "While his brother was discussing the effects of pollution."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "while his brother discussed the effects of pollution"
+    ]
+   ],
+   "tag": "২১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L53026ba56",
+   "s": "The speaker failed to make the audience ___ to him patiently. Which of the following is the correct verb form in the blank above?",
+   "keys": [
+    [
+     "english-language",
+     "listen"
+    ],
+    [
+     "bcs-english-command",
+     "listen"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "to listen"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lec99f8766",
+   "s": "She is beautiful but she is ___ her mother.",
+   "keys": [
+    [
+     "english-language",
+     "not so beautiful as"
+    ],
+    [
+     "bcs-english-command",
+     "not so beautiful as"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "as beautiful"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "L344772800",
+   "s": "Choose the correct answer. How long did you wait?",
+   "keys": [
+    [
+     "english-language",
+     "Till he came"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Until six O'clock"
+    ]
+   ],
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/07-vocabulary",
+   "id": "Lb4160b918",
+   "s": "What would be the right synonym for 'initiative'?",
+   "keys": [
+    [
+     "english-language",
+     "enterprise"
+    ],
+    [
+     "english-language",
+     "apathy"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/07-vocabulary",
+   "id": "L635b73018",
+   "s": "Sporadic-",
+   "keys": [
+    [
+     "english-language",
+     "Scattered"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "Uniform"
+    ]
+   ],
+   "tag": "৩১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/07-vocabulary",
+   "id": "L74948fefb",
+   "s": "Equity-",
+   "keys": [
+    [
+     "english-language",
+     "Bias"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "Justice"
+    ]
+   ],
+   "tag": "৩১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "Lccf511086",
+   "s": "'Please write to me at the above address.' The word 'above' in this sentence is a/an-",
+   "keys": [
+    [
+     "english-language",
+     "adjective"
+    ],
+    [
+     "bcs-english-command",
+     "Adjective"
+    ],
+    [
+     "bcs-english-command",
+     "adverb"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "adjective"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "adjective"
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "L934136304",
+   "s": "In which sentence is the word 'past' used as a preposition?",
+   "keys": [
+    [
+     "english-language",
+     "Tania was a wonderful singer, but she's past her prime."
+    ],
+    [
+     "bcs-english-command",
+     "He ran past me without a backward glance."
+    ],
+    [
+     "bcs-english-command",
+     "Tania was a wonderful singer, but she’s past her prime."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Tania was a wonderful singer, but she's past her prime."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Tania was a wonderful singer, but she's past her prime."
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L324ad359c",
+   "s": "The 'Poet Laureate' is-",
+   "keys": [
+    [
+     "english-literature",
+     "the Court Poet England"
+    ],
+    [
+     "english-literature-master",
+     "the Court Poet of England"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "the Court Poet of England"
+    ]
+   ],
+   "tag": "15th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L71fd1c688",
+   "s": "Shakespeare's 'Measure for Measure' is a successful-",
+   "keys": [
+    [
+     "english-literature",
+     "comedy"
+    ],
+    [
+     "english-literature-master",
+     "Tragi-comedy"
+    ],
+    [
+     "bcs-english-command",
+     "Tragi-comedy"
+    ],
+    [
+     "bcs-english-command",
+     "Tragi-comedy"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Tragi-comedy"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Tragi-comedy"
+    ]
+   ],
+   "tag": "36th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L9dcf1636c",
+   "s": "Who wrote the plays, 'The Tempest' and 'The Mid Summer Night's Dream'?",
+   "keys": [
+    [
+     "english-literature",
+     "William Shakespear"
+    ],
+    [
+     "english-literature-master",
+     "William Shakespeare"
+    ],
+    [
+     "bcs-english-command",
+     "William Shakespeare"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "William Shakespeare"
+    ]
+   ],
+   "tag": "29th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L561791f08",
+   "s": "'Man's love is of man's life a thing apart, 'Tis woman's whole existence.'- This is taken from the poem of-",
+   "keys": [
+    [
+     "english-literature",
+     "Lord Byron"
+    ],
+    [
+     "bcs-english-command",
+     "Shelley"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Lord Byron"
+    ]
+   ],
+   "tag": "40th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Leb6a522c6",
+   "s": "Who is the poet of the 'Victorian Age'?",
+   "keys": [
+    [
+     "english-literature",
+     "Mathew arnold"
+    ],
+    [
+     "english-literature-master",
+     "Matthew Arnold"
+    ],
+    [
+     "bcs-english-command",
+     "Robert Browning"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Mathew Arnold"
+    ]
+   ],
+   "tag": "11th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L49b029a90",
+   "s": "'The old order changeth, yielding place to new.'- This line is extracted from Tennyson's poem-",
+   "keys": [
+    [
+     "english-literature",
+     "Morte d' Arthur"
+    ],
+    [
+     "bcs-english-command",
+     "idylls of the king"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "idylls of the king"
+    ]
+   ],
+   "tag": "40th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L7eb886a54",
+   "s": "Who wrote the two famous novels, 'David Copperfield' and 'A Tale of two Cities'?",
+   "keys": [
+    [
+     "english-literature",
+     "Charles Dickens"
+    ],
+    [
+     "bcs-english-command",
+     "William Thackeray"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Charles Dickens"
+    ]
+   ],
+   "tag": "29th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lf51250a89",
+   "s": "Which of the following is not an American poet?",
+   "keys": [
+    [
+     "english-literature",
+     "W.B. Yeats"
+    ],
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": "40th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L6b619706a",
+   "s": "Which of the following ages in literary history is the latest?",
+   "keys": [
+    [
+     "english-literature",
+     "The Georgian Age"
+    ],
+    [
+     "bcs-english-command",
+     "The Georgian age"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The Victorian age"
+    ]
+   ],
+   "tag": "15th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le7a86d5eb",
+   "s": "Who of the following writers was not a novelist?",
+   "keys": [
+    [
+     "english-literature",
+     "W.B. Yeats"
+    ],
+    [
+     "english-literature-master",
+     "W. B. Yeats"
+    ],
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ],
+    [
+     "mod-ad-study",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": "36th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L4ecaf0d8d",
+   "s": "Who is the modern philosopher who was awarded Nobel Prize for literature?",
+   "keys": [
+    [
+     "english-literature",
+     "Bertrand Russel"
+    ],
+    [
+     "english-literature-master",
+     "Bertrand Russell"
+    ],
+    [
+     "english-literature-master",
+     "Bertrand Russell"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Bertrand Russell"
+    ]
+   ],
+   "tag": "12th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "La35097dde",
+   "s": "ঢাকা শহরের গোড়াপত্তন হয়-",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "মুঘল আমলে"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সুলতানি আমলে"
+    ]
+   ],
+   "tag": "৪১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "Lda1c52983",
+   "s": "সুলতানি আমলে বাংলার রাজধানীর নাম কি?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "গৌড়"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সোনারগাঁও"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সোনারগাঁও"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L960d38df6",
+   "s": "ইরানের কবি হাফিজের সাথে পত্রালাপ হয়েছিল বাংলার কোন সুলতানের?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "গিয়াসউদ্দীন আযম শাহ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গিয়াসউদীন আযম শাহ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গিয়াসউদ্দিন আযম মাহ"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L0b4c8f5d4",
+   "s": "ইউরোপীয় বণিকদের মধ্যে বাংলায় প্রথম এসেছিলেন-",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "পর্তুগিজরা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "পর্তুগীজরা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "পর্তুগীজরা"
+    ]
+   ],
+   "tag": "৪০তম, ১৬তম, ১০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L52cc70df6",
+   "s": "'Making of a Nation Bangladesh' গ্রন্থের রচয়িতা কে?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "নূরুল ইসলাম"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "নুরুল ইসলাম"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/03-bd-orthoniti",
+   "id": "L6dc9b585d",
+   "s": "বাংলাদেশের কেন্দ্রীয় গো-প্রজনন খামার কোথায় অবস্থিত?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "সাভার"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সাভার, ঢাকা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সাভার"
+    ]
+   ],
+   "tag": "১৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/04-bd-jonosongkha",
+   "id": "Lc1fc5202f",
+   "s": "বাংলাদেশের প্রধান জাহাজ নির্মাণ কারখানা কোথায় অবস্থিত?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "খুলনা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "নারায়ণগঞ্জ"
+    ]
+   ],
+   "tag": "১৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/03-bd-orthoniti",
+   "id": "L380f02c34",
+   "s": "বাংলাদেশের সর্বাধিক বৈদেশিক মুদ্রা অর্জনকারী বিষয় কি?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "রেডিমেড গার্মেন্টস"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "পাট"
+    ]
+   ],
+   "tag": "৩৩তম, ২৩তম, ২২তম, ২১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "Lb3dd391c1",
+   "s": "বাংলাদেশের বৃহত্তম জেলা কতটি?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "১৭টি"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "১৯টি"
+    ]
+   ],
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/04-bd-jonosongkha",
+   "id": "La003f5500",
+   "s": "বাংলাদেশ কোন সাল থেকে শান্তিরক্ষা বাহিনীতে কাজ করছে?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "১৯৮৫"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "১৯৮৮"
+    ]
+   ],
+   "tag": "৩১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L0d6fd4f99",
+   "s": "কোন বিদেশী পত্রিকা বঙ্গবন্ধুকে 'রাজনীতির কবি' (Poet of Politics) উপাধি দিয়েছিলেন?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "নিউজ উইকস (উইকস)"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "নিউজ উইকরস (উইকস)"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "নিউজ উইরুস (ইউকস)"
+    ]
+   ],
+   "tag": "৩৯তম, ৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "Lde6e2d6c6",
+   "s": "বাংলা একাডেমির মূল ভবনের নাম কি ছিল?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "বর্ধমান হাউজ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "বর্ধমান হাউস"
+    ]
+   ],
+   "tag": "২২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/04-bd-jonosongkha",
+   "id": "L51d20775f",
+   "s": "'শালবন বিহার' কোথায়?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "কুমিল্লার ময়নামতি পাহাড়ের পাশে"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "কুমিল্লার মায়নামতি পাহড়ের পাশে"
+    ]
+   ],
+   "tag": "৩৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L9a612ff2a",
+   "s": "'আমার ঘরের চাবি পরের হাতে' - গানটির রচয়িতা কে?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "লালন শাহ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "লালন শাহ্"
+    ]
+   ],
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/04-bd-jonosongkha",
+   "id": "L247a0052d",
+   "s": "বাংলাদেশের পক্ষে ওয়ানডে অভিষেকে কোন ক্রিকেটার পাঁচ উইকেট পেয়েছেন?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "তাসকিন আহমেদ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "তাইজুল ইসলাম"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L54c536515",
+   "s": "এশিয়া কাপ ক্রিকেট, ২০১২ কোন স্টেডিয়ামে অনুষ্ঠিত হয়?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "শের বাংলা জাতীয় স্টেডিয়াম"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "শেরে বাংলা জাতীয় স্টেডিয়াম"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "শেরে বাংলা জাতীয় স্টেডিয়াম"
+    ],
+    [
+     "international-affairs-study-app",
+     "শেরে বাংলা জাতীয় স্টেডিয়াম"
+    ]
+   ],
+   "tag": "৩৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/04-bd-jonosongkha",
+   "id": "Lf1fa26ac1",
+   "s": "প্রথম আইসিসি ট্রফিতে বাংলাদেশ দলের অধিনায়ক কে ছিলেন?",
+   "keys": [
+    [
+     "bangladesh-affairs",
+     "শফিকুল হক হীরা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গাজী আশরাফ হোসেন লিপু"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "Lf7ae88cf5",
+   "s": "ভারতের কোন রাজ্যের রাজধানী ইম্ফল?",
+   "keys": [
+    [
+     "international-affairs",
+     "মণিপুর"
+    ],
+    [
+     "international-affairs-study-app",
+     "মনিপুর"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/18-antorjatik-somporko",
+   "id": "L0458d14cb",
+   "s": "কোনটি দক্ষিণ এশিয়ার রাজনৈতিক ক্ষেত্রে সবচেয়ে কম সংশ্লিষ্ট বিষয়?",
+   "keys": [
+    [
+     "international-affairs",
+     "সংস্কৃতি"
+    ],
+    [
+     "international-affairs-study-app",
+     "ভাষা"
+    ]
+   ],
+   "tag": "১৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "L2e9262dd2",
+   "s": "চীন নিচের কোন আফ্রিকান দেশটিতে সামরিক ঘাঁটি স্থাপনের মাধ্যমে কৌশলগত সম্পর্ক স্থাপন করেছে?",
+   "keys": [
+    [
+     "international-affairs",
+     "জিবুতি"
+    ],
+    [
+     "international-affairs-study-app",
+     "জিবুতি"
+    ],
+    [
+     "international-affairs-study-app",
+     "জীবুতি"
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/05-antorjatik-songothon",
+   "id": "L768ff5c7f",
+   "s": "বাদশা ফাহাদের পর সৌদি বাদশা কে হন?",
+   "keys": [
+    [
+     "international-affairs",
+     "আবদুল্লাহ"
+    ],
+    [
+     "international-affairs-study-app",
+     "আব্দুল্লাহ"
+    ]
+   ],
+   "tag": "২৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/18-antorjatik-somporko",
+   "id": "L4022443d4",
+   "s": "\"Imperialism, the Highest Stage of Capitalism\" বইটি কার লেখা?",
+   "keys": [
+    [
+     "international-affairs",
+     "ভি. আই লেনিন"
+    ],
+    [
+     "international-affairs-study-app",
+     "ভি.আই. লেলিন"
+    ],
+    [
+     "international-affairs-study-app",
+     "ভি. আই. লেলিন"
+    ]
+   ],
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/18-antorjatik-somporko",
+   "id": "Lc2b344cdc",
+   "s": "মার্কিন যুক্তরাষ্ট্রের কোন প্রেসিডেন্ট ১২ বছর ক্ষমতায় অধিষ্ঠিত ছিলেন?",
+   "keys": [
+    [
+     "international-affairs",
+     "ফ্র্যাঙ্কলিন রুজভেল্ট"
+    ],
+    [
+     "international-affairs-study-app",
+     "ফ্রাঙ্কলিন রুজভেল্ট"
+    ]
+   ],
+   "tag": "২৭তম, ২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "Lc5d396c10",
+   "s": "এনরন (ENRON) কি?",
+   "keys": [
+    [
+     "international-affairs",
+     "পৃথিবীর অন্যতম বৃহত্তম দেউলিয়া ঘোষিত জ্বালানি কোম্পানি"
+    ],
+    [
+     "international-affairs-study-app",
+     "পৃথিবীর অন্যতম বৃহত্তম দেউলিয়া জ্বালানি কোম্পানি"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "L8221ebb8f",
+   "s": "বিশ্বের কোন শহর 'নিষিদ্ধ শহর' নামে পরিচিত?",
+   "keys": [
+    [
+     "international-affairs",
+     "লাসা"
+    ],
+    [
+     "geography-study-app",
+     "লাসা/তিব্বত"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L776f719ec",
+   "s": "World Development Report কোন সংস্থার বার্ষিক প্রকাশনা?",
+   "keys": [
+    [
+     "international-affairs",
+     "World Bank"
+    ],
+    [
+     "international-affairs-study-app",
+     "World Bank"
+    ],
+    [
+     "mod-ad-study",
+     "World Bank"
+    ],
+    [
+     "mod-ad-study",
+     "বিশ্বব্যাংক"
+    ],
+    [
+     "mod-ad-study",
+     "বিশ্বব্যাংক"
+    ]
+   ],
+   "tag": "৪৩তম, ৩৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/05-antorjatik-songothon",
+   "id": "L5a1a247f1",
+   "s": "সার্কের সদর দপ্তর কোথায়?",
+   "keys": [
+    [
+     "international-affairs",
+     "কাঠমান্ডু"
+    ],
+    [
+     "international-affairs-study-app",
+     "কাঠমাণ্ডু"
+    ]
+   ],
+   "tag": "৩৮তম, ২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L4fc8a4d79",
+   "s": "কমনওয়েলথের বর্তমান সদস্য সংখ্যা-",
+   "keys": [
+    [
+     "international-affairs",
+     "৫৬"
+    ],
+    [
+     "international-affairs-study-app",
+     "৫৩"
+    ]
+   ],
+   "tag": "১৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L0953701b4",
+   "s": "কোনটি 'ওআইসি'-এর অঙ্গসংস্থা নয়?",
+   "keys": [
+    [
+     "international-affairs",
+     "ইসলামী বাণিজ্য উন্নয়ন কেন্দ্র"
+    ],
+    [
+     "international-affairs-study-app",
+     "আন্তর্জাতিক ইসলামী আদালত"
+    ]
+   ],
+   "tag": "১৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "Lb06e8d592",
+   "s": "বসনিয়ার যুদ্ধবিরতি স্বাক্ষরের মধ্যস্থতাকারী কে?",
+   "keys": [
+    [
+     "international-affairs",
+     "বিল ক্লিনটন"
+    ],
+    [
+     "international-affairs-study-app",
+     "জিমি কার্টার"
+    ],
+    [
+     "international-affairs-study-app",
+     "জিমি কার্টার"
+    ]
+   ],
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "L92cbc6922",
+   "s": "গ্রিনপিস (Green Peace) কোন দেশের পরিবেশবাদী গ্রুপ?",
+   "keys": [
+    [
+     "international-affairs",
+     "হল্যান্ড"
+    ],
+    [
+     "international-affairs-study-app",
+     "ফিনল্যান্ড"
+    ],
+    [
+     "international-affairs-study-app",
+     "হল্যান্ড"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L830e21f6a",
+   "s": "বিশ্বের সর্বশেষ জলবায়ু সম্মেলন (ডিসেম্বর, ২০১৮) কোথায় অনুষ্ঠিত হয়?",
+   "keys": [
+    [
+     "international-affairs",
+     "কাটোউইস, পোল্যান্ড"
+    ],
+    [
+     "international-affairs-study-app",
+     "কোটোউইস, পোল্যান্ড"
+    ],
+    [
+     "international-affairs-study-app",
+     "কোটোউইস, পোল্যান্ড"
+    ]
+   ],
+   "tag": "৪০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/05-antorjatik-songothon",
+   "id": "L1736ad574",
+   "s": "২০১৫ সালে প্যারিসে অনুষ্ঠিত কপ-২১ এ কত সংখ্যক জাতি অংশগ্রহণ করেছিল?",
+   "keys": [
+    [
+     "international-affairs",
+     "১৯৬"
+    ],
+    [
+     "international-affairs-study-app",
+     "১৯৩"
+    ]
+   ],
+   "tag": "৩৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L10fc1ae20",
+   "s": "১৯৯৬ সালের অলিম্পিক গেমস কোথায় অনুষ্ঠিত হবে?",
+   "keys": [
+    [
+     "international-affairs",
+     "আটলান্টা"
+    ],
+    [
+     "international-affairs-study-app",
+     "লস এঞ্জেলস"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "Lf06cca0b4",
+   "s": "১৯৯২ সালের Wimbledon টেনিস প্রতিযোগিতায় men's singles-এ কে চ্যাম্পিয়ন হন?",
+   "keys": [
+    [
+     "international-affairs",
+     "Andre Agassi"
+    ],
+    [
+     "international-affairs-study-app",
+     "Mechael Stich"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "L08e4a5462",
+   "s": "'War and Peace' উপন্যাসের রচয়িতা-",
+   "keys": [
+    [
+     "international-affairs",
+     "লিও টলস্টয়"
+    ],
+    [
+     "international-affairs-study-app",
+     "লিও টলষ্টয়"
+    ]
+   ],
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L3ce7fa0db",
+   "s": "তামাবিল সীমান্তের সাথে ভারতের কোন শহরটি অবস্থিত?",
+   "keys": [
+    [
+     "geography",
+     "ডাউকি"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "করিমগঞ্জ"
+    ]
+   ],
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "Lb84f66a99",
+   "s": "বাংলাদেশের কোথায় সুরমা ও কুশিয়ারা নদী মিলিত হয়ে মেঘনা নাম ধারণ করেছে?",
+   "keys": [
+    [
+     "geography",
+     "আজমিরীগঞ্জ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "আজমিরীগঞ্জ"
+    ],
+    [
+     "geography-study-app",
+     "চাঁদপুর"
+    ],
+    [
+     "geography-study-app",
+     "আজমিরিগঞ্জ"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/09-bd-bhugol",
+   "id": "L30d5fe07b",
+   "s": "বাংলাদেশের নদীগুলোর মধ্যে সবচেয়ে দীর্ঘ পথ অতিক্রম করেছে কোনটি?",
+   "keys": [
+    [
+     "geography",
+     "ব্রহ্মপুত্র"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "মেঘনা"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/09-bd-bhugol",
+   "id": "L5aad106cd",
+   "s": "বাংলাদেশের বৃহত্তম নদী কোনটি?",
+   "keys": [
+    [
+     "geography",
+     "পদ্মা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "মেঘনা"
+    ]
+   ],
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/09-bd-bhugol",
+   "id": "L177e7f73b",
+   "s": "কাপ্তাই থেকে প্লাবিত পার্বত্য চট্টগ্রামের উপত্যকা এলাকা-",
+   "keys": [
+    [
+     "geography",
+     "ভেঙ্গী ভ্যালি"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "ভেঙ্গি ভ্যালি"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "ভেঙ্গী ভ্যালি"
+    ]
+   ],
+   "tag": "১৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/03-bd-orthoniti",
+   "id": "L67fe8992b",
+   "s": "খুলনা হার্ডবোর্ড মিলে কাঁচামাল হিসাবে ব্যবহৃত হয় কোন ধরনের কাঠ?",
+   "keys": [
+    [
+     "geography",
+     "সুন্দরী"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সুন্দরী"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গেওয়া"
+    ]
+   ],
+   "tag": "১৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Lb142dade7",
+   "s": "বজ্রপাতের সময় আপনি নিজের গাড়ি করে যাচ্ছেন। নিজেকে সুরক্ষিত রাখার জন্য আপনি কোন উপায়টি গ্রহণ করবেন?",
+   "keys": [
+    [
+     "geography",
+     "বাইরে এসে মাটিতে উপুড় হয়ে শুয়ে পড়বেন"
+    ],
+    [
+     "general-science-46th-bcs",
+     "গাড়ির মধ্যেই বসে থাকবেন"
+    ]
+   ],
+   "tag": "১৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L59ae6e181",
+   "s": "আকাশ মেঘলা থাকলে গরম বেশি লাগে কেন?",
+   "keys": [
+    [
+     "science-quiz",
+     "মেঘ পৃথিবী পৃষ্ঠ থেকে বিকীর্ণ তাপকে ওপরে যেতে বাধা দেয় বলে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "মেঘ পৃথিবীর পৃষ্ঠ থেকে বিকীর্ণ তাপকে ওপরে যেতে বাধা দেয় বলে"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Le587a06ea",
+   "s": "শুষ্ক বরফ বলা হয়-",
+   "keys": [
+    [
+     "science-quiz",
+     "হিমায়িত কার্বন-ডাই-অক্সাইডকে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "হিমায়িত CO₂ কে"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "Lf296d45d1",
+   "s": "মাটির পাত্রে পানি ঠাণ্ডা থাকে কেন?",
+   "keys": [
+    [
+     "science-quiz",
+     "মাটির পাত্র পানির বাষ্পীভবনে সাহায্য করে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "মাটির পাত্র পানির বাষ্পীভবনে সাহায্যে করে"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "Ld6c169c71",
+   "s": "রঙিন টেলিভিশন থেকে ক্ষতিকর রশ্মি বের হয়-",
+   "keys": [
+    [
+     "science-quiz",
+     "রঞ্জন রশ্মি"
+    ],
+    [
+     "general-science-46th-bcs",
+     "গামা রশ্মি"
+    ]
+   ],
+   "tag": "৩০তম, ২৪তম, ২২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L5edbebd84",
+   "s": "চাঁদ দিগন্তের কাছে অনেক বড় দেখায় কেন?",
+   "keys": [
+    [
+     "science-quiz",
+     "বায়ুমণ্ডলীয় প্রতিসরণে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "বায়ুমন্ডলীয় প্রতিসরণে"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L3fa8cecca",
+   "s": "অপটিক্যাল ফাইবারে আলোর কোন ঘটনাটি ঘটে?",
+   "keys": [
+    [
+     "science-quiz",
+     "পূর্ণ অভ্যন্তরীণ প্রতিফলন"
+    ],
+    [
+     "general-science-46th-bcs",
+     "অভ্যন্তরীণ প্রতিফলন"
+    ]
+   ],
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "Lb536d707e",
+   "s": "অপটিক্যাল ফাইবার (Optical fibre) হচ্ছে-",
+   "keys": [
+    [
+     "science-quiz",
+     "খুব সরু এবং নমনীয় কাচ তন্তুর আলোক নল"
+    ],
+    [
+     "general-science-46th-bcs",
+     "খুব সরু ও নমনীয় কাঁচতন্তুর আলোকনল"
+    ]
+   ],
+   "tag": "৩১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L71c83d56a",
+   "s": "অধিকাংশ ফটোকপি মেশিন কাজ করে-",
+   "keys": [
+    [
+     "science-quiz",
+     "পোলারয়েড ফটোগ্রাফি পদ্ধতি"
+    ],
+    [
+     "general-science-46th-bcs",
+     "পোলারয়েড ফটোগ্রাফি পদ্ধতিতে"
+    ]
+   ],
+   "tag": "১২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L66d8f1856",
+   "s": "একটি বন্দুকের গুলি প্রতি সেকেন্ডে ১৫৪০ ফুট গতিবেগে লক্ষ্যভেদ করে। এক ব্যক্তি বন্দুক ছুঁড়বার ৩ সেকেন্ড পরে লক্ষ্যভেদের শব্দ শুনতে পায়। শব্দের গতি প্রতি সেকেন্ড",
+   "keys": [
+    [
+     "science-quiz",
+     "১৯২৫ ফুট"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "১৯২৫ ফুট"
+    ],
+    [
+     "general-science-46th-bcs",
+     "১৯৭৫ ফুট"
+    ]
+   ],
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10a-torit-electronics",
+   "id": "L52ce283b8",
+   "s": "যে যন্ত্রের সাহায্যে পরবর্তী উচ্চ বিভবকে নিম্ন বিভবে এবং নিম্ন বিভবকে উচ্চ বিভবে রূপান্তরিত করা হয় তার নাম কি?",
+   "keys": [
+    [
+     "science-quiz",
+     "ট্রান্সফর্মার"
+    ],
+    [
+     "general-science-46th-bcs",
+     "ডায়নামো"
+    ]
+   ],
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "L575121775",
+   "s": "কত বছর পর পর হ্যালির ধূমকেতু দেখা যায়?",
+   "keys": [
+    [
+     "science-quiz",
+     "৭৬ বছর"
+    ],
+    [
+     "general-science-46th-bcs",
+     "৭৬/৭৫ বছর"
+    ]
+   ],
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Ld63cbeab8",
+   "s": "পরমাণু (Atom) চার্জ নিরপেক্ষ হয়, কারণ পরমাণুতে-",
+   "keys": [
+    [
+     "science-quiz",
+     "ইলেকট্রন ও প্রোটনের সংখ্যা সমান"
+    ],
+    [
+     "general-science-46th-bcs",
+     "ইলেক্ট্রন ও প্রোটনের সংখ্যা সমান"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10a-torit-electronics",
+   "id": "L84802cbd6",
+   "s": "সৌরকোষের বিদ্যুৎ রাতেও ব্যবহার করা সম্ভব যদি এর সঙ্গে থাকে-",
+   "keys": [
+    [
+     "science-quiz",
+     "স্টোরেজ ব্যাটারি"
+    ],
+    [
+     "general-science-46th-bcs",
+     "স্টোরেজ ব্যাটারী"
+    ]
+   ],
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Lb394d07bb",
+   "s": "কোনটি পানিতে দ্রবীভূত হয় না?",
+   "keys": [
+    [
+     "science-quiz",
+     "ক্যালসিয়াম কার্বোনেট"
+    ],
+    [
+     "general-science-46th-bcs",
+     "ক্যালসিয়াম কার্বনেট"
+    ]
+   ],
+   "tag": "৪১তম, ২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "L55da36a6b",
+   "s": "কোন বস্তুটির স্থিতিস্থাপকতা বেশি?",
+   "keys": [
+    [
+     "science-quiz",
+     "লৌহ"
+    ],
+    [
+     "geography-study-app",
+     "রাবার"
+    ]
+   ],
+   "tag": "২০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L7594ffeae",
+   "s": "মাশরুম এক ধরনের-",
+   "keys": [
+    [
+     "science-quiz",
+     "ফাঙ্গাস"
+    ],
+    [
+     "general-science-46th-bcs",
+     "অপুষ্পক উদ্ভিদ"
+    ]
+   ],
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L4d50ad3f8",
+   "s": "জলজ উদ্ভিদ সহজে ভাসতে পারে, কারণ-",
+   "keys": [
+    [
+     "science-quiz",
+     "এদের কাণ্ডে অনেক বায়ু কুঠুরি থাকে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "এদের কান্ডে অনেক বায়ু কুঠুরী থাকে"
+    ]
+   ],
+   "tag": "১০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "Lffec72983",
+   "s": "প্রথম ক্লোন শিশু 'ইভ'-এর জন্ম তারিখ কত?",
+   "keys": [
+    [
+     "science-quiz",
+     "ডিসেম্বর ২৬, ২০০২"
+    ],
+    [
+     "international-affairs-study-app",
+     "মার্চ ২৩, ২০০৩"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Lbd31d9d9e",
+   "s": "ঘন পাতাবিশিষ্ট বৃক্ষের নিচে রাতে ঘুমানো স্বাস্থ্যসম্মত নয়, কারণ গাছ হতে-",
+   "keys": [
+    [
+     "science-quiz",
+     "অধিক পরিমাণে কার্বন ডাই অক্সাইড নির্গত হয়"
+    ],
+    [
+     "general-science-46th-bcs",
+     "অধিক পরিমাণে কার্বন-ডাই-অক্সাইড নির্গত হয়"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L74526778b",
+   "s": "ধানের ফুলে পরাগ সংযোগ ঘটে-",
+   "keys": [
+    [
+     "science-quiz",
+     "বাতাসের সাহায্যে ঝরে পড়ে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "বাতাসের সাহায্যে পরাগ ঝড়ে পড়ে"
+    ]
+   ],
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Ld96d5394a",
+   "s": "মানবদেহে লোহিত কণিকার আয়ুষ্কাল কত দিন?",
+   "keys": [
+    [
+     "science-quiz",
+     "উপরের কোনটিই নয়"
+    ],
+    [
+     "general-science-46th-bcs",
+     "১২০ দিন"
+    ]
+   ],
+   "tag": "৪১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Lf6c3d132f",
+   "s": "মানুষের রক্তে লোহিত কণিকা কোথায় সঞ্চিত থাকে?",
+   "keys": [
+    [
+     "science-quiz",
+     "প্লীহাতে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "প্লিহাতে"
+    ]
+   ],
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L6e7cb4cfa",
+   "s": "রক্তে কোলেস্টেরলের পরিমাণ বেড়ে গেলে কোনটি খাওয়া উচিত নয়?",
+   "keys": [
+    [
+     "science-quiz",
+     "খাসির মাংস"
+    ],
+    [
+     "general-science-46th-bcs",
+     "খাশির মাংস"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L638195a86",
+   "s": "নাড়ীর স্পন্দন প্রবাহিত হয়-",
+   "keys": [
+    [
+     "science-quiz",
+     "ধমনির ভেতর দিয়ে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "ধমনীর ভেতর দিয়ে"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Lccf82c2f2",
+   "s": "কোনটি রক্তের কাজ নয়?",
+   "keys": [
+    [
+     "science-quiz",
+     "জারক রস (enzyme) বিতরণ করা"
+    ],
+    [
+     "general-science-46th-bcs",
+     "জারকরস বিতরণ করা"
+    ]
+   ],
+   "tag": "১৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Lb99f5247f",
+   "s": "এনজিওপ্লাস্টি হচ্ছে-",
+   "keys": [
+    [
+     "science-quiz",
+     "হৃৎপিণ্ডের বন্ধ শিরা বেলুনের সাহায্যে ফুলানো"
+    ],
+    [
+     "general-science-46th-bcs",
+     "হৃৎপিণ্ডের বদ্ধ শিরা বেলুনের সাহায্যে ফুলানো"
+    ]
+   ],
+   "tag": "৩০তম, ২১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L8a3840cac",
+   "s": "মানবদেহে শক্তি উৎপাদনের প্রধান উৎস-",
+   "keys": [
+    [
+     "science-quiz",
+     "শ্বসন"
+    ],
+    [
+     "general-science-46th-bcs",
+     "খাদ্য গ্রহণ"
+    ]
+   ],
+   "tag": "৩৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Lcdacbe9cd",
+   "s": "সুষম খাদ্যের উপাদান ক'টি?",
+   "keys": [
+    [
+     "science-quiz",
+     "৬টি"
+    ],
+    [
+     "general-science-46th-bcs",
+     "৪টি"
+    ]
+   ],
+   "tag": "৩৪তম, ২৯তম, ২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "La482b4b17",
+   "s": "কোন খাদ্যে প্রোটিন বেশি?",
+   "keys": [
+    [
+     "science-quiz",
+     "মসুর ডাল"
+    ],
+    [
+     "general-science-46th-bcs",
+     "গরুর গোস্ত"
+    ]
+   ],
+   "tag": "৩৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Le2443e0dc",
+   "s": "সঠিক উত্তর কোনটি? ___ ছাড়া রোগ প্রতিরোধ করা অসম্ভব।",
+   "keys": [
+    [
+     "science-quiz",
+     "সচেতনতা"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "টীকাদান কর্মসূচি"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "L80d572316",
+   "s": "বিলিরুবিন তৈরি হয়-",
+   "keys": [
+    [
+     "science-quiz",
+     "প্লীহায়"
+    ],
+    [
+     "general-science-46th-bcs",
+     "যকৃতে"
+    ]
+   ],
+   "tag": "২৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "L7256766e4",
+   "s": "কোনটি বায়ুর উপাদান নহে?",
+   "keys": [
+    [
+     "science-quiz",
+     "ফসফরাস"
+    ],
+    [
+     "general-science-46th-bcs",
+     "নাইট্রোজেন"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "L65690f2c8",
+   "s": "জোয়ারের কত সময় পর ভাটার সৃষ্টি হয়?",
+   "keys": [
+    [
+     "science-quiz",
+     "৬ ঘণ্টা ১৩ মি."
+    ],
+    [
+     "geography-study-app",
+     "৬ ঘণ্টা ১৩ মিঃ"
+    ]
+   ],
+   "tag": "২৯তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "L01edb35bd",
+   "s": "আমাদের দেশে বনায়নের ভূমিকা অত্যন্ত গুরুত্বপূর্ণ কারণ-",
+   "keys": [
+    [
+     "science-quiz",
+     "গাছপালা O₂ ত্যাগ করে পরিবেশকে নির্মল রাখে ও জীব জগতকে বাঁচায়"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গাছপালা অক্সিজেন ত্যাগ করে পরিবেশকে নির্মল রাখে ও জীবজগতকে বাঁচায়"
+    ],
+    [
+     "general-science-46th-bcs",
+     "গাছপালা O2 ত্যাগ করে পরিবেশকে নির্মল রাখে ও জীব জগতকে বাঁচায়"
+    ]
+   ],
+   "tag": "২২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Lb41dda26e",
+   "s": "প্রাকৃতিক গ্যাসের প্রধান উপাদান হলো-",
+   "keys": [
+    [
+     "science-quiz",
+     "মিথেন গ্যাস"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "মিথেন"
+    ],
+    [
+     "general-science-46th-bcs",
+     "মিথেন গ্যাস"
+    ],
+    [
+     "general-science-46th-bcs",
+     "মিথেন"
+    ]
+   ],
+   "tag": "৩৮তম, ১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Ldf808c904",
+   "s": "ফিউশন প্রক্রিয়ায়-",
+   "keys": [
+    [
+     "science-quiz",
+     "একাধিক পরমাণু যুক্ত হয়ে নতুন পরমাণু গঠন করে"
+    ],
+    [
+     "general-science-46th-bcs",
+     "একাধিক পরমাণু যুক্ত করে নতুন পরমাণু গঠন করে"
+    ]
+   ],
+   "tag": "১২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/01-songkha",
+   "id": "L329e25810",
+   "s": "(15+15×15)/(15+15এর15) সরল করলে তার মান হবে-",
+   "keys": [
+    [
+     "math",
+     "225"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "1"
+    ]
+   ],
+   "tag": "১১তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/01-songkha",
+   "id": "L6ce5e9d68",
+   "s": "কোন কোন স্বাভাবিক সংখ্যা দ্বারা ৩৪৬ কে ভাগ করলে প্রতি ক্ষেত্রে ৩১ অবশিষ্ট থাকবে?",
+   "keys": [
+    [
+     "math",
+     "৩৫,৪৫,৭০,১০৫,৩১৫"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "৩৫, ৪৫, ৬৩, ১০৫, ৩১৫"
+    ]
+   ],
+   "tag": "২২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/01-songkha",
+   "id": "Lffaf705c2",
+   "s": "২০০২ সংখ্যাটি কোন সংখ্যাগুলোর ল.সা.গু নয়?",
+   "keys": [
+    [
+     "math",
+     "১৪,৭৭,৮৬,১৪৩"
+    ],
+    [
+     "math",
+     "১৬,৭৭,৮৬,১৮৬১"
+    ]
+   ],
+   "tag": "১৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/05-bijganit",
+   "id": "L74776017d",
+   "s": "a−1/a=3 হলে a³+1/a³ এর মান কত?",
+   "keys": [
+    [
+     "math-mental-ability-study-system",
+     "18"
+    ],
+    [
+     "mod-ad-study",
+     "36"
+    ]
+   ],
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/05-bijganit",
+   "id": "L322cac49e",
+   "s": "a+b+c=9, a²+b²+c²=29 হলে ab+bc+ca এর মান কত?",
+   "keys": [
+    [
+     "math",
+     "26"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "52"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/03-anupat",
+   "id": "L796e520f9",
+   "s": "কোনো পরীক্ষায় একটি ছাত্র n সংখ্যক প্রশ্নের প্রথম ২০টি প্রশ্ন হতে ১৫টি প্রশ্নের শুদ্ধ উত্তর দেয় এবং বাকি প্রশ্নগুলোর এক-তৃতীয়াংশের শুদ্ধ উত্তর দিতে পারে। এভাব",
+   "keys": [
+    [
+     "math",
+     "৫০টি"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "৪০ টি"
+    ]
+   ],
+   "tag": "১৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/07-dhara-set",
+   "id": "L63c7b2206",
+   "s": "১, ১, ২, ৩, ৫, ৮, .... এই সংখ্যা পরম্পরায় অষ্টম পদ কত?",
+   "keys": [
+    [
+     "math",
+     "২১"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "২১"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "১৩"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস (বাতিল)"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "L91771107f",
+   "s": "কম্পিউটারে কোনটি নেই?",
+   "keys": [
+    [
+     "ict",
+     "বুদ্ধি বিবেচনা"
+    ],
+    [
+     "computer-ict-study-system",
+     "বুদ্ধি-বিবেচনা"
+    ]
+   ],
+   "tag": "২৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "Le8fd05fb7",
+   "s": "নিচের কোনটিতে সাধারণত ইনফ্রারেড ডিভাইস ব্যবহার করা হয়?",
+   "keys": [
+    [
+     "ict",
+     "TV রিমোর্ট কন্ট্রোলে"
+    ],
+    [
+     "computer-ict-study-system",
+     "TV রিমোট কন্ট্রোল"
+    ]
+   ],
+   "tag": "৩৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "L5584bd387",
+   "s": "ডিজিটাল টেলিফোনের প্রধান বৈশিষ্ট্য-",
+   "keys": [
+    [
+     "ict",
+     "ডিজিটাল করা হবে সিগন্যালে বার্তা প্রেরণ"
+    ],
+    [
+     "computer-ict-study-system",
+     "ডিজিটাল সিগন্যালে বার্তা প্রেরণ"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/03-pod-bakko",
+   "id": "Lfed53a372",
+   "s": "উপসর্গ প্রধানত কত প্রকার?",
+   "keys": [
+    [
+     "bangla-bhasha-sahitya",
+     "তিন প্রকার"
+    ],
+    [
+     "bangla-bhasha-sahitya",
+     "দুই প্রকার"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lebab87595",
+   "s": "কোন গ্রন্থটি বাংলা সাহিত্যের ইতিহাস?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "বঙ্গভাষা ও সাহিত্য"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মুসলিম মানস ও বাংলা সাহিত্য"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L02c1e5f85",
+   "s": "হরপ্রসাদ শাস্ত্রী 'চর্যাপদ' যে গ্রন্থে প্রকাশ করেছিলেন তার নাম হল-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "হাজার বছরের পুরাণ বাঙ্গালা বৌদ্ধগান ও দোহা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "হাজার বছরের পুরাণ বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lbd9282ff8",
+   "s": "চর্যাপদের বয়স আনুমানিক কত বছর?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "১১০০ বছর"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "১০০০ বছর"
+    ]
+   ],
+   "tag": "২৮তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L9eea1bb46",
+   "s": "বাংলা ভাষার প্রথম কাব্য সংকলন চর্যাপদ এর আবিষ্কারক-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ড.হরপ্রসাদ শাস্ত্রী"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "হরপ্রসাদ শাস্ত্রী"
+    ]
+   ],
+   "tag": "১৭তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L40d86154a",
+   "s": "ব্যাকরণ ভাষাকে কি নির্দেশ করে?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ভাষাকে শাসন করিতে"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ভাষাকে শাসন করে"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L72d76a4ef",
+   "s": "ভাষার মৌলিক অংশ কয়টি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "৩টি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "৪টি"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L2956481ca",
+   "s": "মহাপ্রাণ ঘোষধ্বনি কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ঝ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "প"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L4ce9a376c",
+   "s": "কোন দুটি মহাপ্রাণ ধ্বনি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "খ, ঝ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ক, খ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Le4f679eb4",
+   "s": "স্বরসঙ্গতির উদাহরণ কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "দেশি>দিশি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "দেশী > দিশী"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L7607cace6",
+   "s": "ব্রজভাষা কী?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "কৃত্রিম কবিভাষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "কৃত্রিম কবিভাষা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বৃন্দাবনের ভাষা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L456a89960",
+   "s": "গীতগোবিন্দ কোন ভাষায় রচিত?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "সংস্কৃত"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ব্রজবুলি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "সংস্কৃত"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L61360804d",
+   "s": "নিচের কোনটি মধ্যযুগের কাব্যের প্রধান একটি ধারা?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "মঙ্গলকাব্য"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "রোমান্সধর্মী প্রণয়োপাখ্যান"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L6ef448a14",
+   "s": "'মানসিংহ ভবানন্দ উপাখ্যান' কার রচনা?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ভারতচন্দ্র"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ভারতচন্দ্র রায়গুণাকর"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L101cc74c5",
+   "s": "'পদ্মাবতী' কাব্যগ্রন্থের রচয়িতা কে?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "সৈয়দ আলাওল"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "আলাওল"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L2aa5c0c04",
+   "s": "'কাশিমের লড়াই' গ্রন্থটির রচয়িতা-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "আলাওল"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "শেরবাজ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lbacac2a19",
+   "s": "ইরানের কবি হাফিজের সাথে পত্রালাপ হয়েছে বাংলার কোন সুলতানের?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "গিয়াস উদীন আজম শাহ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "গিয়াস উদ্দিন আজম শাহ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L0e37cdf4b",
+   "s": "কবি হাফিজকে বাংলাদেশে আমন্ত্রণ জানিয়েছিলেন কোন নৃপতি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "গিয়াস উদীন আজম শাহ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "গিয়াস উদ্দীন আজম শাহ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L97d2cd4b9",
+   "s": "'রসুলবিজয়' কাব্যের রচয়িতা কে?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "আবদুল হাকিম"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "জৈনুদ্দিন"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L1088b4528",
+   "s": "লোকসাহিত্য বলতে কি বুঝায়?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ছড়া, গান, ধাঁধা, প্রবাদ প্রবচন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ছড়া, গান, ধাঁধা, প্রবাদ-প্রবচন"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "L911683348",
+   "s": "'ময়মনসিংহ গীতিকা' সংগ্রহ করেন-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "দীনেশচন্দ্র সেন"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "অচিন্ত্যকুমার সেনগুপ্ত"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lfd2554b9d",
+   "s": "'দেওয়ানা মদিনা' কোন কাব্যের অন্তর্গত?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ময়মনসিংহ গীতিকা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "মৈমনসিংহ গীতিকা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lcd284698e",
+   "s": "'সোনাভান' কাব্যগ্রন্থটির রচয়িতা কে?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "শাহ মুহম্মদ গরীবুল্লাহ"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ফকির গরীবুল্লাহ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/06-prachin-moddhojug",
+   "id": "Lda9e99f5f",
+   "s": "মহাকবি আলাওল রচিত গ্রন্থ–",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "গোরক্ষবিজয়"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "পদ্মাবতী"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L7bd9492b9",
+   "s": "বিভক্তিহীন নাম শব্দকে বলে-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "প্রাতিপদিক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "প্রাতিপদিক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "ক্রিয়াপদ"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L8069bcf97",
+   "s": "'খেলনা' শব্দটির প্রকৃতি ও প্রত্যয় কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "খেল + না"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "খেল্‌ + না"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/02-shobdo-gothon",
+   "id": "L642c1fe2a",
+   "s": "'নায়ক' শব্দের কৃৎপ্রত্যয় হচ্ছে-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "√ণী + অক"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "লী + অক"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L2b57fe56f",
+   "s": "ব্রাহ্মসমাজের মুখপত্র হিসেবে খ্যাত 'তত্ত্ববোধিনী' পত্রিকার সম্পাদক কে ছিলেন?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "অক্ষয়কুমার দত্ত"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/07-adhunik-jug",
+   "id": "L5c7a7fd26",
+   "s": "মাইকেল মধুসূদন দত্তের নাটক কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "শর্মিষ্ঠা"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "কৃষ্ণকুমারী"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "L127c48be7",
+   "s": "কাজী নজরুল ইসলামের জন্মস্থান-",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ত্রিশাল"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বর্ধমান"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "বর্ধমান"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/08-bangladesher-sahitto",
+   "id": "La4585ffc0",
+   "s": "কাজী নজরুল ইসলামকে নিয়ে কোন দেশে চলচ্চিত্র নির্মাণ করা হয়?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "ভারত"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "কানাডা"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L077cc3390",
+   "s": "কোন বাক্যটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "রহিমা পাগল হয়েছে গেছে"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "রহিমা পাগল হয়ে গেছে"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L58d1bae55",
+   "s": "কোন বানানটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "মরীচিকা"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "মরীচীকা"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "L0fc0c2d90",
+   "s": "সঠিক বানান কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "কুসংস্কার"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "কুসংস্কার"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "কুসংকার"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Lb2f186980",
+   "s": "ভুল বানান কোনটি?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "প্রতিতি"
+    ],
+    [
+     "bangla-sahitya-study-app",
+     "জ্যমিতি"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "1/01-dhoni-borno-banan",
+   "id": "Leaae5e841",
+   "s": "কোনটি শুদ্ধ?",
+   "keys": [
+    [
+     "bangla-sahitya-study-app",
+     "উপর্যুক্ত"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "উপরোক্ত"
+    ]
+   ],
+   "tag": "পিএসসি/অন্যান্য পরীক্ষা"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L354e93210",
+   "s": "Who is the father of Modern English Poetry?",
+   "keys": [
+    [
+     "english-literature-master",
+     "Geoffrey Chaucer"
+    ],
+    [
+     "english-literature-master",
+     "Geoffrey Chaucer"
+    ],
+    [
+     "bcs-english-command",
+     "Geoffrey Chaucer"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Robert Browning"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L6ba047d8b",
+   "s": "Which is not true of an English sonnet?",
+   "keys": [
+    [
+     "english-literature-master",
+     "It has fourteen syllables in each line"
+    ],
+    [
+     "bcs-english-command",
+     "It has fourteen syllables in each line"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "It is written in iambic pentameter lines"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "La37fdd586",
+   "s": "William Shakespeare is a famous ___ century English Playwright",
+   "keys": [
+    [
+     "english-literature-master",
+     "sixteenth"
+    ],
+    [
+     "bcs-english-command",
+     "eighteenth"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "sixteenth"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L42fd8f9b5",
+   "s": "Shakespeare's 'Julius Caesar' is a --",
+   "keys": [
+    [
+     "english-literature-master",
+     "tragedy"
+    ],
+    [
+     "bcs-english-command",
+     "tragedy"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "historical play"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le06ac66df",
+   "s": "Christopher Marlowe is Shakespeare's",
+   "keys": [
+    [
+     "english-literature-master",
+     "predecessor"
+    ],
+    [
+     "bcs-english-command",
+     "contemporary"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "contemporary"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L2f328e4da",
+   "s": "Who is considered to be the father of English prose?",
+   "keys": [
+    [
+     "english-literature-master",
+     "Francis Bacon"
+    ],
+    [
+     "bcs-english-command",
+     "Kind Alfred the Great"
+    ],
+    [
+     "bcs-english-command",
+     "Kind Alfred the Great"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Kind Alfred the Great"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Kind Alfred the Great"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Kind Alfred the Great"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le7c02a512",
+   "s": "Which two things of nature does Robert Herrick find similar to human beings and daffodils?",
+   "keys": [
+    [
+     "english-literature-master",
+     "summer‘s morning‘s dew"
+    ],
+    [
+     "bcs-english-command",
+     "summer‘s morning‘s dew"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "hasting day, even song"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lae33e458f",
+   "s": "The last line of “To daffodils” is",
+   "keys": [
+    [
+     "english-literature-master",
+     "As quack a growth of meet decay"
+    ],
+    [
+     "bcs-english-command",
+     "Ne‘re to be found again"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "As quack a growth of meet decay"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lb8629ecda",
+   "s": "'The Flea' by John Donne is-",
+   "keys": [
+    [
+     "english-literature-master",
+     "a religious poem"
+    ],
+    [
+     "bcs-english-command",
+     "a romantic poem"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "a romantic poem"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "La8d2b4d2f",
+   "s": "Who said 'Cowards die many times before their death.",
+   "keys": [
+    [
+     "english-literature-master",
+     "Carlyle"
+    ],
+    [
+     "bcs-english-command",
+     "Shakespeare"
+    ],
+    [
+     "bcs-english-command",
+     "Shakespeare"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Shakespeare"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Shakespeare"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L91c4b2c9a",
+   "s": "A drama is a/an --",
+   "keys": [
+    [
+     "english-literature-master",
+     "magical performnces on the stage"
+    ],
+    [
+     "bcs-english-command",
+     "story translated into action"
+    ],
+    [
+     "bcs-english-command",
+     "story translated into action"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "story translated into action"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "story translated into action"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L3477583d1",
+   "s": "'Better to reign in Hell than to serve in Heaven.' Who said this and where?",
+   "keys": [
+    [
+     "english-literature-master",
+     "Satan in \"Paradise Lost\""
+    ],
+    [
+     "bcs-english-command",
+     "Adam in 'Paradise Lost'"
+    ],
+    [
+     "bcs-english-command",
+     "Adam in 'Paradise Lost'"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Satan in \"Paradise Lost\""
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Satan in \"Paradise Lost\""
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L62d00fd0f",
+   "s": "Who of the following is a famous epic poet in English literature? / Of the following authors who wrote an epic?",
+   "keys": [
+    [
+     "english-literature-master",
+     "William Cowper"
+    ],
+    [
+     "bcs-english-command",
+     "John Milton"
+    ],
+    [
+     "bcs-english-command",
+     "John Milton"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "John Milton"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lc5f719de8",
+   "s": "Why were The Daffodils in Wordsworth's I wandered Lonely as a Cloud dancing?",
+   "keys": [
+    [
+     "english-literature-master",
+     "There was a strong wind."
+    ],
+    [
+     "bcs-english-command",
+     "There was a strong wind"
+    ],
+    [
+     "bcs-english-command",
+     "The flowers had cheerful company"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The flowers had cheerful company"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The flowers had cheerful company"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lc09d69a5e",
+   "s": "In 'I Wandered Lonely As a Cloud' Wordsworth compares the daffodils with—",
+   "keys": [
+    [
+     "english-literature-master",
+     "the stars of the milky way"
+    ],
+    [
+     "bcs-english-command",
+     "the waves"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "the waves"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Ld53f52add",
+   "s": "The statue of Ozymandias is—",
+   "keys": [
+    [
+     "english-literature-master",
+     "in a desert"
+    ],
+    [
+     "bcs-english-command",
+     "in a valley"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "in a valley"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L51df48fb7",
+   "s": "The central idea of „Ozymandias‟ is that—",
+   "keys": [
+    [
+     "english-literature-master",
+     "all things, both great and small, will perish"
+    ],
+    [
+     "bcs-english-command",
+     "all thins, both great and small, will perish"
+    ],
+    [
+     "bcs-english-command",
+     "all thins, both great and small, will perish"
+    ],
+    [
+     "bcs-english-command",
+     "all things, both great and small, will perish"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "all things, both great and small, will perish"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "all thins, both great and small, will perish"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "all things, both great and small, will perish"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L05760dc5b",
+   "s": "What lies half sunk in the sand in Shelley's 'Ozymandias'?",
+   "keys": [
+    [
+     "english-literature-master",
+     "broken head of a statue"
+    ],
+    [
+     "bcs-english-command",
+     "two trunkless legs"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "two trunkless legs"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L0b58b2597",
+   "s": "'Our Sweetest songs are those that tell of a sadest thoughts is a quotation from Shelley's",
+   "keys": [
+    [
+     "english-literature-master",
+     "Ode to a skylark"
+    ],
+    [
+     "bcs-english-command",
+     "Ode to a skylark"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Ode to the west Wind"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Laf001ffab",
+   "s": "The sentence, \"Death, thou shalt not die'' is an example of__.",
+   "keys": [
+    [
+     "english-literature-master",
+     "parsonification"
+    ],
+    [
+     "english-literature-master",
+     "paradox"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L05e7133e8",
+   "s": "Which poetry is written by Sir Walter Scott?",
+   "keys": [
+    [
+     "english-literature-master",
+     "Patriotism"
+    ],
+    [
+     "bcs-english-command",
+     "Patriotism"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "All of the above"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L39ebaabe1",
+   "s": "One of the four mentioned below is not a novelist of Modern Age in English Language. Who is he?",
+   "keys": [
+    [
+     "english-literature-master",
+     "Charles Dickens"
+    ],
+    [
+     "bcs-english-command",
+     "T. S Elliot"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Charles Dickens"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lea8662ee6",
+   "s": "In 'Under the greenwood tree' which of the following is mentioned as an 'enemy'?",
+   "keys": [
+    [
+     "english-literature-master",
+     "forest"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "sun"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "La602d77ed",
+   "s": "Famous Irish poet and dramatist is----",
+   "keys": [
+    [
+     "english-literature-master",
+     "W. B. Yeats"
+    ],
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L8aa8eda6c",
+   "s": "What was the first novel of Virginia Woolf?",
+   "keys": [
+    [
+     "english-literature-master",
+     "The voyage out"
+    ],
+    [
+     "bcs-english-command",
+     "The voyage out"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The Waves"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Ld06db6a0e",
+   "s": "The most striking feature of D.H. Lawrence's character is that-",
+   "keys": [
+    [
+     "english-literature-master",
+     "they almost portray himself"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "they are sly of themselves"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L5beda3797",
+   "s": "Who wrote 'The waste Land'?",
+   "keys": [
+    [
+     "english-literature-master",
+     "T. S. Eliot"
+    ],
+    [
+     "bcs-english-command",
+     "T. S. Eliot"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "T.S. Eliot"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Robert Forst"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L31dcd64c2",
+   "s": "T. S Eliot is a---- poet.",
+   "keys": [
+    [
+     "english-literature-master",
+     "Modern"
+    ],
+    [
+     "bcs-english-command",
+     "Modern"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Post-modern"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Ld23e0936b",
+   "s": "Who received the Nobel Prize for Literature in 2013?",
+   "keys": [
+    [
+     "english-literature-master",
+     "Alce Munro"
+    ],
+    [
+     "english-literature-master",
+     "Alice Munro"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L23d65710f",
+   "s": "What is the part of speech of the underlined word in the sentence “Our blessing come from above”.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Noun"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "adverb"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L5667b54f2",
+   "s": "Which is not proper noun?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "River"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Sun"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L7003189eb",
+   "s": "Look before you leap.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "conjunction"
+    ],
+    [
+     "bcs-english-command",
+     "conjunction"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "conjunction"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "preposition"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L49e20e9d8",
+   "s": "Noun of the word 'Bless' is-",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Bliss"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Blessing"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L6d85574c9",
+   "s": "Which of the following word is a noun?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "retch"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "rectitude"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "L74ff3eabf",
+   "s": "Neither Dennis nor Martin should forget to include personal stories about ______ subject.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "His"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Their"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "Leff4523a7",
+   "s": "___among you are from class XII?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Which"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Who"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L3a600442f",
+   "s": "Which one is a verb?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "advise"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "all of these"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L019e558de",
+   "s": "Write down the adjectival form of the word ‘cartoon’—",
+   "keys": [
+    [
+     "bcs-english-command",
+     "cartoon boy"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "cartoonic"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "Lf61f477f8",
+   "s": "Which part of speech is ‘magnificent’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Noun"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adjective"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L1c474be5e",
+   "s": "I look forward--- you.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "to hearing form"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "to seeing"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L0e80afe73",
+   "s": "It was long since---",
+   "keys": [
+    [
+     "bcs-english-command",
+     "we had met last"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "we last met"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "Lea7946cae",
+   "s": "Two and two – four.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "make"
+    ],
+    [
+     "bcs-english-command",
+     "makes"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "makes"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "makes"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lce52e76a7",
+   "s": "Fill in the gap with an appropriate word/phrase:",
+   "keys": [
+    [
+     "bcs-english-command",
+     "eat"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "eating"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L796f71e59",
+   "s": "He talked as if he — everything.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "had known"
+    ],
+    [
+     "bcs-english-command",
+     "knew"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "had known"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "knew"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "Le302303c4",
+   "s": "Twenty years — since my mother died.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "have passed"
+    ],
+    [
+     "bcs-english-command",
+     "has passed"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "have passed"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "have passed"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L7e18b82e9",
+   "s": "–initially most of the members have been farmers obtained membership.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Since"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "While"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "La2f87d350",
+   "s": "I am not .............. strong as you",
+   "keys": [
+    [
+     "bcs-english-command",
+     "as"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "so"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L86939f267",
+   "s": "If the rain had stopped, we might have gone to the football match.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "We had definitely decided to go but the"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "We were thinking of going but didn't because of the rain."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L2dfe62a4c",
+   "s": "There was a big celebration after my friend",
+   "keys": [
+    [
+     "bcs-english-command",
+     "arrival"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "had arrived"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L3e806e18b",
+   "s": "The man _______ down silently and _______ his food.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "sat, take"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "sat, took"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "La9aee9392",
+   "s": "Which one is correct?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "He would come to me day before yesterday"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "He came to me day before yesterday"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L0f1eb1192",
+   "s": "Which one is the correct sentence?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "If came in time, he could have met her."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "If came in time, he could meet her."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "L4ba52d0fe",
+   "s": "Choose the correct sentence.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "There is a large number of boys playing in the field."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "There are a large number of boys playing in the field."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lf1fcb1275",
+   "s": "Birds of a feather --- together.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "flock"
+    ],
+    [
+     "bcs-english-command",
+     "flock"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "flocks"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "flock"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L9569ed36c",
+   "s": "Select the correct answer.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "The rich are not always happy."
+    ],
+    [
+     "bcs-english-command",
+     "The poor are submissive to the rich."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The rich is not always happy."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "L6c86af512",
+   "s": "Choose the correct sentence",
+   "keys": [
+    [
+     "bcs-english-command",
+     "The police were informed of the matter"
+    ],
+    [
+     "bcs-english-command",
+     "The police was informed of the matter"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The police were informed of the matter"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The police were informed of the matter"
+    ]
+   ],
+   "tag": "১২তম BCS "
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "L7fcf76606",
+   "s": "Find out the correct sentence:",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Five thousand dollars are a big amount"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Three-fourths of the work has been done."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L55026c16f",
+   "s": "Choose the correct answer:",
+   "keys": [
+    [
+     "bcs-english-command",
+     "The rich are not always happy"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The rich is not always happy"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L59e18240f",
+   "s": "The leaders of the two countries — an agreement to avoid future conflicts.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "have recently reached"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "have reached"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "Leb5b92dc8",
+   "s": "Oxygen and hydrogen — water. The missing item is:",
+   "keys": [
+    [
+     "bcs-english-command",
+     "are composed of"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "is composed of"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/06-corrections",
+   "id": "La8da4a0cc",
+   "s": "My brother, together with his friends, always — round collecting wood for bonfire night .",
+   "keys": [
+    [
+     "bcs-english-command",
+     "was going"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "go"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "L8f53763db",
+   "s": "Mina and Rina ...... শূন্যস্থানে উপযুক্ত Predicate কোনটি?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "are cousin"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "caught a mouse"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lf63dc32ac",
+   "s": "It is bad to speak ill of others.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Noun Phrase"
+    ],
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lc5eea9423",
+   "s": "I went to school in spite of illness.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "bcs-english-command",
+     "Prepositional Phrase 25 . We stood as soon as the teacher entered."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Prepositional Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L88bfd11cc",
+   "s": "The school stands by the side of the river.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "bcs-english-command",
+     "Prepositional Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Prepositional Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lb40e08813",
+   "s": "I am working hard to come out successful .",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Prepositional Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L799ae3223",
+   "s": "Mr. Nurul Haque is a man of parts.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adjective Phrase"
+    ],
+    [
+     "bcs-english-command",
+     "Noun Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adjective Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L6098cf792",
+   "s": "I heard people shouting in the street at dead of night.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "bcs-english-command",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Noun Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L9698ad419",
+   "s": "I know the way how he did it.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adjective clause"
+    ],
+    [
+     "bcs-english-command",
+     "Noun clause"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Noun clause"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lc9dd16597",
+   "s": "He was so angry that he could not speak.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Main clause"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial clause"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L7fea13f42",
+   "s": "My grandfather told a story which was very interesting. (",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adjective clause"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Noun clause"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L57462be7d",
+   "s": "I found him reading a story book.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Adjective Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "La1e1428a2",
+   "s": "There is a nice garden in front of my reading room.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Prepositional Phrase"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial Phrase"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L69a8f238d",
+   "s": "He is lazy. He never does work.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "any"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "any"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "no"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "Lbc0d58a09",
+   "s": "mother rose in her.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "a"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "the"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L189c17cc1",
+   "s": "The negative form of the sentence. \"It always pours when it rains\" is",
+   "keys": [
+    [
+     "bcs-english-command",
+     "It never rains but it purs."
+    ],
+    [
+     "bcs-english-command",
+     "It never pours when it does not rain."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "It never rains but it purs."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "It never pours when it does not rain."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/01-parts-of-speech",
+   "id": "L48c652cb3",
+   "s": "My ___ brother is ___ than you.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "elder, older"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "elder, junior"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "Lc4fc25a69",
+   "s": "Every mother loves her child. (Negative)",
+   "keys": [
+    [
+     "bcs-english-command",
+     "There is no mohter but loves her child"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "There is no mother but loves her child"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "La203472e2",
+   "s": "Read to learn. (Complex)",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Read and learn"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "If you read, you will learn"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L17753c654",
+   "s": "I know you. (Complex)",
+   "keys": [
+    [
+     "bcs-english-command",
+     "K know who you are."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "I know what you are."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "L5fb2f346e",
+   "s": "He has a cup of tea everyday. (Interrogative)",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Has he not have a cup of tea everyday?"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Doesn't he have a cup of tea everyday?"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le6cb8e3fc",
+   "s": "Anglo Saxon people were mainly-",
+   "keys": [
+    [
+     "bcs-english-command",
+     "All"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "warriors"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lb2692fa54",
+   "s": "Shakespeare’s ‘Measure for Measure’ is a successful –",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Tragic Comedy"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Problem Play"
+    ]
+   ],
+   "tag": "36th BCS"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L9865c0daf",
+   "s": "William Wordsworth is called the “Poet of Nature”? Because –",
+   "keys": [
+    [
+     "bcs-english-command",
+     "He deals with nature in his all kinds of works"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "He deals with nature in his poems"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L212edb10a",
+   "s": "“The music in my heart I bore Long after it was heard no more”. These lines are from the poem –",
+   "keys": [
+    [
+     "bcs-english-command",
+     "The Solitary Reaper by Wordsworth"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "To a lady with a guitar by P. B. Shelley"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le2f3528cd",
+   "s": "‘The Lady of Shallot’ is a famous poem written by–",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Alfred Tennyson"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Tennyson"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L10b274900",
+   "s": "T.S. Eliot is a – poet.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "modern"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "classical"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lb11f1b384",
+   "s": "‘Gitanjali’ of Rabindranath Tagore was translated by –",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Yeats"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Le6be9ffb7",
+   "s": "Who wrote teh Poem, ‘Sailing to Byzantium’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Yeats"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L479805828",
+   "s": "Who was the Editor of ‘The Gitanjali’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L4257abe9b",
+   "s": "Who wrote the poem, ‘A Prayer for My Daughter’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lc92cf35ce",
+   "s": "‘The Second Coming’ is written by",
+   "keys": [
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L1e84ef000",
+   "s": "Who wrote ‘The Wild Swans at Coole’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "W."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "W. B. Yeats"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L7714a5312",
+   "s": "Who wrote the novel ‘Mrs. Dalloway’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Virginia Woolf"
+    ],
+    [
+     "bcs-english-command",
+     "Virginia Woolf"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Kipling's"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Virginia Woolf"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L2316a3579",
+   "s": "Who is the writer of the novel “To the Light house”?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Virginia Woolf"
+    ],
+    [
+     "bcs-english-command",
+     "Virginia Woolf"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Maughan's"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Virginia Woolf"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L752587417",
+   "s": "The literary technique ‘Interior Monologue’ is seen in — writing.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "James Joyce’s"
+    ],
+    [
+     "bcs-english-command",
+     "James Joyce’s"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Virginia Woolfs"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Virginia Woolfs"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lcdfa3c07e",
+   "s": "Who wrote ‘Where Angels Fear to Tread’?",
+   "keys": [
+    [
+     "bcs-english-command",
+     "E. M. Forster"
+    ],
+    [
+     "bcs-english-command",
+     "E. M. Forster"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Oseph Conrad"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "E. M. Forster"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Ld82136414",
+   "s": "Maugham explains his philosophy of life in—",
+   "keys": [
+    [
+     "bcs-english-command",
+     "The Summing Up"
+    ],
+    [
+     "bcs-english-command",
+     "The Summing Up"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Razor's Edge"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The Summing Up"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "La1230088a",
+   "s": "‘Oh, lift me as a wave, a leaf, a cloud; I fall upon the thrones of life! I bleed.’ This quotation is from P B Shelley’s-",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Ode to the West Wind"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "To a Skylark"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "Lcf9871b81",
+   "s": "A piece of writing that can be found in newspapers and magazines and its purpose is to persuade is:",
+   "keys": [
+    [
+     "bcs-english-command",
+     "editorial"
+    ],
+    [
+     "bcs-english-command",
+     "feature article"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "editorial"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "feature article"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/09-literature",
+   "id": "L293befab1",
+   "s": "“Life is like a box of chocolates” is an example of:",
+   "keys": [
+    [
+     "bcs-english-command",
+     "simile"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "metaphor"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "Lb57e52859",
+   "s": "The Correct sentence of the following :",
+   "keys": [
+    [
+     "bcs-english-command",
+     "A new cabinet has been swrn in Dhaka"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "A new cabinet has been sworn in Dhaka"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "Le116fc0cd",
+   "s": "Change the narration: I said, “Do it”.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "I said to do it."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "I said that let it be done."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "Lc0b189223",
+   "s": "He said to me, 'Regular exercise is good for health.' Make it indirect speech.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "He told me that regular exercise is good for health"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "He told me that regular exercise was good for health"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "L86af393cf",
+   "s": "The teacher said, \"The earth moves round the sun” Make it indirect speech.",
+   "keys": [
+    [
+     "bcs-english-command",
+     "The teacher said that the earth moves round the sun"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "The teacher said that the earth moved round the sun"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "L569273d50",
+   "s": "Put the following sentence into indirect speech : Zebin said to Zihad, “l like to read novels.”",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Zebin told Zihad that she did like to read novels."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Zebin informed Zihad that she liked to read novels."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "L9f9a8c145",
+   "s": "He said, \"Abdullah, do it at once.”",
+   "keys": [
+    [
+     "bcs-english-command",
+     "He ordered Abdullah to do that at once."
+    ],
+    [
+     "english-lang-lit-study-app",
+     "He told Abdullah to do it at once."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/03-voice-narration",
+   "id": "Ldf279f9ae",
+   "s": "ABORTIVE :",
+   "keys": [
+    [
+     "bcs-english-command",
+     "Fruitful"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Futile"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/02-verbs",
+   "id": "Ld844884fc",
+   "s": "Neela — her hand when she was cooking dinner.",
+   "keys": [
+    [
+     "english-lang-lit-study-app",
+     "burnt"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "was burning"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "2/05-transformation",
+   "id": "L1ae6fcfb5",
+   "s": "I know the place where he lives. The underlined part is a-",
+   "keys": [
+    [
+     "english-lang-lit-study-app",
+     "Adjective clause"
+    ],
+    [
+     "english-lang-lit-study-app",
+     "Adverbial clause"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "La508fd3b2",
+   "s": "কোন নগরীতে মুঘল আমলে সুবে বাংলার রাজধানী ছিল?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "ঢাকা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সোনারগাঁও"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সোনারগাঁও"
+    ]
+   ],
+   "tag": "১৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L2b571a04b",
+   "s": "কবি হাফিজকে বাংলাদেশে আমন্ত্রণ জানিয়েছিলেন কোন নৃপতি?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "গিয়াস উদ্দিন আযম শাহ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গিয়াস উদিন আযম শাহ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/01-bd-itihas",
+   "id": "L33bb4c817",
+   "s": "আসাদ গেট কোন স্মৃতি রক্ষার্থে নির্মিত হয়?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "১৯৬৯ সালের গণ অভ্যুথান"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "১৯৬৯ সালের গণ অভ্যুত্থান"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "Laed22f728",
+   "s": "বাংলাদেশের সংবিধানের কত ধারা মোতাবেক রাষ্ট্রপতি মন্ত্রী ও প্রতিমন্ত্রীর নিযুক্তি দেন?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "৫৬(১) ধারা"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "৫৬(২) ধারা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "L0da0e0088",
+   "s": "নিচের কোনটি সাংবিধানিক প্রতিষ্ঠান?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "নির্বাচন কমিশন"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "অ্যাটর্নি জেনারেল"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "Lc265d0f9c",
+   "s": "ভারতীয় জাতীয় কংগ্রেস প্রতিষ্ঠা করেন-",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "অক্টোভিয়ান হিউম"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "অ্যালান অক্টোভিয়ান হিউম"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "La7babf2a1",
+   "s": "বাংলাদেশের প্রশস্ততম নদী কোনটি?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "মেঘনা"
+    ],
+    [
+     "geography-study-app",
+     "যমুনা"
+    ],
+    [
+     "geography-study-app",
+     "যমুনা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "Lc8dfa1249",
+   "s": "যে নদীটির উৎস ও সমাপ্তি বাংলাদেশের অভ্যন্তরে-",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "হালদা"
+    ],
+    [
+     "geography-study-app",
+     "সাঙ্গু"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "Lf2eaf7f84",
+   "s": "সুন্দরবনের মোট আয়তন কত?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "৬,০১৭ বর্গ কিমি."
+    ],
+    [
+     "geography-study-app",
+     "৫৫৭৫ বর্গ কি. মি."
+    ],
+    [
+     "geography-study-app",
+     "৫৫৭৫ বর্গ কি. মি."
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/09-bd-bhugol",
+   "id": "L6d238d182",
+   "s": "বাংলাদেশের সর্ব উত্তরের স্থান 'বাংলাবান্ধা' কোন নদীর তীরে অবস্থিত?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "করতোয়া"
+    ],
+    [
+     "geography-study-app",
+     "মহানন্দা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "L6f0ff4b04",
+   "s": "বাংলাদেশ একটি-",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "প্রজাতন্ত্র"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "গণপ্রজাতন্ত্র"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "L45cd5aefe",
+   "s": "বাংলাদেশের সাংবিধানিক নামের ইংরেজি পাঠ কী?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "Democratic Republic of Bangladesh"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "The People's Republic of Bangladesh"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "Ld402aca50",
+   "s": "দেশের সর্বোচ্চ আইন প্রণয়নকারী কর্তৃপক্ষ কে?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "আইন বিভাগ"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "জাতীয় সংসদ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/02-songbidhan",
+   "id": "Laacf00575",
+   "s": "সাংসদদের প্রধান কাজ কি?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "যুতসই আইন প্রণয়ন"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "যুতসই আইন প্রণয়ণ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/16-atlas",
+   "id": "Lc468fd8d0",
+   "s": "রানীপুকুর কয়লাক্ষেত্র বাংলাদেশের কোন জেলায় অবস্থিত?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "রংপুর"
+    ],
+    [
+     "geography-study-app",
+     "কুমিল্লা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/04-bd-jonosongkha",
+   "id": "L0a2415f44",
+   "s": "এশিয়ার নোবেল খ্যাত ম্যাগসাসাইয়ের ২০১২ সালে বাংলাদেশ থেকে পুরস্কৃত হয়েছেন–",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "বাংলাদেশ পরিবেশ আইনবিদ সমিতির (বেলা) প্রধান নির্বাহী সৈয়দা রিজওয়ানা হাসান।"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "বাংলাদেশ পরিবেশ আইনবিদ সমিতি (বেলা) প্রধান নির্বাহী সৈয়দা রিজওয়ানা হাসান।"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/17-rajniti-gonomaddhom",
+   "id": "L937d43dea",
+   "s": "বাংলা ভাষার প্রথম সংবাদপত্রের নাম কি?",
+   "keys": [
+    [
+     "bangladesh-affairs-study-app",
+     "সমাচার দর্পন"
+    ],
+    [
+     "bangladesh-affairs-study-app",
+     "সমাচার দর্পণ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/11-rosayon",
+   "id": "Ld61af8f51",
+   "s": "চট্টগ্রাম গ্রীষ্মকালে দিনাজপুর অপেক্ষা শীতল ও শীতকালে উষ্ণ থাকে-",
+   "keys": [
+    [
+     "international-affairs-study-app",
+     "স্থল বায়ুর প্রভাবে"
+    ],
+    [
+     "geography-study-app",
+     "সামুদ্রিক বায়ুর প্রভাবে"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/14-noitikota",
+   "id": "L31cccbdea",
+   "s": "নিম্নের কোন দেশটি জি-৭ ভুক্ত দেশ নয়?",
+   "keys": [
+    [
+     "international-affairs-study-app",
+     "সুইডেন"
+    ],
+    [
+     "international-affairs-study-app",
+     "নেদারল্যান্ডস"
+    ]
+   ],
+   "tag": "৩০তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "L21e0a7ba6",
+   "s": "আন্তর্জাতিক সম্পর্কের ক্ষেত্রে শক্তি প্রয়োগ নিষিদ্ধকারী প্যারিস প্যাক্ট স্বাক্ষরিত হয়-",
+   "keys": [
+    [
+     "international-affairs-study-app",
+     "১৯২৮ সনের ১২ আগস্ট"
+    ],
+    [
+     "international-affairs-study-app",
+     "১৯২৮ সনের ২৭ আগস্ট"
+    ]
+   ],
+   "tag": "২৪তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/06-bishwo",
+   "id": "La8e11c403",
+   "s": "১৯৮৯ থেকে ওজনস্তর বিষয়ক মন্ট্রিল প্রটোকল কতবার সংশোধন করা হয়?",
+   "keys": [
+    [
+     "international-affairs-study-app",
+     "১"
+    ],
+    [
+     "international-affairs-study-app",
+     "৪"
+    ],
+    [
+     "international-affairs-study-app",
+     "৪"
+    ]
+   ],
+   "tag": "৩৫তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/08-jyamiti",
+   "id": "L575d6384e",
+   "s": "নিম্নের চিত্রে (একটি বর্গক্ষেত্র চারটি সমান ছোট বর্গে বিভক্ত) কতটি বর্গক্ষেত্র আছে?",
+   "keys": [
+    [
+     "math-mental-ability-study-system",
+     "৫ টি"
+    ],
+    [
+     "math-mental-ability-study-system",
+     "৩ টি"
+    ]
+   ],
+   "tag": "৩৩তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "3/12-manosik",
+   "id": "L90e2a8164",
+   "s": "প্রকৃতি শিক্ষাই মানুষকে ⎯⎯ অর্জনে সহায়তা করে।",
+   "keys": [
+    [
+     "math-mental-ability-study-system",
+     "জ্ঞান"
+    ],
+    [
+     "ethics-values-governance-46th-bcs",
+     "মনুষ্যত্ব"
+    ]
+   ],
+   "tag": "৩২তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "L274397704",
+   "s": "নিচের কোন কাজের জন্য কম্পিউটার বেশি সুবিধাজনক?",
+   "keys": [
+    [
+     "computer-ict-study-system",
+     "পুনরাবৃত্তিমূলক কাজ"
+    ],
+    [
+     "computer-ict-study-system",
+     "পুনরাবৃত্তিকাজ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/10-podartho",
+   "id": "La3ace20cc",
+   "s": "কোন বস্তুর কম্পন কোন একক দিয়ে মাপা হয়?",
+   "keys": [
+    [
+     "general-science-46th-bcs",
+     "হার্টস"
+    ],
+    [
+     "general-science-46th-bcs",
+     "হার্টজ"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/12-jibbiggyan",
+   "id": "Ld187da12a",
+   "s": "হাড় ও দাঁতকে মজবুত করে",
+   "keys": [
+    [
+     "general-science-46th-bcs",
+     "ফসফরাস"
+    ],
+    [
+     "general-science-46th-bcs",
+     "ক্যালসিয়াম ও ফসফরাস"
+    ],
+    [
+     "petrobangla-am-study",
+     "ফসফরাস"
+    ]
+   ],
+   "tag": "২৬তম বিসিএস"
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "L45884b17d",
+   "s": "নিচের কোন রেখাটি বাংলাদেশের মধ্য দিয়ে গিয়েছে?",
+   "keys": [
+    [
+     "geography-study-app",
+     "কর্কটক্রান্তি রেখ"
+    ],
+    [
+     "geography-study-app",
+     "কর্কটক্রান্তি রেখা"
+    ],
+    [
+     "geography-study-app",
+     "কর্কটক্রান্তি রেখ"
+    ],
+    [
+     "geography-study-app",
+     "কর্কটক্রান্তি রেখা"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/13-ict",
+   "id": "L831d170a6",
+   "s": "বাংলাদেশের কোথায় সর্বপ্রথম আর্সেনিক ট্রিটম্যান্ট প্ল্যান্ট স্থাপন করা হয়?",
+   "keys": [
+    [
+     "geography-study-app",
+     "মেহেরপুর"
+    ],
+    [
+     "geography-study-app",
+     "টুঙ্গিপাড়া"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "L956568f98",
+   "s": "নেপোলিয়ানকে কত সালে প্রথমবারের মত নির্বাসনে দেয়া হয়?",
+   "keys": [
+    [
+     "geography-study-app",
+     "১৮১৫"
+    ],
+    [
+     "geography-study-app",
+     "১৮১৪"
+    ]
+   ],
+   "tag": ""
+  },
+  {
+   "type": "tools-disagree",
+   "ch": "4/08-bishwo-bhugol",
+   "id": "Le6532c1b9",
+   "s": "ইংলিশ চ্যানেলকে উত্তর সাগরের সাথে সংযুক্ত করেছে-",
+   "keys": [
+    [
+     "geography-study-app",
+     "ডোভার প্রণালী"
+    ],
+    [
+     "geography-study-app",
+     "মেসিনা প্রণালী"
+    ]
+   ],
+   "tag": ""
+  }
+ ]
+}

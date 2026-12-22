@@ -1,0 +1,222 @@
+"""Books (LaTeX) -> website content.  Re-run any time the books change:
+    python tools/books/convert.py --books "D:/Book Generation/books"
+Options: --partial      keep the previous version of a chapter that fails to convert (exit code is still 1)
+         --no-figures   skip compiling new TikZ figures (missing ones are listed)
+Reads a private snapshot, so chapters being edited meanwhile cannot mix. Writes content/. Never writes to the books folder.
+Question, section and flashcard ids survive small text edits: they are matched against the previous content/."""
+import argparse, collections, difflib, glob, hashlib, html, json, os, re, shutil, sys, tempfile, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.stdout.reconfigure(encoding='utf8')
+from texconv import *
+import figures
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'content')
+VOLS = {1: ('বাংলা ভাষা ও সাহিত্য', 'Bangla', '#0F766E'), 2: ('English', 'Language & Literature', '#1D4ED8'),
+        3: ('গণিত ও মানসিক দক্ষতা', 'Math, Mental Ability & Analytical', '#7C3AED'),
+        4: ('সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি', 'GK, Science, ICT, Ethics & Banking', '#B45309'), 5: ('পরীক্ষাভিত্তিক প্লেবুক', 'Exam Playbooks & Model Tests', '#BE123C')}
+EXAMS = [('BCS', r'বিসিএস|BCS|\d+\s*বি(?![\u0980-\u09ff])'), ('BB', r'বাব্যাং|বাংলাদেশ ব্যাংক|Bangladesh Bank|\bBB\b|বিবি'), ('NSI', r'এনএসআই|NSI'),
+         ('PETRO', r'পেট্রো|Petro|গ্যাস|Gas|বিসিআইসি|BCIC'), ('SR', r'সাব-?\s?রে|Sub-?Regis|\bSR\b'), ('IBA', r'আইবিএ|IBA'), ('BANK', r'ব্যাংক|Bank|সোনালী|জনতা|অগ্রণী|রূপালী|Combined|সমন্বিত|সম্মিলিত')]
+
+
+def exams(t):
+    t = plain(t).translate(EN); r = []
+    for k, p in EXAMS:
+        u = re.sub(r'বাংলাদেশ ব্যাংক|Bangladesh Bank|বাব্যাং', '', t) if k == 'BANK' else t
+        if re.search(p, u): r.append(k)
+    return r
+
+
+def snapshot(books):
+    d = tempfile.mkdtemp(prefix='jpbooks_')
+    for v in VOLS:
+        os.makedirs(f'{d}/vol{v}')
+        for x in ('chapters', 'figures'):
+            if os.path.isdir(f'{books}/vol{v}/{x}'): shutil.copytree(f'{books}/vol{v}/{x}', f'{d}/vol{v}/{x}', ignore=shutil.ignore_patterns('*.aux'))
+        for f in glob.glob(f'{books}/vol{v}/*.sty') + [f'{books}/vol{v}/main.tex']: shutil.copy(f, f'{d}/vol{v}/')
+    shutil.copytree(f'{books}/common', f'{d}/common', ignore=shutil.ignore_patterns('.build.lock', 'fonts', '__pycache__'))
+    return d
+
+
+def expand(read, s):
+    s = strip_comments(s)
+    return re.sub(r'\\input\{([^}]+)\}', lambda m: '\\FIG ' if 'maplib' in m.group(1) or m.group(1).startswith('figures/') else expand(read, read(m.group(1))), s)
+
+
+def rawcounts(src):
+    """counts straight from the LaTeX text, independent of the converter's own bookkeeping"""
+    src = re.sub(r'\\(?:re|provide)?newcommand\*?\{?\\\w+\}?[^\n]*', '', src); c = lambda p: len(re.findall(p, src))
+    figs = 0; rest = src
+    for p in (r'\\resizebox', ):
+        while True:
+            m = re.search(p, rest)
+            if not m: break
+            i = m.end()
+            for _ in range(3): i = rest.index('{', i); i = matchbrace(rest, i) + 1
+            figs += 1; rest = rest[:m.start()] + rest[i:]
+    figs += len(re.findall(r'\\begin\{(?:tikzpicture|dirfig)\}|\\FIG |\\(?:' + '|'.join(FIGCMD) + r')(?![A-Za-z])', rest))
+    return {'mcq': c(r'\\mcq(?![A-Za-z])'), 'pq': c(r'\\pq(?![A-Za-z])'), 'mt': c(r'\\mt[ev]?(?![A-Za-z])'), 'kr': c(r'\\kr(?![A-Za-z])'), 'section': c(r'\\section\*?(?=[{\[])'),
+            'written': c(r'\\writtenhead(?![A-Za-z])'), 'table': c(r'\\begin\{(?:tabularx|xltabular|longtable|tabular)\}'), 'figure': figs, 'mindmap': c(r'\\jpmindmap(?![A-Za-z])'), 'hitschart': c(r'\\hitschart(?![A-Za-z])'), 'vq': c(r'\\vq(?![A-Za-z])')}
+
+
+def jload(p, d=None):
+    try: return json.load(open(p, encoding='utf8'))
+    except FileNotFoundError: return d
+
+
+def keep_ids(new, old, key, prefix=''):
+    """give items the ids they had last time: exact text first, then the closest text in the same chapter"""
+    byhash = {key(o): o['id'] for o in old}; used = set(); left = []
+    for q in new:
+        i = byhash.get(key(q))
+        if i and i not in used: q['id'] = i; used.add(i)
+        else: left.append(q)
+    free = [o for o in old if o['id'] not in used]; moved = 0
+    for q in left:
+        k = key(q); best = max(((difflib.SequenceMatcher(None, k, key(o), autojunk=False).ratio(), n) for n, o in enumerate(free) if abs(len(key(o)) - len(k)) < .4 * max(len(k), 12)), default=(0, 0))
+        if best[0] >= .82: q['id'] = free.pop(best[1])['id']; used.add(q['id']); moved += 1
+        else:
+            b = q['id']; n = 2
+            while q['id'] in used: q['id'] = f'{b}-{n}'; n += 1
+            used.add(q['id'])
+    return moved, [o['id'] for o in free]
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--books', default='D:/Book Generation/books'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--no-figures', action='store_true'); ap.add_argument('--out', default=OUT)
+    a = ap.parse_args(); t0 = time.time(); out = a.out; snap = snapshot(a.books); errors = []; warns = []; figs = {}; chapters = []; total = collections.Counter(); gone = []; allids = set()
+    for v in VOLS:
+        read = lambda n, v=v: open(os.path.join(snap, f'vol{v}', n + ('' if n.endswith('.tex') else '.tex')), encoding='utf8').read()
+        base = Converter(v, read); mt = strip_comments(read('main'))
+        for t in [mt] + [strip_comments(open(f, encoding='utf8').read()) for f in glob.glob(f'{snap}/vol{v}/*.sty')]:
+            for m in re.finditer(r'\\(?:re)?newcommand(?=[*{\\])', t): base.define(t, m.end())
+        part = 0; pt = ''
+        for m in re.finditer(r'\\(part|include)\{([^}]+)\}', mt[mt.index('\\mainmatter'):]):
+            if m.group(1) == 'part': part += 1; pt = m.group(2); continue
+            f = os.path.basename(m.group(2)); cid = f'{v}/{f}'; src = read(m.group(2)); c = Converter(v, read, base.user)
+            try:
+                c.run(src); raw = rawcounts(expand(read, src)); bad = {k: (n, c.n.get(k, 0)) for k, n in raw.items() if n != c.n.get(k, 0)}
+                if bad: raise ConvertError('counts differ (source, converted): ' + str(bad))
+                for t in c.tests:
+                    if any('a' not in q for q in t['q']): raise ConvertError('test without a full answer key: ' + t['t'])
+                ch = build(c, v, f, cid, part, pt, os.path.join(out, f'v{v}'), gone, allids)
+                total.update(raw); figs.update(c.figs); warns += [f'{cid}: {w}' for w in c.warn]
+            except ConvertError as e:
+                errors.append(f'{cid} {getattr(e, "file", "") or ""}: {e}\n      near: {getattr(e, "ctx", "")}')
+                old = jload(os.path.join(out, f'v{v}', f + '.json')); cards = jload(os.path.join(out, f'v{v}', f + '.cards.json'), [])
+                if not (a.partial and old): continue
+                ch = (old, cards)
+            chapters.append(ch)
+    for e in errors: print('ERROR', e)
+    if errors and not a.partial: print(f'\n{len(errors)} chapters failed; nothing written. Use --partial to keep their previous version.'); return 1
+    link(chapters, warns)
+    missing = figures.build(figs, snap, a.books, os.path.join(out, 'fig'), a.no_figures)
+    write(chapters, out, figs, errors)
+    shutil.rmtree(snap, ignore_errors=True)
+    for w in warns: print('WARN', w)
+    if missing: print('MISSING FIGURES', len(missing), missing[:5])
+    if gone: print('RETIRED IDS (item removed from the books):', len(gone))
+    print('counts match the LaTeX source:', dict(total)); print(f'{len(chapters)} chapters in {time.time() - t0:.0f}s')
+    return 1 if errors or missing else 0
+
+
+def build(c, v, f, cid, part, pt, outdir, gone, allids):
+    m = re.match(r'(\d+)([a-z]?)', f); num = str(int(m.group(1))) + {'a': 'ক', 'b': 'খ', '': ''}[m.group(2)]; num = num if v == 2 else num.translate(BN)
+    old = jload(os.path.join(outdir, f + '.json'), {}); oldc = jload(os.path.join(outdir, f + '.cards.json'), [])
+    secs = []; k = 0
+    for s in c.sections:
+        if not s['star']: k += 1
+        n = f'{num}.{k if v == 2 else str(k).translate(BN)}' if not s['star'] else ''
+        x = {'id': 's' + hashlib.sha1(norm(s['t']).encode()).hexdigest()[:6], 'n': n, 't': s['t'], 'html': s['html']}
+        for a, b in (('x', 'x'), ('h', 'h'), ('w', 'w')):
+            if s.get(a): x[b] = s[a]
+        secs.append(x)
+    keep_ids(secs, old.get('sec', []), lambda s: norm(s['t']))
+    qs = c.questions; qk = lambda q: norm(q['s']) + '|' + '|'.join(sorted(norm(x) or x for x in q['o']))
+    _, g = keep_ids(qs, [q for q in old.get('q', [])], qk); gone += g
+    for q in qs:                       # the same question printed in two chapters gets two ids
+        b = q['id']; n = 2
+        while q['id'] in allids: q['id'] = f'{b}-{f[:2]}{n}'; n += 1
+        allids.add(q['id'])
+    ex5 = {'01-bcs': 'BCS', '02-bb-ad': 'BB', '03-bank-so': 'BANK', '04-nsi': 'NSI', '05-petrobangla-bcic': 'PETRO', '06-sub-registrar': 'SR', '07-iba-mba': 'IBA'}
+    for q in qs:
+        q['sec'] = secs[q['sec'] - 1]['id'] if q['sec'] else ''
+        e = exams(q.get('e', '')); e = e or ([ex5[f]] if f in ex5 else [])
+        if e: q['x'] = e
+    tests = []
+    for t in c.tests:
+        t = {**t, 'q': [q['id'] for q in t['q']]}; src = os.path.basename(t.pop('src') or f); t['id'] = src
+        z = (t['m'] + ' ' + t['d']).translate(EN); m1 = re.search(r'(\d+)\s*মিনিট', z); m2 = re.search(r'(\d+)\s*ঘণ্টা', z); neg = re.search(r'প্রতি ভুলে\s*[−-]\s*([\d.]+)', z)
+        t['min'] = int(m1.group(1)) if m1 else int(m2.group(1)) * 60; t['neg'] = float(neg.group(1)) if neg else 0
+        t['x'] = {'bcs': 'BCS', 'bbad': 'BB', 'so': 'BANK', 'nsi': 'NSI', 'iba': 'IBA'}[re.match('[a-z]+', src).group(0)]; tests.append(t)
+        for q in qs:
+            if q['id'] in t['q']: q['x'] = [t['x']]
+    for q in c.cards: q['sec'] = secs[q['sec'] - 1]['id'] if q['sec'] else ''
+    keep_ids(c.cards, oldc, lambda q: norm(q['f']) + '|' + norm(q['g']))
+    ids = [q['id'] for q in qs]
+    fix = lambda h: re.sub(r'<div class="q" data-i="(\d+)"></div>', lambda m: f'<div class="q" data-q="{ids[int(m.group(1))]}"></div>', h)
+    intro = fix(c.intro); intro = re.sub(r'data-test="(\d+)"', lambda m: f'data-test="{tests[int(m.group(1))]["id"]}"', intro)
+    for s in secs: s['html'] = re.sub(r'data-test="(\d+)"', lambda m: f'data-test="{tests[int(m.group(1))]["id"]}"', fix(s['html']))
+    for q in qs:
+        if 'test' in q: q['test'] = tests[q['test']]['id']
+    ch = {'id': cid, 'v': v, 'n': num, 't': c.chapter or 'পরিশিষ্ট', 'part': part, 'pt': pt, 'intro': intro, 'sec': secs, 'q': qs, 'tests': tests, 'labels': c.labels}
+    if ch['t'].startswith('পরিশিষ্ট'): ch['n'] = ''
+    return ch, c.cards
+
+
+def link(chapters, warns):
+    """resolve cross-references between volumes and chapters"""
+    byn = {(c['v'], c['n'].translate(EN)): c for c, _ in chapters}; lab = {}
+    for c, _ in chapters:
+        for k, i in c.pop('labels', {}).items(): lab[(c['v'], k)] = (c, c['sec'][i - 1] if i else None)
+    for c, _ in chapters:
+        def xv(m):
+            v, _, r = html.unescape(m.group(1)).partition(':'); r = re.sub(r'^(ch|Chapter|অধ্যায়)\s*', '', r); a, _, b = r.partition('.'); t = byn.get((int(v), a))
+            if not t: warns.append(f'{c["id"]}: cross-reference not found: vol {v} §{r}'); return ''
+            s = next((s for s in t['sec'] if b and s['n'].translate(EN) == r), None); return f'href="#/{t["id"]}' + (f'/{s["id"]}' if s else '') + '"'
+        def xr(m):
+            t = lab.get((c['v'], html.unescape(m.group(1))))
+            if not t: warns.append(f'{c["id"]}: \\ref not found: {m.group(1)}'); return '<a class="xr">?</a>'
+            return f'<a class="xr" href="#/{t[0]["id"]}' + (f'/{t[1]["id"]}">{t[1]["n"] or t[1]["t"]}' if t[1] else f'">{t[0]["n"]}') + '</a>'
+        def auto(m):
+            t = byn.get((int(m.group(2).translate(EN)), m.group(3).translate(EN))); return f'<a class="xv" href="#/{t["id"]}">{m.group(1)}</a>' if t else m.group(0)
+        fix = lambda h: re.sub(r'(?<![>\w])(খণ্ড ([১-৫])(?:,|-এর|:)? অধ্যায় ([০-৯]+ক?))(?![\u0980-\u09ff]*</a>)', auto, re.sub(r'<a class="xr" data-xr="([^"]*)">§</a>', xr, re.sub(r'data-xv="([^"]*)"', xv, h)))
+        c['intro'] = fix(c['intro'])
+        for s in c['sec']: s['html'] = fix(s['html'])
+        for q in c['q']:
+            for k in ('s', 'w', 't'):
+                if k in q: q[k] = fix(q[k])
+
+
+def dump(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True); s = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+    if os.path.exists(p) and open(p, encoding='utf8').read() == s: return
+    open(p, 'w', encoding='utf8', newline='\n').write(s)
+
+
+def write(chapters, out, figs, errors):
+    vols = []
+    for v, (t, en, col) in VOLS.items():
+        parts = []; search = []
+        for c, cards in chapters:
+            if c['v'] != v: continue
+            f = c['id'].split('/')[1]
+            for s in [{'html': c['intro']}] + c['sec']:   # real figure sizes, so the page does not jump while loading
+                def img(m):
+                    z = figures.size(os.path.join(out, 'fig', m.group(1) + '.svg')); return f'src="content/fig/{m.group(1)}.svg"' + (f' width="{z[0]}" height="{z[1]}"' if z else '')
+                s['html'] = re.sub(r'data-fig="(f[0-9a-f]+)"', img, s['html'])
+                if 'id' not in s: c['intro'] = s['html']
+            dump(f'{out}/v{v}/{f}.json', c); dump(f'{out}/v{v}/{f}.cards.json', cards)
+            if not parts or parts[-1]['p'] != c['part']: parts.append({'p': c['part'], 't': c['pt'], 'ch': []})
+            parts[-1]['ch'].append({'id': c['id'], 'n': c['n'], 't': c['t'], 'nq': sum(q['k'] != 'mt' or 'test' not in q for q in c['q']), 'nc': len(cards), 'nw': sum(len(s.get('w', [])) for s in c['sec']),
+                'sec': [{k: s[k] for k in ('id', 'n', 't', 'x', 'h', 'w') if k in s} for s in c['sec']], 'tests': [{k: t[k] for k in ('id', 't', 'm', 'd', 'min', 'neg', 'x')} | {'n': len(t['q'])} for t in c['tests']]})
+            search += [[c['id'], s['id'], plain(s['t']), plain(re.sub(r'<h5>.*?</h5>', ' ', s['html']))] for s in c['sec']]
+        dump(f'{out}/search/v{v}.json', search); vols.append({'v': v, 't': t, 'en': en, 'c': col, 'parts': parts})
+    dump(f'{out}/index.json', {'built': time.strftime('%Y-%m-%d'), 'vols': vols, 'stale': [e.split(' ')[0] for e in errors]})
+    keep = {f'{c["id"].split("/")[1]}' for c, _ in chapters}
+    for f in glob.glob(f'{out}/v[1-5]/*.json'):
+        if os.path.basename(f).split('.')[0] not in keep: os.remove(f); print('removed old', f)
+    used = set(re.findall(r'fig/(f[0-9a-f]+)\.svg', ' '.join(s['html'] for c, _ in chapters for s in c['sec']) + ' '.join(c['intro'] for c, _ in chapters) + ' '.join(q['s'] + ' '.join(q['o']) + q.get('w', '') for c, _ in chapters for q in c['q'])))
+    for f in glob.glob(f'{out}/fig/f*.svg'):
+        if os.path.basename(f)[:-4] not in used and not errors: os.remove(f)
+
+
+if __name__ == '__main__': sys.exit(main())
