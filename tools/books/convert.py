@@ -188,6 +188,7 @@ def link(chapters, warns):
 
 def dump(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True); s = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+    s = re.sub(r'(?:<code>)?[\w/\\]*(?:_kb/[\w/.-]+|topic_priority[\w.]*)(?:</code>)?', 'প্রশ্ন-বিশ্লেষণের তথ্য', s)      # our working files are not for readers
     if os.path.exists(p) and open(p, encoding='utf8').read() == s: return
     open(p, 'w', encoding='utf8', newline='\n').write(s)
 

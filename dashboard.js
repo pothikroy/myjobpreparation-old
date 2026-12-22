@@ -53,36 +53,50 @@
   }
   function metric(id) { return summaries.find(s => s.id === id) || { attempted:0,correct:0,due:0,mastered:0,hasData:false }; }
   function toast(message) { $('toast').textContent = message; $('toast').classList.add('visible'); clearTimeout(toast.timer); toast.timer = setTimeout(() => $('toast').classList.remove('visible'),4500); }
-  // The library is drawn as a bookcase: one shelf per category, one book per study tool.
+  // The five volumes of the library stand first; the study tools stand on the shelves below them.
+  const volumes = [
+    { v:1, bn:'বাংলা ভাষা ও সাহিত্য', en:'Bangla', tone:172 }, { v:2, bn:'English', en:'Language and literature', tone:222 },
+    { v:3, bn:'গণিত ও মানসিক দক্ষতা', en:'Math, mental ability, analytical', tone:265 }, { v:4, bn:'সাধারণ জ্ঞান, বিজ্ঞান ও আইসিটি', en:'GK, science, ICT, banking', tone:27 },
+    { v:5, bn:'পরীক্ষাভিত্তিক প্লেবুক', en:'Exam playbooks and model tests', tone:345 }
+  ];
   const shelves = [
-    { id:'bcs', group:'Job Exam', name:'BCS Preparation', tones:[352,10,24,340,2] },
-    { id:'bank', group:'Job Exam', name:'Bank Preparation', tones:[172,158,188,146] },
-    { id:'other', group:'Job Exam', name:'Other Job Exams', tones:[38,48,30] },
-    { id:'tfp', group:'Academic', name:'TFP Coursework', tones:[262,246,280] }
+    { id:'tool', group:'Beside the books', name:'Study tools', tones:[172,38,352,212,266,24,146] },
+    { id:'archive', group:'Earlier', name:'Earlier apps', tones:[210,24,172,352] },
+    { id:'course', group:'Academic', name:'TFP Coursework', tones:[262,246,280] }
   ];
   const heights = [226,210,220,204,216,224,208];
   const look = {};
-  for (const shelf of shelves) modules.filter(m => m.category === shelf.id).forEach((m,i) => { look[m.id] = { tone:shelf.tones[i % shelf.tones.length], height:heights[(i*3 + shelf.id.length) % heights.length] }; });
+  for (const shelf of shelves) modules.filter(m => m.role === shelf.id).forEach((m,i) => { look[m.id] = { tone:shelf.tones[i % shelf.tones.length], height:heights[(i*3 + shelf.id.length) % heights.length] }; });
+  const href = mod => mod.role === 'hub' ? mod.path : '#study/' + mod.id;
+  const volume = b => `<article class="book volume" style="--tone:${b.tone};--book-h:232px"><a class="book-cover" href="learn.html#/${b.v}" title="${esc(b.bn)}"><span class="book-shelfmark">Volume ${b.v}</span><span class="book-title">${esc(b.bn)}</span><span class="book-sub">${esc(b.en)}</span><img src="content/media/cover-${b.v}.jpg" alt="" onerror="this.remove()"></a></article>`;
+  const volumeShelf = list => list.length ? `<section class="shelf"><header class="shelf-plate"><span>Job exams</span><h2>Five-book library</h2><small><a class="text-link" href="learn.html">Open the library</a></small></header><div class="shelf-row volumes">${list.map(volume).join('')}</div></section>` : '';
   function card(mod) {
-    const s = metric(mod.id), data = StudyStore.hubData(), saved = !!(data.saved || {})[mod.id], style = look[mod.id] || { tone:200, height:216 };
+    const s = metric(mod.id), data = StudyStore.hubData(), saved = !!(data.saved || {})[mod.id], style = look[mod.id] || { tone:172, height:216 };
     const foot = s.error ? 'Records unavailable' : s.hasData ? `${format(s.attempted)} answers · ${format(s.mastered)} mastered` : 'Unread';
-    return `<article class="book cat-${mod.category}" style="--tone:${style.tone};--book-h:${style.height}px"><a class="book-cover" href="#study/${mod.id}" title="${esc(mod.bn)} — ${esc(mod.en)}"><span class="book-shelfmark">${esc(mod.sectionName || mod.subject)}</span><span class="book-title">${esc(mod.bn)}</span><span class="book-sub">${esc(mod.en)}</span><span class="book-foot">${esc(foot)}</span></a><button class="save-module ${saved ? 'saved' : ''}" data-save="${mod.id}" aria-pressed="${saved}" aria-label="${saved?'Remove bookmark from':'Bookmark'} ${esc(mod.bn)}" title="${saved?'Bookmarked':'Bookmark'}"></button>${s.due ? `<span class="book-due">${format(s.due)} due</span>` : ''}</article>`;
+    return `<article class="book cat-${mod.category}" style="--tone:${style.tone};--book-h:${style.height}px"><a class="book-cover" href="${href(mod)}" title="${esc(mod.bn)} — ${esc(mod.en)}"><span class="book-shelfmark">${esc(mod.sectionName || mod.subject)}</span><span class="book-title">${esc(mod.bn)}</span><span class="book-sub">${esc(mod.en)}</span><span class="book-foot">${esc(foot)}</span></a><button class="save-module ${saved ? 'saved' : ''}" data-save="${mod.id}" aria-pressed="${saved}" aria-label="${saved?'Remove bookmark from':'Bookmark'} ${esc(mod.bn)}" title="${saved?'Bookmarked':'Bookmark'}"></button>${s.due ? `<span class="book-due">${format(s.due)} due</span>` : ''}</article>`;
   }
+  const plain = list => `<section class="shelf"><div class="shelf-row">${list.map(card).join('')}</div></section>`;
   function bookcase(list) {
-    return shelves.map(shelf => { const books = list.filter(m => m.category === shelf.id); return books.length ? `<section class="shelf"><header class="shelf-plate"><span>${shelf.group}</span><h2>${shelf.name}</h2><small>${books.length} ${books.length === 1 ? 'book' : 'books'}</small></header><div class="shelf-row">${books.map(card).join('')}</div></section>` : ''; }).join('');
+    return shelves.map(shelf => { const books = list.filter(m => m.role === shelf.id); if (!books.length) return '';
+      const row = `<div class="shelf-row">${books.map(card).join('')}</div>`, plate = `<span>${shelf.group}</span><h2>${shelf.name}</h2><small>${books.length} ${books.length === 1 ? 'book' : 'books'}</small>`;
+      // Earlier apps: every question is in the library now, so the shelf stays closed until asked for.
+      return shelf.id === 'archive' && category === 'all' && !$('module-search').value.trim()
+        ? `<details class="shelf"><summary class="shelf-plate">${plate}</summary><p class="shelf-note">Their questions, answers and your records are now part of the five-book library. The original pages stay here unchanged.</p>${row}</details>`
+        : `<section class="shelf"><header class="shelf-plate">${plate}</header>${row}</section>`; }).join('');
   }
   function empty(title,text,link = false) { return `<div class="empty-state"><h2>${esc(title)}</h2><p>${esc(text)}</p>${link ? '<a class="button" href="#library">Explore study library '+icon('arrow')+'</a>' : ''}</div>`; }
   function renderLibrary() {
     const query = $('module-search').value.trim().toLowerCase(), type = $('section-filter').value;
     const data = StudyStore.hubData(), recent = data.recent || {};
-    let result = modules.filter(m => (category === 'all' || category === m.category) && (type === 'all' || type === m.section)
+    let result = modules.filter(m => m.role !== 'hub' && (category === 'all' ? m.role !== 'course' || !!query : category === m.role) && (type === 'all' || type === m.section)
       && (!$('saved-only').checked || (data.saved || {})[m.id])
       && [m.id,m.path,m.bn,m.en,m.subject,m.categoryName,m.sectionName].join(' ').toLowerCase().includes(query));
     if ($('sort-modules').value === 'recent') result.sort((a,b) => (recent[b.id] || 0) - (recent[a.id] || 0));
     if ($('sort-modules').value === 'due') result.sort((a,b) => metric(b.id).due - metric(a.id).due);
     if ($('sort-modules').value === 'name') result.sort((a,b) => a.bn.localeCompare(b.bn));
-    $('module-grid').innerHTML = bookcase(result) || empty('No matching study tools','Try another search, module type, or preparation category.');
-    $('results-caption').textContent = result.length + ' of ' + modules.length + ' books on the shelves';
+    const shelf = ['all','books'].includes(category) && type === 'all' && !$('saved-only').checked ? volumes.filter(b => (b.bn+' '+b.en+' '+b.v).toLowerCase().includes(query)) : [];
+    $('module-grid').innerHTML = volumeShelf(shelf) + bookcase(result) || empty('No matching study tools','Try another search, module type, or preparation category.');
+    $('results-caption').textContent = shelf.length ? `${shelf.length} volumes and ${result.length} tools` : result.length + ' tools';
     document.querySelectorAll('[data-category]').forEach(el => { const active = el.dataset.category === category; el.classList.toggle('active',active); el.setAttribute('aria-pressed',String(active)); });
   }
   function renderOverview() {
@@ -93,19 +107,20 @@
     $('accuracy-detail').textContent = total.attempted ? `${format(total.correct)} correct of ${format(total.attempted)} recorded` : 'Answer questions to begin';
     $('stat-due').textContent = format(total.due); $('review-count').textContent = format(total.due);
     const last = [...modules].sort((a,b) => (recent[b.id] || 0)-(recent[a.id] || 0)).filter(m => recent[m.id]);
-    $('continue-button').href = last.length ? '#study/' + last[0].id : '#library';
-    $('continue-button').innerHTML = (last.length ? 'Continue studying ' : 'Explore study library ') + icon('arrow');
-    $('continue-detail').textContent = last.length ? last[0].bn + ' · ' + shortDate(recent[last[0].id]) : 'BCS · Bank Preparation · TFP';
+    $('continue-button').href = last.length ? href(last[0]) : 'learn.html';
+    $('continue-button').innerHTML = (last.length ? 'Continue studying ' : 'Open the library ') + icon('arrow');
+    $('continue-detail').textContent = last.length ? last[0].bn + ' · ' + shortDate(recent[last[0].id]) : 'Bangla · English · Math · GK · Exam playbooks';
     $('recent-description').textContent = last.length ? 'Pick up where you left off.' : 'Choose a starting point for today.';
-    const starting = [modules[1], modules.find(m => m.id === 'word-smart-vocabulary'), modules.find(m => m.id === 'prelim-master-tracker'), modules.find(m => m.id === 'senior-officer-study')];
-    $('recent-modules').innerHTML = (last.length ? last.slice(0,4) : starting).map(card).join('');
-    $('shelf-summary').innerHTML = shelves.map(shelf => { const books = modules.filter(m => m.category === shelf.id); return `<a class="mini-shelf" href="#library/${shelf.id}"><span class="mini-label"><small>${shelf.group}</small>${shelf.name}</span><span class="mini-spines" aria-hidden="true">${books.map(m => `<i style="--tone:${look[m.id].tone};--h:${Math.round(look[m.id].height/226*100)}%"></i>`).join('')}</span><b>${books.length}</b></a>`; }).join('');
+    $('recent-modules').innerHTML = last.length ? last.slice(0,4).map(card).join('') : volumes.map(volume).join('');
+    $('recent-modules').classList.toggle('volumes',!last.length);
+    const row = (hash,group,name,spines,n) => `<a class="mini-shelf" href="${hash}"><span class="mini-label"><small>${group}</small>${name}</span><span class="mini-spines" aria-hidden="true">${spines.map(([t,h]) => `<i style="--tone:${t};--h:${h}%"></i>`).join('')}</span><b>${n}</b></a>`;
+    $('shelf-summary').innerHTML = row('learn.html','Job exams','Five-book library',volumes.map(b => [b.tone,100]),5) + shelves.filter(shelf => shelf.id !== 'course').map(shelf => { const books = modules.filter(m => m.role === shelf.id); return row('#library/'+shelf.id,shelf.group,shelf.name,books.map(m => [look[m.id].tone,Math.round(look[m.id].height/226*100)]),books.length); }).join('');
     const examDays = data.examDate ? Math.ceil((new Date(data.examDate+'T23:59:59+06:00')-Date.now())/86400000) : null;
     $('exam-chip').hidden = examDays === null || examDays < 0;
     if (examDays !== null && examDays >= 0) $('exam-chip').innerHTML = `<b>${examDays}</b> ${examDays === 1 ? 'day' : 'days'} to your exam`;
     const due = [...summaries].filter(s => s.due).sort((a,b) => b.due-a.due);
-    $('review-preview').innerHTML = due.length ? due.slice(0,3).map(s => `<a class="review-item" href="#study/${s.id}"><span>${esc(modules.find(m => m.id === s.id).bn)}</span><strong>${format(s.due)} due</strong></a>`).join('') : '<p class="review-empty">No scheduled reviews due right now. Your question and flashcard schedules will appear here as you study.</p>';
-    $('review-grid').innerHTML = due.length ? bookcase(due.map(s => modules.find(m => m.id === s.id))) : empty('A clear review queue.','No saved review schedules are due. Study a subject to build your revision routine.',true);
+    $('review-preview').innerHTML = due.length ? due.slice(0,3).map(s => `<a class="review-item" href="${href(modules.find(m => m.id === s.id))}"><span>${esc(modules.find(m => m.id === s.id).bn)}</span><strong>${format(s.due)} due</strong></a>`).join('') : '<p class="review-empty">No scheduled reviews due right now. Your question and flashcard schedules will appear here as you study.</p>';
+    $('review-grid').innerHTML = due.length ? plain(due.map(s => modules.find(m => m.id === s.id))) : empty('A clear review queue.','No saved review schedules are due. Study a subject to build your revision routine.',true);
     const now = new Date(), chart = [];
     for (let i=6;i>=0;i--) { const date = new Date(now.getTime()-i*86400000), key = day(date); chart.push({date,key,seconds:Object.values(days[key] || {}).reduce((a,b) => a+Number(b || 0),0)}); }
     const seconds = chart.reduce((a,b) => a+b.seconds,0), todayMinutes = Math.floor(chart[6].seconds/60), goal = data.goal || 30;
@@ -115,7 +130,7 @@
     $('week-time').textContent = format(seconds/60)+' min'; $('week-days').textContent = chart.filter(d => d.seconds>0).length+' active days';
     const max = Math.max(goal*60,...chart.map(d => d.seconds));
     $('activity-chart').innerHTML = chart.map(d => `<div class="chart-col" title="${d.key}: ${Math.round(d.seconds/60)} min" aria-label="${d.key}: ${Math.round(d.seconds/60)} minutes"><div class="chart-bar" style="--bar:${Math.max(0,d.seconds/max*95)}%"></div><small>${d.date.toLocaleDateString('en-GB',{weekday:'short',timeZone:'Asia/Dhaka'})}</small></div>`).join('');
-    $('progress-table').innerHTML = modules.map(m => { const s = metric(m.id); return `<tr><td><a href="#study/${m.id}">${esc(m.bn)}</a><small>${esc(m.en)} · ${esc(m.categoryName)}</small></td><td>${s.error ? 'Unavailable' : format(s.attempted)}</td><td>${accuracy(s)}</td><td>${format(s.mastered)}</td><td>${format(s.due)}</td><td>${esc(shortDate(recent[m.id]))}</td></tr>`; }).join('');
+    $('progress-table').innerHTML = modules.map(m => { const s = metric(m.id); return `<tr><td><a href="${href(m)}">${esc(m.bn)}</a><small>${esc(m.en)} · ${esc(m.categoryName)}</small></td><td>${s.error ? 'Unavailable' : format(s.attempted)}</td><td>${accuracy(s)}</td><td>${format(s.mastered)}</td><td>${format(s.due)}</td><td>${esc(shortDate(recent[m.id]))}</td></tr>`; }).join('');
   }
   async function refresh() {
     clearTimeout(refreshTimer);
@@ -140,14 +155,15 @@
     syncNavigation();
     document.querySelectorAll('[data-route]').forEach(a => a.classList.toggle('active',a.dataset.route === view || (view === 'study' && a.dataset.route === 'library')));
     const studying = target === 'study', mod = studying && modules.find(m => m.id === id);
+    if (mod && mod.role === 'hub') { location.replace(mod.path); return; }
     if (studying && !mod) { location.hash = '#library'; toast('That study tool was not found.'); return; }
     document.documentElement.classList.toggle('studying',studying);
     $('dashboard-view').hidden = studying; $('study-view').hidden = !studying;
     $('breadcrumb').textContent = studying ? mod.categoryName : {overview:'Overview',library:'Study Library',review:'Review Queue',progress:'Progress Record'}[target];
     for (const v of ['overview','library','review','progress']) $(v+'-content').hidden = v !== target;
-    const copy = {overview:['Preparation, all together.','এক জায়গায় সব বিষয়, প্রতিদিনের অগ্রগতি।'],library:['A shelf for every subject.','বই, প্রশ্নব্যাংক, আর আপনার সব প্রস্তুতির টুল।'],review:['Keep your knowledge close.','নিয়মিত রিভিশনে শেখা হোক আরও স্থায়ী।'],progress:['See how far you’ve come.','সব বিষয়ের অগ্রগতির একত্রিত রেকর্ড।']};
+    const copy = {overview:['Preparation, all together.','এক জায়গায় সব বিষয়, প্রতিদিনের অগ্রগতি।'],library:['Five books, and the tools beside them.','পাঁচ খণ্ডের পাঠাগার, আর বাড়তি প্রস্তুতির টুল।'],review:['Keep your knowledge close.','নিয়মিত রিভিশনে শেখা হোক আরও স্থায়ী।'],progress:['See how far you’ve come.','সব বিষয়ের অগ্রগতির একত্রিত রেকর্ড।']};
     if (!studying) { $('page-title').textContent=copy[target][0]; $('page-description').textContent=copy[target][1]; }
-    if (target === 'library') { category = ['bcs','bank','tfp','other'].includes(id) ? id : 'all'; renderLibrary(); }
+    if (target === 'library') { category = id === 'tfp' ? 'course' : ['books','tool','archive','course'].includes(id) ? id : 'all'; renderLibrary(); }
     document.querySelectorAll('.category-nav a').forEach(link => link.classList.toggle('active',target === 'library' && link.getAttribute('href') === '#library/'+id));
     if (studying && currentModule !== id) {
       currentModule = id; $('study-title').textContent = mod.bn; $('study-subtitle').textContent = mod.en;
@@ -193,6 +209,6 @@
   window.addEventListener('resize',syncNavigation);
   $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dhaka'});
   // Category counts come from the catalog so the navigation never drifts from it.
-  document.querySelectorAll('[data-count]').forEach(el => { const key = el.dataset.count; el.textContent = key === 'all' ? modules.length : modules.filter(m => m.category === key).length; });
+  document.querySelectorAll('[data-count]').forEach(el => { const key = el.dataset.count; el.textContent = key === 'all' ? modules.filter(m => m.role !== 'hub' && m.role !== 'course').length + volumes.length : key === 'books' ? volumes.length : modules.filter(m => m.role === key).length; });
   icons(); route();
 })();

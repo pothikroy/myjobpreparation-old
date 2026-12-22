@@ -1,0 +1,48 @@
+/* Library: marking, spaced revision, older records, converted content. */
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),vm=require('vm');
+const root=path.join(__dirname,'..'),L=require('../library/core.js'),{summarize,configs}=require('../shared-progress.js');
+const J=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
+const box={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'study-catalog.js'),'utf8'),box);const catalog=box.window.STUDY_CATALOG;
+const IX=J('content/index.json'),chapters=IX.vols.flatMap(v=>v.parts.flatMap(p=>p.ch));
+const NOW=Date.parse('2026-12-22T06:00:00Z'),DAY=864e5;
+
+test('BCS, bank and no-negative marking give the real scores',()=>{
+ const qs=Array.from({length:200},(_,i)=>({id:'q'+i,a:1,o:['a','b','c','d'],sub:i<100?'x':'y'})),p={};for(let i=0;i<150;i++)p['q'+i]=i<120?1:2;
+ const m=L.mark(qs,p,.5);assert.deepEqual([m.right,m.wrong,m.blank,m.score,m.max,m.accuracy],[120,30,50,105,200,80]);assert.equal(m.parts.x.score,100);assert.equal(m.parts.y.score,5);
+ assert.equal(L.mark(qs,p,.25).score,112.5);assert.equal(L.mark(qs,p,0).score,120)});
+test('cancelled, keyless and double-key questions are treated as a board would',()=>{
+ const o=['a','b'];const m=L.mark([{id:1,a:-1,o},{id:2,o},{id:3,a:[0,1],o},{id:4,a:0,o}],{1:0,2:0,3:1,4:1},.5);assert.deepEqual([m.total,m.cancelled,m.right,m.wrong,m.score],[2,2,1,1,.5]);assert.equal(L.mark([{id:5,a:0,o}],{5:0}).right,1,'option 0 must count as an answer')});
+test('every timed test has its full set of keyed questions and rules',()=>{
+ for(const c of chapters.filter(c=>c.tests?.length)){const d=J(`content/v${c.id}.json`);for(const t of c.tests){const q=d.q.filter(x=>x.test===t.id);assert.equal(q.length,t.n,t.id);assert.ok(t.min>0&&t.neg>=0,t.id);assert.ok(q.every(x=>x.a!=null&&(x.a===-1||[].concat(x.a).every(i=>i<x.o.length))),t.id)}}
+ const b=chapters.flatMap(c=>c.tests||[]).find(t=>t.id==='bcs1');assert.deepEqual([b.n,b.min,b.neg],[200,120,.5])});
+test('wrong answers return the next day and right ones move further away',()=>{
+ let r=L.answer(null,true,NOW);assert.deepEqual([r[0],r[1],r[2],r[3]-L.today(NOW)],[1,1,1,1]);assert.equal(L.answer(r,true,NOW)[2],1,'same day does not advance');
+ for(const gap of[3,7,16,35,70]){const t=(r[3]*DAY);r=L.answer(r,true,t);assert.equal(r[3]-L.today(t),gap)}
+ assert.ok(L.mastered(r));const w=L.answer(r,false,NOW+200*DAY);assert.equal(w[2],1);assert.equal(w[3]-w[4],1);assert.ok(L.isWrong(w));assert.ok(L.isDue(w,NOW+201*DAY)&&!L.isDue(w,NOW+200*DAY))});
+test('older record shapes are read without changing them',()=>{
+ const a=L.decodeRow({attempts:4,correctCount:3,wrongCount:1,status:'mastered',nextRevision:'2020-01-01',note:'n'});assert.deepEqual([a.a,a.c,a.known,a.note],[4,3,true,'n']);assert.ok(a.due>0);
+ assert.deepEqual((({a,c,last})=>[a,c,last])(L.decodeRow({attempts:[{correct:true},{correct:false}]})),[2,1,0]);assert.equal(L.decodeRow({correct:true}).last,1);assert.equal(L.decodeRow('wrong').last,0);assert.equal(L.decodeRow({}),null);assert.equal(L.decodeRow(null),null)});
+test('every merged tool: a saved wrong answer reaches the same question in the library',()=>{
+ const alias=J('content/bank/alias.json'),qi=J('content/qindex.json'),known=new Set(Object.values(qi).flatMap(x=>(x[0]+' '+x[1]).split(' ')));let n=0;
+ for(const m of catalog.filter(m=>m.feeds)){const refs=alias[m.id];assert.ok(refs&&Object.keys(refs).length,m.id+' has no question map');const ref=Object.keys(refs).find(k=>known.has(refs[k]));assert.ok(ref,m.id);let raw;const bad={attempts:1,correct:false,status:'wrong',lastAt:NOW};
+  if(m.id==='exam-simulator')raw={qhistory:[{key:ref,attempts:[{correct:false,ts:NOW}]}]};
+  else{const cfg=configs[m.id]||{},key=cfg.key||m.storage.keys[0];let d={};if(m.id==='english-lang-lit-study-app')d={mcqStats:{attempted:{[ref]:1},correct:{}}};else if(m.id==='english-literature-master')d={qStatus:{[ref]:'wrong'}};else if(m.id==='geography-study-app')d={mistakes:{[ref]:{type:'mcq',ts:NOW}}};else if('rows'in cfg){const p=cfg.rows?cfg.rows.split('.'):[];let o=d;for(const k of p)o=o[k]={};o[ref]=bad}else continue;raw={[key]:JSON.stringify(d)}}
+  const frozen=JSON.stringify(raw),rows=L.legacyRows(m.id,raw,configs);assert.ok(rows[ref],m.id+' row not read');const v=L.overlay({},alias,{[m.id]:rows},NOW);assert.ok(L.isWrong(v.rows[refs[ref]]),m.id+' '+ref);assert.equal(JSON.stringify(raw),frozen);n++}
+ assert.ok(n>=24,'only '+n+' tools checked')});
+test('answering in the library continues an older schedule and never copies its counts',()=>{
+ const o=L.overlay({},{t:{r:'q'}},{t:{r:{a:6,c:5,last:1,when:NOW-5*DAY,due:NOW-DAY,mk:true,note:'x',known:true}}},NOW);assert.deepEqual([o.rows.q[0],o.rows.q[6],o.notes.q],[6,1,'x']);assert.ok(L.isDue(o.rows.q,NOW));
+ const own=L.next(null,o.rows.q,true,NOW);assert.equal(own[0],1);assert.equal(own[2],5);const m=L.overlay({q:own},{t:{r:'q'}},{t:{r:{a:6,c:5,last:1,when:1,due:0,mk:true,note:'',known:true}}},NOW).rows.q;assert.deepEqual([m[0],m[1],m[3]],[7,6,own[3]]);
+ const off=[...own];off[6]=-1;assert.equal(L.overlay({q:off},{t:{r:'q'}},{t:{r:{a:1,c:1,last:1,when:1,due:0,mk:true,note:'',known:false}}},NOW).rows.q[6],-1,'a removed bookmark stays removed')});
+test('dashboard totals for the library',()=>{const d=L.today(NOW),s=summarize(catalog[0],{jp_lib_rows:JSON.stringify({a:[4,3,4,d,d-1,1,1],b:[1,0,1,d+1,d,0,-1]}),jp_lib_cards:JSON.stringify({c:[1,1,1,d-1,d-2,1,0]}),jp_lib_read:'{"x":1}'},NOW);assert.deepEqual([s.attempted,s.correct,s.mastered,s.due,s.bookmarks,s.studied],[5,3,1,2,1,1])});
+test('converted chapters agree with the index and hold no raw LaTeX',()=>{
+ const ids=new Set;for(const c of chapters){const d=J(`content/v${c.id}.json`);assert.deepEqual(d.sec.map(s=>s.id),c.sec.map(s=>s.id),c.id);for(const q of d.q){assert.ok(!ids.has(q.id),'duplicate id '+q.id);ids.add(q.id)}
+  const h=d.intro+d.sec.map(s=>s.html).join('')+d.q.map(q=>[q.s,...q.o,q.w,q.t].join(' ')).join(' '),plain=h.replace(/<(span|div) class="[mM]">[\s\S]*?<\/\1>/g,'').replace(/<code>[\s\S]*?<\/code>/g,'');assert.ok(!/\\[a-zA-Z]{2,}/.test(plain),c.id+' '+(plain.match(/.{30}\\[a-zA-Z]{2,}.{20}/)||''));
+  assert.ok(!/_kb\/|topic_priority|\.md\b/.test(h),c.id+' names an internal file');for(const m of h.matchAll(/data-q="(\w+)"/g))assert.ok(d.q.some(q=>q.id===m[1]));for(const m of h.matchAll(/src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(root,m[1])),m[1]);
+  for(const m of h.matchAll(/href="#\/([^"]+)"/g)){const[v,k,s]=m[1].split('/');const t=chapters.find(x=>x.id===v+'/'+k)||(!k&&v>0&&v<6);assert.ok(t&&(!s||t.sec.some(x=>x.id===s)),c.id+' broken link '+m[1])}}});
+test('every formula renders',()=>{const r=require('./books-math.cjs').check();assert.ok(r.n>4000);assert.deepEqual(r.bad,[])});
+test('syllabus lines and resource links point to existing lessons',()=>{
+ const has=(c,s)=>chapters.find(x=>x.id===c)?.sec.some(x=>!s||x.id===s);const S=J('library/syllabus.json');assert.equal(S.reduce((a,g)=>a+g.m,0),200);for(const g of S)for(const l of g.l){assert.ok(l.r.length,l.t);for(const[c,s]of l.r)assert.ok(has(c,s),l.t+' '+c+' '+s)}
+ const R=J('library/resources.json');for(const l of R.links){assert.match(l.u,/^https?:\/\//);for(const c of l.at||[])assert.ok(has(c),l.t+' '+c)}assert.equal(new Set(R.links.map(l=>l.u)).size,R.links.length);for(const u of Object.values(R.terms))assert.match(u,/^https:\/\//)});
+test('covers and clips on the site exist',()=>{const m=J('content/media/index.json');for(const u of Object.values(m.covers))assert.ok(fs.existsSync(path.join(root,u.split('?')[0])));for(const c of m.clips){assert.ok(fs.existsSync(path.join(root,c.src))&&fs.existsSync(path.join(root,c.poster)),c.id);assert.ok(chapters.some(x=>x.id===c.ch))}});
+test('speech text: language runs, sentences and formulas',()=>{
+ assert.deepEqual(L.runs('ভাষা Bangla ১৯৫২ সালে').map(r=>r.lang),['bn','en','bn']);const s='ড. শহীদুল্লাহ ১.৫ লেখেন। আর কী?';assert.deepEqual(L.sentences(s).map(([a,b])=>s.slice(a,b).trim()),['ড. শহীদুল্লাহ ১.৫ লেখেন।','আর কী?']);assert.match(L.sayMath('\\frac{a}{2}=x^2'),/a ভাগ 2 সমান x স্কয়ার/);assert.ok(!/\\/.test(L.sayMath('\\sqrt{x}\\le\\alpha')))});

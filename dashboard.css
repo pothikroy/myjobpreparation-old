@@ -261,3 +261,11 @@ dialog form>.button{width:100%;margin-top:16px}
 }
 @media(max-width:480px){.header-action>span:last-child{display:none}.header-action{min-width:40px;justify-content:center;padding:8px}.topbar-right{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.book:hover,.book:focus-within,.stat-card:hover,.button:hover{transform:none}}
+
+/* The five volumes, and the shelves that support them */
+.volume .book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.shelf-row.volumes{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+summary.shelf-plate{cursor:pointer;align-items:center;list-style:none;padding-bottom:16px;border-radius:10px}summary.shelf-plate::-webkit-details-marker{display:none}
+summary.shelf-plate:before{content:'';width:8px;height:8px;border:solid var(--g-gold);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}details[open]>summary.shelf-plate:before{transform:rotate(45deg)}
+.shelf-note{padding:0 4px 8px;font-size:14px;color:var(--g-muted)}
+.small-link{display:block;padding:14px 12px 6px;font-size:13px;color:var(--g-muted)}.small-link:hover{color:var(--g-ink);text-decoration:underline}
