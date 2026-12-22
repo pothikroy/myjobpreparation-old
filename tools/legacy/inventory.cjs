@@ -36,3 +36,4 @@ What moved is questions and flashcards. The merged tools' own notes and tables w
 |---|---|---|---:|---:|---:|---:|---|---|
 ${rows.join('\n')}
 `);console.log('CONTENT_INVENTORY.md',rows.length,'tools');
+console.log('content version',require('../books/rev.cjs').stamp());

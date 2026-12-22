@@ -30,13 +30,13 @@ const markQ=id=>{const on=rows()[id]?.[C.MARK]===1;S.edit('rows',r=>{const x=r[i
 const isMark=id=>rows()[id]?.[C.MARK]===1;
 
 /* ---------- content, kept in the browser cache so a weak connection does not stop reading ---------- */
-let IX=null,CH={},order=[],QI=null,media={covers:{},clips:[]},RES={links:[],terms:{}},SYL=[];const got=new Map();
+let REV='',IX=null,CH={},order=[],QI=null,media={covers:{},clips:[]},RES={links:[],terms:{}},SYL=[];const got=new Map();
 const BASE=new URL('.',document.baseURI).href;let CACHE='jp-books-0';
 function data(url,opt={}){
  if(!opt.fresh&&got.has(url))return got.get(url);
  const p=(async()=>{const full=BASE+url;let store=null;try{store=await caches.open(CACHE)}catch(_){}
   if(!opt.fresh&&store){const hit=await store.match(full);if(hit)return hit.json()}
-  try{const r=await fetch(full,{cache:opt.fresh?'no-cache':'default'});if(!r.ok)throw new Error(r.status+' '+url);const copy=r.clone();const j=await r.json();if(store)store.put(full,copy).catch(()=>{});return j}
+  try{const r=await fetch(full+(opt.fresh||!REV?'':'?v='+REV),{cache:opt.fresh?'no-cache':'default'});if(!r.ok)throw new Error(r.status+' '+url);const copy=r.clone();const j=await r.json();if(store)store.put(full,copy).catch(()=>{});return j}
   catch(e){const old=await caches.match?.(full).catch(()=>null);if(old)return old.json();throw e}})();
  got.set(url,p);p.catch(()=>got.delete(url));return p}
 const optional=(u,d)=>data(u,{fresh:true}).catch(()=>d);
@@ -168,7 +168,7 @@ document.addEventListener('change',e=>{if(e.target.id==='exam-pick'){S.pref('exa
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!e.ctrlKey){e.preventDefault();location.hash='#/search'}});
 async function start(){
  try{
-  look();IX=await data('content/index.json',{fresh:true});CACHE='jp-books-'+(IX.built||0);
+  look();IX=await data('content/index.json',{fresh:true});REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
   caches.keys?.().then(l=>l.filter(k=>/^jp-books-/.test(k)&&k!==CACHE).forEach(k=>caches.delete(k))).catch(()=>{});
   [IX.bank,media,RES,SYL]=await Promise.all([optional('content/bank/index.json',{}),optional('content/media/index.json',{covers:{},clips:[]}),optional('library/resources.json',{links:[],terms:{}}),optional('library/syllabus.json',[])]);
   for(const v of IX.vols)for(const p of v.parts)for(const c of p.ch){c.v=v.v;c.part=p.p;CH[c.id]=c;order.push(c)}

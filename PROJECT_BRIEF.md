@@ -244,7 +244,7 @@ Run in this order from the repository root (Python with PyMuPDF, Node, TeX Live 
    and lists what is missing.
 2. `node tools/legacy/build_bank.cjs`: questions and cards of the older tools, minus those already in the books.
 3. `python tools/books/media.py`: covers and finished animation clips.
-4. `node tools/legacy/inventory.cjs`: rewrites `CONTENT_INVENTORY.md`.
+4. `node tools/legacy/inventory.cjs`: rewrites `CONTENT_INVENTORY.md` and stamps the content version. Without the stamp, readers keep their saved old copy.
 5. `node --test tests/*.test.cjs`
 
 Question, section and card IDs survive edits: the converter matches new text to the previous
