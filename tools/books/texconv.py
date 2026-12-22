@@ -16,7 +16,7 @@ FIGCMD = {'clockfig': 2, 'venntwo': 6, 'vennthree': 10, 'cubegrid': 1, 'dicenet'
 # no visible output; value = signature: m = {arg}, o = [optional], k = swallow a TeX length assignment
 IGNORE = {'zebra': '', 'small': '', 'footnotesize': '', 'scriptsize': '', 'normalsize': '', 'large': '', 'Large': '', 'tiny': '',
           'huge': '', 'noindent': '', 'centering': '', 'raggedright': '', 'raggedleft': '', 'RaggedRight': '', 'raggedcolumns': '',
-          'needspace': 'm', 'Needspace': 'm', 'revend': '', 'setlength': 'mm', 'addtolength': 'mm', 'arraybackslash': '', 'nopagebreak': 'o', 'pagebreak': 'o', 'sffamily': '',
+          'needspace': 'm', 'Needspace': 'm', 'gapneed': 'm', 'gapfill': '', 'revend': '', 'setlength': 'mm', 'addtolength': 'mm', 'arraybackslash': '', 'nopagebreak': 'o', 'pagebreak': 'o', 'sffamily': '',
           'normalfont': '', 'rmfamily': '', 'addcontentsline': 'mmm', 'markboth': 'mm', 'clearpage': '', 'newpage': '',
           'begingroup': '', 'endgroup': '', 'hfill': '', 'allowbreak': '', 'newcounter': 'm', 'setcounter': 'mm',
           'addtocounter': 'mm', 'stepcounter': 'm', 'phantom': 'm', 'vspace': 'm', 'tablestart': '', 'tableend': '', 'JPshowansfalse': '',
@@ -495,6 +495,7 @@ class Converter:
             if TABLES[env]: _, i = self.arg(s, i)
             pos, i = self.opt(s, i) if pos is None else (pos, i)
             spec, i = self.arg(s, i); body, e = self.envbody(s, i, env); b.block(self.table(spec, body)); return e
+        if env == 'figure': _, i = self.opt(s, i); env = 'center'; body, e = self.envbody(s, i, 'figure'); b.block('<div class="ctr">' + self.conv(body) + '</div>'); return e
         body, e = self.envbody(s, i, env)
         if env in BOXES:
             o, k = self.opt(body, 0); self.count(env)
