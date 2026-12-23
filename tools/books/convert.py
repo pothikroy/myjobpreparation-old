@@ -100,6 +100,16 @@ def keep_ids(new, old, key, prefix=''):
     return moved, [o['id'] for o in free]
 
 
+# reworded so much that the text match fails, but still the same question: old id -> new id
+MOVED = {'828bf2cc2': '455d5243f'}          # vol 3 ch 12, 44th BCS, daughter-in-law
+
+
+def reordered(q, old):
+    """an option that was printed before now stands in another place (saved tests remember the place, not the words)"""
+    a, b = [norm(x) or x for x in old['o']], [norm(x) or x for x in q['o']]
+    return any(x in b and b.index(x) != i for i, x in enumerate(a) if a.count(x) == 1)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--books', default='D:/Book Generation/books'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--no-figures', action='store_true'); ap.add_argument('--out', default=OUT); ap.add_argument('--vols', default='12345', help='volumes to convert, e.g. 12; the others keep their present content')
     a = ap.parse_args(); t0 = time.time(); out = a.out; snap = snapshot(a.books); errors = []; warns = []; figs = {}; chapters = []; total = collections.Counter(); gone = []; allids = set(); kept = {}
@@ -158,7 +168,11 @@ def build(c, v, f, cid, part, pt, outdir, gone, allids):
         secs.append(x)
     keep_ids(secs, old.get('sec', []), lambda s: norm(s['t']))
     qs = c.questions; qk = lambda q: norm(q['s']) + '|' + '|'.join(sorted(norm(x) or x for x in q['o']))
-    _, g = keep_ids(qs, [q for q in old.get('q', [])], qk); gone += g
+    own = [q['id'] for q in qs]; before = {q['id']: q for q in old.get('q', [])}
+    _, g = keep_ids(qs, list(before.values()), qk); gone += g
+    for q, h in zip(qs, own):          # options in a new order: a new id, and the old one points to it
+        if q['id'] in before and reordered(q, before[q['id']]):
+            o = q['id']; q['id'] = h if h not in before else o + '-r'; MOVED[o] = q['id']; gone.append(o)
     for q in qs:                       # the same question printed in two chapters gets two ids
         b = q['id']; n = 2
         while q['id'] in allids: q['id'] = f'{b}-{f[:2]}{n}'; n += 1
@@ -243,7 +257,7 @@ def write(chapters, out, figs, errors, gone):
             search += [[c['id'], s['id'], plain(s['t']), readable(plain(re.sub(r'<h5>.*?</h5>', ' ', s['html'])))] for s in c['sec']]
         dump(f'{out}/search/v{v}.json', search); vols.append({'v': v, 't': t, 'en': en, 'c': col, 'parts': parts})
     # ids that left the site: '' when the question was dropped, or the id that now stands for it (build_bank.cjs adds those)
-    live = {q['id'] for c, _ in chapters for q in c['q']}; moved = {**jload(f'{out}/index.json', {}).get('moved', {}), **{i: '' for i in gone}}
+    live = {q['id'] for c, _ in chapters for q in c['q']}; moved = {**jload(f'{out}/index.json', {}).get('moved', {}), **{i: '' for i in gone}, **MOVED}
     dump(f'{out}/index.json', {'built': time.strftime('%Y-%m-%d'), 'vols': vols, 'stale': [e.split(' ')[0] for e in errors], 'moved': {i: t for i, t in moved.items() if i not in live}})
     keep = {f'{c["id"].split("/")[1]}' for c, _ in chapters}
     for f in glob.glob(f'{out}/v[1-5]/*.json'):
