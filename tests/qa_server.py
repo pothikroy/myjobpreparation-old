@@ -27,8 +27,8 @@ class Handler(SimpleHTTPRequestHandler):
             file = ROOT / (route.lstrip('/') or 'index.html')
             if file.is_file() and file.resolve().is_relative_to(ROOT):
                 html = file.read_text(encoding='utf-8-sig')
-                html = re.sub(r'<script src="https://www.gstatic.com/firebasejs/[^\"]+"></script>', '', html)
-                html = html.replace('<head>', '<head><script src="/tests/qa-firebase.js"></script>')
+                html = re.sub(r'<script src="https://www.gstatic.com/firebasejs/[^\"]+"(?: defer)?></script>', '', html)
+                html = html.replace('<head>', '<head><script src="/tests/qa-firebase.js?v=qa"></script>')
                 def fresh_asset(match):
                     asset = file.parent / match.group(2).split('?')[0]
                     stamp = asset.stat().st_mtime_ns if asset.is_file() else 0

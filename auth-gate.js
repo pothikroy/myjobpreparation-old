@@ -39,21 +39,6 @@
   function buildOverlay(){
     var css = document.createElement('style');
     css.textContent = [
-      '#ag-overlay{position:fixed;inset:0;z-index:99999;background:#101820;',
-      'display:flex;align-items:center;justify-content:center;font-family:',
-      "'Noto Sans Bengali','Nirmala UI','Segoe UI',system-ui,sans-serif;color:#eee;}",
-      '#ag-box{background:#182430;border:1px solid #2c3b48;border-radius:14px;',
-      'padding:36px 32px;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);}',
-      '#ag-box h2{margin:0 0 8px;font-size:19px;}',
-      '#ag-box p{color:#9fb0bd;font-size:14px;line-height:1.6;margin:0 0 20px;}',
-      '#ag-box button{cursor:pointer;border:none;border-radius:9px;padding:12px 18px;',
-      'font-size:14.5px;font-weight:700;width:100%;font-family:inherit;}',
-      '.ag-primary{background:#a9702f;color:#fff;}',
-      '.ag-ghost{background:transparent;color:#9fb0bd;border:1px solid #2c3b48 !important;margin-top:10px;}',
-      '.ag-spin{width:26px;height:26px;border:3px solid #2c3b48;border-top-color:#a9702f;',
-      'border-radius:50%;margin:0 auto 16px;animation:agspin 1s linear infinite;}',
-      '@keyframes agspin{to{transform:rotate(360deg);}}',
-
       /* ---- edge tab + sidebar (replaces the old floating badge) ---- */
       '#ag-tab{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:99997;',
       'background:#182430;color:#cfe0ea;border:1px solid #2c3b48;border-right:none;',
@@ -95,59 +80,82 @@
       'font-weight:700;color:#fff;cursor:pointer;}'
     ].join('');
     css.textContent += [
-      '#ag-overlay{background:#f3f6f8;color:#192f3b;font-family:Inter,"Noto Sans Bengali","Nirmala UI",sans-serif;}',
-      '#ag-box{background:#fff;border-color:#dbe4e9;border-radius:18px;padding:38px 32px;max-width:430px;box-shadow:0 20px 70px #16314212;}',
-      '#ag-box h2{font-size:24px;line-height:1.6;font-weight:650;}#ag-box p{color:#526875;font-size:16px;line-height:1.9;}',
-      '#ag-box button{min-height:48px;font-size:15px;font-weight:600;}.ag-primary{background:#17665d;color:white;}',
-      '.ag-ghost{color:#526875;background:#f3f6f8;border-color:#dbe4e9!important;}.ag-spin{border-color:#dbe4e9;border-top-color:#17665d;}',
       '#ag-sidebar{width:360px;max-width:100vw;background:var(--ui-surface,#fff);color:var(--ui-text,#192f3b);border-color:var(--ui-border,#dbe4e9);box-shadow:-10px 0 60px #132b4026;font-family:Inter,"Noto Sans Bengali","Nirmala UI",sans-serif;}',
       '#ag-sb-head{padding:22px;border-color:var(--ui-border,#dbe4e9);}#ag-sb-head b{font-size:18px;}#ag-sb-close{min-height:42px;min-width:42px;color:var(--ui-muted,#526875);}',
       '#ag-sb-head{flex-shrink:0;}#ag-sb-body{padding:22px;min-height:0;}.ag-acct{padding:16px;background:var(--ui-surface-2,#eef3f6);margin-bottom:18px;}.ag-acct .em{font-size:14px;line-height:1.6;}.ag-acct .role{font-size:12px;color:var(--ui-accent,#17665d);}.ag-acct svg{color:var(--ui-accent,#17665d);}',
       '.sync-status{font-size:13px;line-height:1.8;color:var(--ui-muted,#526875);margin:0 0 18px;}#ag-home-btn{min-height:46px;font-size:14px;color:var(--ui-accent,#17665d);background:var(--ui-accent-soft,#e5f2ed);border-color:var(--ui-border,#dbe4e9);}',
       '#ag-signout-btn{min-height:46px;font-size:14px;color:#a03535;background:#faeaea;border-color:#edcaca;}#ag-admin-section{border-color:var(--ui-border,#dbe4e9);}#ag-admin-section h4{font-size:15px;color:var(--ui-text,#192f3b);}',
       '.ag-req-row{font-size:14px;border-color:var(--ui-border,#dbe4e9);}.ag-req-row .tm,.ag-req-row .st{font-size:12px;color:var(--ui-muted,#526875);}.ag-req-actions button{min-height:42px;font-size:13px;}',
-      '#ag-overlay :focus-visible,#ag-sidebar :focus-visible{outline:3px solid #315f92;outline-offset:3px;}'
+      '#ag-sidebar :focus-visible{outline:3px solid #315f92;outline-offset:3px;}'
     ].join('');
     document.head.appendChild(css);
     var ov = document.getElementById('ag-overlay');
     if(!ov){ ov = document.createElement('div'); ov.id='ag-overlay'; document.body.insertBefore(ov, document.body.firstChild); }
+    // The two main pages carry the front door in their own HTML, so it shows before any script; other pages get it here.
+    if(!document.querySelector('link[href*="gate.css"]')){
+      var link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = new URL('gate.css?v=1', HOME_URL || location.href).href;
+      document.head.appendChild(link);
+      ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0a1519';
+      link.onload = link.onerror = function(){ ov.style.background = ''; };
+    }
+    if(!ov.querySelector('.gate-door')) ov.innerHTML = '<span class="gate-door l"></span><span class="gate-door r"></span><div id="ag-box"></div>';
+    ov.className = 'gate';
     return ov;
   }
 
-  function render(overlay, html){ overlay.innerHTML = '<div id="ag-box">'+html+'</div>'; }
+  var LOCK = '<svg class="gate-lock" viewBox="0 0 62 78" aria-hidden="true"><path d="M17 38V22a14 14 0 0 1 28 0v16" fill="none" stroke="#c9ced0" stroke-width="7"/><rect x="6" y="34" width="50" height="40" rx="8" fill="#d6ac52"/><rect x="6" y="34" width="50" height="40" rx="8" fill="none" stroke="#8d6b2c" stroke-width="2"/><path d="M31 47a5 5 0 0 1 3 9l2 9H26l2-9a5 5 0 0 1 3-9z" fill="#3b2a0e"/></svg>';
+  var GOOGLE = '<svg class="gate-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600l8-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
+
+  // Every state of the front door is drawn in the middle box; the bookcase doors stay as they are.
+  function render(overlay, html){
+    overlay.removeAttribute('data-state');
+    overlay.style.display = 'flex';
+    overlay.querySelector('#ag-box').innerHTML = html;
+  }
+  function card(overlay, html){ render(overlay, '<div class="gate-card">'+LOCK+'<small>পথিক পাঠাগার · সদস্য কার্ড</small>'+html+'</div>'); }
 
   function showLoading(overlay, msg){
-    render(overlay, '<div class="ag-spin"></div><p>'+(msg||'লোড হচ্ছে...')+'</p>');
+    var line = overlay.querySelector('.gate-load p');
+    if(line){ if(msg) line.textContent = msg; return; }
+    render(overlay, '<div class="gate-load" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>'+(msg||'পাঠাগারের দরজা খোলা হচ্ছে…')+'</p></div>');
+  }
+
+  function openDoors(overlay){
+    overlay.setAttribute('data-state','open');
+    setTimeout(function(){ if(overlay.getAttribute('data-state') === 'open') overlay.style.display = 'none'; },
+      matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 640);
   }
 
   function showLogin(overlay, auth, provider){
-    render(overlay,
-      '<h2>সাইন ইন করুন</h2>'+
-      '<p>এগিয়ে যেতে আপনার Google অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</p>'+
-      '<button class="ag-primary" id="ag-signin">Sign in with Google</button>');
+    card(overlay,
+      '<h2>নাম লিখিয়ে ভেতরে আসুন</h2>'+
+      '<p>আপনার বই, নোট ও অগ্রগতি এই কার্ডেই জমা থাকে।</p>'+
+      '<div class="gate-row" aria-hidden="true">নাম <span><svg viewBox="0 0 150 30"><path pathLength="1" d="M4 21c6-14 12-15 11-8s-8 11-6 11 7-9 12-9-3 10 2 9 6-10 10-10-4 11 1 10 7-14 11-19-8 20-3 19 8-9 12-9-5 10 0 9 9-10 14-9-4 10 1 9c9-2 20-12 40-13"/></svg></span></div>'+
+      '<button class="ag-primary" id="ag-signin">'+GOOGLE+'Google দিয়ে সাইন ইন</button>');
     document.getElementById('ag-signin').onclick = function(){
       auth.signInWithPopup(provider).catch(function(e){ alert('Sign-in failed: '+e.message); });
     };
   }
 
   function showPending(overlay, auth){
-    render(overlay,
-      '<h2>অনুমোদনের অপেক্ষায়</h2>'+
+    card(overlay,
+      '<h2>কার্ড তৈরি হচ্ছে</h2><span class="gate-stamp wait">অনুমোদনের অপেক্ষায়</span>'+
       '<p>আপনার অ্যাক্সেস রিকোয়েস্ট পাঠানো হয়েছে। সাইট মালিকের অনুমোদনের পর আপনি প্রবেশ করতে পারবেন।</p>'+
       '<button class="ag-ghost" id="ag-signout">Sign out</button>');
     document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
   }
 
   function showDenied(overlay, auth){
-    render(overlay,
-      '<h2>অ্যাক্সেস প্রত্যাখ্যাত</h2>'+
+    card(overlay,
+      '<h2>প্রবেশ করা গেল না</h2><span class="gate-stamp no">অনুমোদিত নয়</span>'+
       '<p>আপনার অ্যাক্সেস রিকোয়েস্টটি অনুমোদিত হয়নি।</p>'+
       '<button class="ag-ghost" id="ag-signout">Sign out</button>');
     document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
   }
 
   // ---------- sidebar: account + admin, tucked behind a small edge tab ----------
-  function buildSidebar(user, role, auth, db, page){
+  function buildSidebar(user, role, auth, db, page, confirmed){
     var oldTab = document.getElementById('ag-tab'); if(oldTab) oldTab.remove();
     var oldSb = document.getElementById('ag-sidebar'); if(oldSb) oldSb.remove();
 
@@ -203,11 +211,11 @@
       if(e.shiftKey && document.activeElement === items[0]){e.preventDefault();items[items.length-1].focus();}
       else if(!e.shiftKey && document.activeElement === items[items.length-1]){e.preventDefault();items[0].focus();}
     });
-    document.getElementById('ag-signout-btn').onclick = async function(){ await StudyStore.flush(); await auth.signOut(); location.reload(); };
+    document.getElementById('ag-signout-btn').onclick = async function(){ await StudyStore.flush(); localStorage.removeItem('ag_owner'); await auth.signOut(); location.reload(); };
 
     var tabWasDragged = makeTabDraggable(tab);
 
-    if(page.admin && role==='owner') renderAdminList(db);
+    if(page.admin && role==='owner') Promise.resolve(confirmed).then(function(){ renderAdminList(db); });
   }
 
   // ---------- drag the edge tab up/down, remember position per device ----------
@@ -369,7 +377,7 @@
     showLoading(overlay);
 
     if(typeof firebase === 'undefined' || typeof FIREBASE_CONFIG === 'undefined'){
-      render(overlay, '<h2>Setup incomplete</h2><p>firebase-config.js has not been filled in yet.</p>');
+      card(overlay, '<h2>Setup incomplete</h2><p>firebase-config.js has not been filled in yet.</p>');
       return;
     }
 
@@ -379,29 +387,38 @@
     var provider = new firebase.auth.GoogleAuthProvider();
 
     var grantedUid = null;
-    async function grant(user, role){
+    async function grant(user, role, confirmed){
       if(grantedUid === user.uid) return;
       if(grantedUid){ location.reload(); return; }
       grantedUid = user.uid;
       showLoading(overlay, 'আপনার অগ্রগতি লোড হচ্ছে…');
       try{
-        await StudyStore.connect(db, user.uid, page);
+        await StudyStore.connect(db, user.uid, page, confirmed);
         await StudyStore.activate();
-        buildSidebar(user, role, auth, db, page);
+        buildSidebar(user, role, auth, db, page, confirmed);
         watchSharedSync();
         if(role === 'guest') setupTimeTracking(db, user.uid);
-        overlay.style.display = 'none';
+        openDoors(overlay);
         if(typeof window.AG_ON_GRANT === 'function') window.AG_ON_GRANT(db, user.uid);
         window.dispatchEvent(new CustomEvent('study-ready', {detail:{uid:user.uid}}));
       }catch(e){
-        render(overlay, '<h2>Progress could not load</h2><p id="ag-load-error"></p><button class="ag-primary" id="ag-retry">Retry</button>');
+        card(overlay, '<h2>Progress could not load</h2><p id="ag-load-error"></p><button class="ag-primary" id="ag-retry">Retry</button>');
         document.getElementById('ag-load-error').textContent = e.message;
         document.getElementById('ag-retry').onclick = function(){ location.reload(); };
       }
     }
 
+    // The owner's own device: Google still checks the sign-in on every visit, but the dashboard and the
+    // library open from this device while it does. If the check fails, the door closes again.
+    // Guests always wait for it, because their approval can be withdrawn.
+    var known = page.fast ? localStorage.getItem('ag_owner') : null, letIn = null;
+    if(known) grant({uid:known, email:OWNER_EMAIL}, 'owner', new Promise(function(done){ letIn = done; }));
+
     auth.onAuthStateChanged(function(user){
-      overlay.style.display = 'flex';
+      if(known){
+        if(user && user.uid === known && user.email === OWNER_EMAIL){ letIn(); return; }
+        localStorage.removeItem('ag_owner'); location.reload(); return;
+      }
 
       if(!user){
         showLogin(overlay, auth, provider);
@@ -409,6 +426,7 @@
       }
 
       if(user.email === OWNER_EMAIL){
+        localStorage.setItem('ag_owner', user.uid);
         grant(user, 'owner');
         return;
       }

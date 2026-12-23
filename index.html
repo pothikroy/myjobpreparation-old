@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1a1f">
 <meta name="description" content="One library for job exam and academic preparation, with combined progress and revision.">
+<link rel="stylesheet" href="gate.css?v=1"><link rel="preload" as="image" href="assets/bookcase.svg">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <title>পথিক — Unified Study Dashboard</title>
 <link rel="stylesheet" href="dashboard.css?v=22">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=14"></script><script>window.AG_PAGE={id:'index',title:'Unified Study Dashboard',admin:true};</script>
-<script src="study-catalog.js?v=21"></script><script src="shared-progress.js?v=20"></script><script src="cloud-records.js?v=16"></script><script src="progress-store.js?v=18"></script><script src="auth-gate.js?v=15"></script><script src="dashboard.js?v=20" defer></script><script src="signature.js?v=1" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+<script src="firebase-config.js?v=14" defer></script><script>window.AG_PAGE={fast:true,id:'index',title:'Unified Study Dashboard',admin:true};</script>
+<script src="study-catalog.js?v=21" defer></script><script src="shared-progress.js?v=20" defer></script><script src="cloud-records.js?v=16" defer></script><script src="progress-merge.js?v=1" defer></script><script src="progress-store.js?v=19" defer></script><script src="auth-gate.js?v=16" defer></script><script src="dashboard.js?v=20" defer></script><script src="signature.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;650;700&family=Noto+Sans+Bengali:wght@400;500;600;650;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;650;700&family=Noto+Sans+Bengali:wght@400;500;600;650;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="study-ui.css?v=14">
 <script src="study-ui.js?v=14" defer></script>
 </head>
 <body>
-<div id="ag-overlay"></div><a class="skip" href="#main">Skip to content</a>
+<div id="ag-overlay" class="gate"><span class="gate-door l"></span><span class="gate-door r"></span><div id="ag-box"><div class="gate-load" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>পাঠাগারের দরজা খোলা হচ্ছে…</p></div></div></div><a class="skip" href="#main">Skip to content</a>
 <div class="ambient" aria-hidden="true"></div>
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
 <div class="sidebar-header">
@@ -65,4 +67,5 @@
 </section><section id="study-view" hidden><div class="study-toolbar"><a href="#library" class="text-link"><span data-icon="back"></span>Library</a><div><b id="study-title"></b><small id="study-subtitle"></small></div><a id="standalone-link" class="text-link" target="_blank" rel="noopener">Open in new tab <span data-icon="external"></span></a></div><div id="study-frame-host"></div></section></main></div>
 <dialog id="settings-dialog"><form id="settings-form"><div class="dialog-heading"><h2>Make space for study.</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close settings"><span data-icon="close"></span></button></div><p>Set a daily focus goal and your own exam date.</p><label>Daily study goal (minutes)<input type="number" id="goal-input" min="5" max="720" required></label><label>Exam date (optional)<input type="date" id="exam-input"></label><small>The countdown uses your date. No official exam date is assumed.</small><p id="exam-countdown"></p><button class="button" type="submit">Save study settings</button></form></dialog>
 <dialog id="restore-dialog"><div class="dialog-heading"><h2>Restore your progress</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cancel restore"><span data-icon="close"></span></button></div><p id="restore-description"></p><p>The included modules will be replaced by this backup. A backup of your current records will download first.</p><div class="button-row"><button class="button" id="confirm-restore">Back up & restore</button><button class="button secondary" data-close-dialog>Cancel</button></div></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>

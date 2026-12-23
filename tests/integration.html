@@ -8,7 +8,7 @@
   return new Promise((resolve,reject)=>{
    let done=false;const complete=()=>{if(done)return;done=true;clearTimeout(timer);resolve(frame.contentWindow);};
    const timer=setTimeout(()=>reject(new Error('Page did not initialize')),16000);
-   frame.onload=()=>{frame.contentWindow.addEventListener('study-ready',()=>setTimeout(complete,300),{once:true});if(frame.contentWindow.StudyStore?.status().uid && frame.contentDocument.getElementById('ag-overlay')?.style.display==='none')setTimeout(complete,300);};
+   frame.onload=()=>{frame.contentWindow.addEventListener('study-ready',()=>setTimeout(complete,300),{once:true});if(frame.contentWindow.StudyStore?.status().uid && frame.contentDocument.getElementById('ag-overlay')?.dataset.state==='open')setTimeout(complete,300);};
    frame.src=url;
   });
  }

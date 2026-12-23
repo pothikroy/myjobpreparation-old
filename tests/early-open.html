@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Early opening checks</title><h1>Early opening checks</h1><p id="s">Running</p><pre id="o"></pre><iframe id="f" style="width:390px;height:740px"></iframe>
+<script>
+/* Runs on tests/qa_server.py only: opening from this device while the cloud is slow, and joining the two copies afterwards. */
+const F=document.getElementById('f'),W=t=>new Promise(r=>setTimeout(r,t)),U='early-'+Date.now(),K='/users/'+U+'/progress/books-hub',P='study:'+U+':';let ok=0,bad=0;
+const say=(n,v,x='')=>{v?ok++:bad++;document.getElementById('o').textContent+=n+': '+(v?'PASS':'FAIL '+JSON.stringify(x))+'\n'};
+const cloud=()=>JSON.parse(localStorage.__qaCloud||'{}');
+async function open(page='learn.html',q=''){const t=performance.now();F.src='../'+page+'?qa-user='+U+q+'&n='+Math.random();await new Promise(r=>{F.onload=r});let n=0;while(n++<400){if(F.contentWindow.StudyStore?.status().uid&&F.contentDocument.querySelector('#ag-overlay')?.dataset.state==='open')return Math.round(performance.now()-t);if(F.contentDocument.querySelector('#ag-signin,.gate-stamp'))return -1;await W(25)}return 99999}
+const until=async f=>{for(let i=0;i<200;i++){if(f())return true;await W(50)}return false};
+(async()=>{try{
+ localStorage.removeItem('ag_owner');localStorage.removeItem('__qaDelay');
+ await open();F.contentWindow.Lib.answer('q-first',true);await F.contentWindow.StudyStore.flush();
+ say('First answer reached the cloud',JSON.parse(cloud()[K].data.jp_lib_rows)['q-first']);
+ const c=cloud(),r=JSON.parse(c[K].data.jp_lib_rows);r['q-phone']=[1,1,1,20812,20811,1,0];c[K].data.jp_lib_rows=JSON.stringify(r);c[K].__time=Date.now()+1;localStorage.__qaCloud=JSON.stringify(c);
+ localStorage.__qaDelay='2000';
+ const t=await open();say('Opens while the cloud is still silent ('+t+' ms)',t<1800,t);
+ say('Nothing was read from the cloud yet',!F.contentWindow.Lib.rows()['q-phone']);
+ F.contentWindow.Lib.answer('q-here',false);
+ say('Answer from the other device arrives',await until(()=>F.contentWindow.Lib.rows()['q-phone']));
+ say('Answer given meanwhile is kept',!!F.contentWindow.Lib.rows()['q-here']&&!!F.contentWindow.Lib.rows()['q-first']);
+ localStorage.removeItem('__qaDelay');await until(()=>JSON.parse(cloud()[K].data.jp_lib_rows)['q-here']);await F.contentWindow.StudyStore.flush();
+ const z=JSON.parse(cloud()[K].data.jp_lib_rows);say('Cloud holds all three',z['q-first']&&z['q-phone']&&z['q-here'],Object.keys(z));
+ localStorage.__qaDelay='2000';const d=await open('index.html');say('Dashboard opens early ('+d+' ms)',d<1800,d);
+ const old=await open('bcs/books/Computer_ICT_Study_System.html');say('An older app still waits for the cloud ('+old+' ms)',old>=3900,old);
+ localStorage.removeItem('__qaDelay');
+ sessionStorage.setItem('__qaSignedOut_'+U,'true');await open();await until(()=>F.contentDocument?.querySelector('#ag-signin'));
+ say('A signed-out owner meets the sign-in card again',!!F.contentDocument.querySelector('#ag-signin')&&!localStorage.ag_owner);sessionStorage.removeItem('__qaSignedOut_'+U);
+ localStorage.setItem('ag_owner',U);await open('learn.html','&qa-role=guest');await until(()=>F.contentDocument?.querySelector('.gate-stamp'));
+ say('Someone else on this device is stopped',!!F.contentDocument.querySelector('.gate-stamp')&&!localStorage.ag_owner);
+ localStorage.setItem('__qaOffline','1');localStorage.setItem('ag_owner',U);const off=await open();say('Opens without a connection',off<3000&&!!F.contentWindow.Lib.rows()['q-here'],off);localStorage.removeItem('__qaOffline');
+ }catch(e){bad++;document.getElementById('o').textContent+=e.stack}finally{for(const k of['__qaDelay','__qaOffline','ag_owner'])localStorage.removeItem(k);document.getElementById('s').textContent=`Complete: ${ok} passed, ${bad} failed`}})();
+</script>

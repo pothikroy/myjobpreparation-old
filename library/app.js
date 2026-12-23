@@ -39,8 +39,35 @@ function data(url,opt={}){
   if(!opt.fresh&&store){const hit=await store.match(full);if(hit)return hit.json()}
   try{const r=await fetch(full+(opt.fresh||!REV?'':'?v='+REV),{cache:opt.fresh?'no-cache':'default'});if(!r.ok)throw new Error(r.status+' '+url);const copy=r.clone();const j=await r.json();if(store)store.put(full,copy).catch(()=>{});return j}
   catch(e){const old=await caches.match?.(full).catch(()=>null);if(old)return old.json();throw e}})();
- got.set(url,p);p.catch(()=>got.delete(url));return p}
-const optional=(u,d)=>data(u,{fresh:true}).catch(()=>d);
+ got.set(url,p);busy++;p.catch(()=>got.delete(url)).finally(()=>{busy--});return p}
+/* The five small files that describe the shelf come from the kept copy when there is one; a newer set is fetched quietly for the next opening. */
+const META=['content/index.json','content/bank/index.json','content/media/index.json','library/resources.json','library/syllabus.json'],KEEP='jp-lib-meta';
+const net=async u=>{const r=await fetch(BASE+u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status+' '+u);return r.text()};
+async function newer(old){
+ const t=await Promise.all(META.map(net));if(old&&t.every((x,i)=>x===old[i]))return;
+ const c=await caches.open(KEEP);await c.put(BASE+'meta',new Response(JSON.stringify(t)));
+ if(old&&t[0]!==old[0])toast('বইয়ের নতুন সংস্করণ এসেছে; পরের বার খুললেই দেখা যাবে।')}
+async function meta(){
+ let old=null;try{old=await(await(await caches.open(KEEP)).match(BASE+'meta'))?.json()}catch(_){}
+ if(old?.length===META.length){setTimeout(()=>newer(old).catch(()=>{}),4000);return old.map(x=>JSON.parse(x))}
+ const none=[null,'{}','{"covers":{},"clips":[]}','{"links":[],"terms":{}}','[]'];
+ const t=await Promise.all(META.map((u,i)=>net(u).catch(e=>{if(none[i]===null)throw e;return none[i]})));
+ try{(await caches.open(KEEP)).put(BASE+'meta',new Response(JSON.stringify(t))).catch(()=>{})}catch(_){}
+ return t.map(x=>JSON.parse(x))}
+/* Chapters are small (about 20 KB each), so they are fetched before they are asked for: first the likely ones, then the rest one by one. */
+const thrifty=()=>{const n=navigator.connection;return!!n&&(n.saveData||/2g/.test(n.effectiveType||''))};
+async function ahead(){
+ const last=S.get('prefs').last?.c,i=order.indexOf(CH[last]),first=[last,order[i+1]?.id].filter(x=>CH[x]);
+ for(const id of first)await chapter(id).catch(()=>{});
+ if(thrifty())return;
+ for(const c of [...order.slice(Math.max(0,i)),...order.slice(0,Math.max(0,i))]){while(document.hidden||busy)await new Promise(r=>setTimeout(r,1500));if(!await kept(`content/v${c.id}.json`)){await store(`content/v${c.id}.json`).catch(()=>{});await new Promise(r=>setTimeout(r,250))}}}
+const kept=async u=>{try{return!!await(await caches.open(CACHE)).match(BASE+u)}catch(_){return true}};
+const store=async u=>{const r=await fetch(BASE+u+'?v='+REV);if(r.ok)await(await caches.open(CACHE)).put(BASE+u,r)};
+let busy=0;
+/* a finger or mouse on a chapter link is reason enough to start fetching it */
+const near=e=>{const m=e.target.closest?.('a[href^="#/"]')?.getAttribute('href').match(/^#\/([1-5]\/[\w-]+)/);if(m&&CH[m[1]])chapter(m[1]).catch(()=>{})};
+document.addEventListener('pointerdown',near,{passive:true});document.addEventListener('pointerover',near,{passive:true});
+const opening=t=>`<div class="opening" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>${esc(t)}</p></div>`;
 const chapter=id=>data(`content/v${id}.json`);
 const bank=id=>IX.bank[id]?data(`content/bank/${id}.json`).catch(()=>[]):Promise.resolve([]);
 const cards=async id=>{const c=CH[id];const[a,b]=await Promise.all([c.nc?data(`content/v${id}.cards.json`).catch(()=>[]):[],IX.bank[id]?.c?data(`content/bank/${id}.cards.json`).catch(()=>[]):[]]);return[...a,...b]};
@@ -51,7 +78,7 @@ async function questions(ids){const qi=await qindex(),want=new Set(ids),chs=new 
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
 function tex(root){if(!window.katex)return;for(const e of root.querySelectorAll('.m:not([data-tex]),.M:not([data-tex])')){const x=e.textContent;e.dataset.tex=x;try{katex.render(x,e,{throwOnError:false,strict:false,displayMode:e.classList.contains('M')})}catch(_){e.textContent=x}}fitSoon()}
 // A long inline formula cannot wrap: on a narrow screen it scrolls by itself, so the page never does.
-let fitT=0;function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(()=>{const w=document.documentElement.clientWidth,a=[...document.querySelectorAll('.m')];a.forEach(e=>e.classList.remove('wide'));const b=a.filter(e=>[...e.querySelectorAll('.base')].some(x=>{const r=x.getBoundingClientRect();return r.width&&r.width>(e.closest('p,li,div,td,th,button,label')?.clientWidth||w)+1}));b.forEach(e=>e.classList.add('wide'))})}
+let fitT=0;function fitSoon(){cancelAnimationFrame(fitT);fitT=requestAnimationFrame(()=>{const w=document.documentElement.clientWidth,H=innerHeight,near=[...document.querySelectorAll('#reader .sec')].filter(x=>{const r=x.getBoundingClientRect();return r.bottom>-H&&r.top<2*H}),a=(document.querySelector('#reader')?near:[document]).flatMap(x=>[...x.querySelectorAll('.m')]);a.forEach(e=>e.classList.remove('wide'));const b=a.filter(e=>[...e.querySelectorAll('.base')].some(x=>{const r=x.getBoundingClientRect();return r.width&&r.width>(e.closest('p,li,div,td,th,button,label')?.clientWidth||w)+1}));b.forEach(e=>e.classList.add('wide'))})}
 document.fonts?.addEventListener('loadingdone',fitSoon);addEventListener('resize',fitSoon);document.addEventListener('toggle',fitSoon,true);
 const bar=(v,t,l)=>`<span class="bar" role="img" aria-label="${esc(l||'')} ${bn(Math.round(t?v/t*100:0))}%"><i style="width:${t?Math.min(100,v/t*100):0}%"></i></span>`;
 const secKey=(c,s)=>c+'#'+s;
@@ -170,15 +197,21 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data
  const a=t.dataset.act;if(a==='look'){lookPanel();$('#look').showModal()}else if(a==='close')t.closest('dialog').close();else if(a==='account')window.AG_OPEN_ACCOUNT?.();else if(a==='save-vol')saveVolume(t.dataset.v,t);else Quiz.act(a,t)||Reader.act(a,t)});
 document.addEventListener('change',e=>{if(e.target.id==='exam-pick'){S.pref('exam',e.target.value);const y=scrollY;route().then(()=>scrollTo(0,y))}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!e.ctrlKey){e.preventDefault();location.hash='#/search'}});
+const shelf=meta();shelf.catch(()=>{});                       // starts while the sign-in is still being checked
 async function start(){
  try{
-  look();IX=await data('content/index.json',{fresh:true});REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
+  look();let b;[IX,b,media,RES,SYL]=await shelf;IX.bank=b;REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
   caches.keys?.().then(l=>l.filter(k=>/^jp-books-/.test(k)&&k!==CACHE).forEach(k=>caches.delete(k))).catch(()=>{});
-  [IX.bank,media,RES,SYL]=await Promise.all([optional('content/bank/index.json',{}),optional('content/media/index.json',{covers:{},clips:[]}),optional('library/resources.json',{links:[],terms:{}}),optional('library/syllabus.json',[])]);
   for(const v of IX.vols)for(const p of v.parts)for(const c of p.ch){c.v=v.v;c.part=p.p;CH[c.id]=c;order.push(c)}
-  await loadLegacy();
+  // older apps' records join as soon as they are read; a slow line does not hold the shelf back
+  const old=loadLegacy().then(()=>1,e=>console.warn(e));const quick=await Promise.race([old,new Promise(r=>setTimeout(r,500))]);
   window.addEventListener('hashchange',route);await route();document.body.classList.add('ready');
+  if(!quick)old.then(again);
+  setTimeout(ahead,1500);
  }catch(e){console.error(e);main.innerHTML='<div class="empty"><p>পাঠাগার খোলা গেল না। ইন্টারনেট সংযোগ দেখে পাতাটি আবার খুলুন।</p><button class="btn" onclick="location.reload()">আবার খুলুন</button></div>'}}
-window.Lib={C,S,$,esc,bn,num,ic,EXAMS,SHORT,TONE,DEEP,LEGEND,KIND,rows,answer,markQ,isMark,legacyNote,data,chapter,bank,cards,qindex,questions,toast,tex,bar,crumbs,isRead,secKey,real,vol,chapters,exam,weight,stars,dueIds,wrongIds,route,clip,linkItem,main,get CH(){return CH},get IX(){return IX},get order(){return order},get media(){return media},get RES(){return RES}};
+window.Lib={C,S,$,esc,bn,num,ic,EXAMS,SHORT,TONE,DEEP,LEGEND,KIND,rows,answer,markQ,isMark,legacyNote,data,chapter,bank,cards,qindex,questions,toast,tex,fitSoon,bar,crumbs,opening,isRead,secKey,real,vol,chapters,exam,weight,stars,dueIds,wrongIds,route,clip,linkItem,main,get CH(){return CH},get IX(){return IX},get order(){return order},get media(){return media},get RES(){return RES}};
+/* Fresh records from the cloud (another phone, an older app) redraw the lists; a page being read or an exam is left alone. */
+const again=()=>{if(!/^(|[1-5]|[1-5]\/(?!\d).*|revise|saved|syllabus.*|tests)$/.test(current)||CH[current.split('/').slice(0,2).join('/')]||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;const y=scrollY;route().then(()=>scrollTo(0,y))};
+window.addEventListener('study-synced',async e=>{if(!IX)return;const c=e.detail.changed;if(c.some(id=>id!=='books-hub'&&id!=='_hub'))await loadLegacy().catch(()=>{});if(c.some(id=>id!=='_hub')){look();again()}});
 window.addEventListener('study-ready',start,{once:true});
 })();

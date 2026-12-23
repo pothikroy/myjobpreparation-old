@@ -22,6 +22,9 @@ owner approval flow and account-specific progress storage.
   offline retry, study activity and full-site JSON backup/restore.
 - auth-gate.js retains sign-in, owner approval and account controls. It waits for
   account selection and initial cloud hydration before activating module scripts.
+  Exception: the dashboard and the book library (AG_PAGE.fast) open at once on the owner's
+  known device (`ag_owner`) while Google still checks the sign-in. Guests always wait.
+  gate.css draws the bookcase doors, the opening book and the membership card.
   AG_OPEN_ACCOUNT opens account/sign-out controls; AG_OPEN_APPROVALS is exposed
   only on the owner's admin-enabled homepage and focuses the existing request
   list. Firestore authorization and the owner/guest access flow are unchanged.
@@ -250,8 +253,8 @@ Run in this order from the repository root (Python with PyMuPDF, Node, TeX Live 
 Question, section and card IDs survive edits: the converter matches new text to the previous
 `content/` files. So never delete `content/` before a rebuild, or saved progress loses its questions.
 The books' "how to use" page (`common/howto.tex`) describes the printed book and is not converted.
-`library/syllabus.json` (BCS preliminary lines to sections) and `library/resources.json` (checked links)
-are edited by hand; the tests check that every reference still exists.
+`library/syllabus.json` (BCS preliminary lines to sections) and `library/resources.json` (official links
+only, no video channels) are edited by hand; the tests check that every reference still exists.
 
 ### Records
 
@@ -261,10 +264,20 @@ are edited by hand; the tests check that every reference still exists.
   `content/bank/alias.json` and shows them on the matching question.
 - `books-hub` may split its cloud document into parts, as `gre-big-book` does. No Firestore rule changed.
 
+### Opening fast
+
+- `sw.js` keeps the two main pages and the files they name. Change a file's `?v=` when you change the file;
+  files in `assets/` have no version, so raise `SHELL` in `sw.js` if one of those changes.
+- `progress-store.js` opens the two main pages from this device, then reads the cloud. `progress-merge.js`
+  joins the two copies when something was answered in between. Single tools still wait for the cloud.
+- `library/app.js` keeps the shelf files and fetches chapters ahead; `library/reader.js` finishes the lesson
+  on screen first and the others in idle time.
+- `tests/early-open.html` (on `tests/qa_server.py`) checks all this against a slow and a missing cloud.
+
 ### Limits
 
-- Sign-in needs the network, so the page cannot be opened from scratch offline. Once open it keeps
-  working, and a volume can be saved ahead.
+- The first sign-in on a device needs the network. After that the library opens from the device.
+  A new version is fetched in the background and shows on the following visit.
 - Bangla read-aloud needs a Bangla voice on the device. Without one the page says so and explains how to add it.
 - Some browser checks fail in a hidden browser tab, also on the version before this change: four in
   `navigation-account.html` and the scan rendering in `gre-book.html`.

@@ -7,8 +7,9 @@ const synth=window.speechSynthesis;
 async function open(id,sec,h,alive){
  L=window.Lib;C=L.C;const c=L.CH[id];
  if(cur?.id===id&&$('#reader')){return jump(sec,h)}
- L.main.innerHTML=`<p class="loading">${L.esc(c.t)} খোলা হচ্ছে…</p>`;
- const d=await L.chapter(id);if(!alive())return;
+ // only a chapter that is really on its way shows the opening book
+ const wait=setTimeout(()=>{if(alive())L.main.innerHTML=`<div class="reader" style="--tone:${L.TONE[c.v]};--deep:${L.DEEP[c.v]}"><i></i><article class="page"><header class="chead"><span class="no">${L.esc(c.n)}</span><h1>${L.esc(c.t)}</h1></header>${L.opening('বইটি খোলা হচ্ছে…')}<div class="ghostlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article></div>`},120);
+ let d;try{d=await L.chapter(id)}finally{clearTimeout(wait)}if(!alive())return;
  cur={id,c,d,q:new Map(d.q.map(q=>[q.id,{...q,ch:id}]))};document.title=c.t+' · পথিক পাঠাগার';
  const i=L.order.indexOf(c),prev=L.order[i-1],next=L.order[i+1],e=L.exam();
  const toc=`<ol>${c.sec.map(s=>`<li><a href="#/${id}/${s.id}" data-toc="${s.id}">${s.n?`<small>${L.esc(s.n)}</small>`:''}<span>${L.esc(s.t)}</span>${L.stars(L.weight(s,e))}</a></li>`).join('')}</ol>`;
@@ -23,7 +24,7 @@ async function open(id,sec,h,alive){
  ${chapterLinks(id)}
  <nav class="pn">${prev?`<a href="#/${prev.id}">${L.ic('back')}<span><small>আগের অধ্যায়</small>${L.esc(prev.t)}</span></a>`:'<i></i>'}${next?`<a href="#/${next.id}"><span><small>পরের অধ্যায়</small>${L.esc(next.t)}</span>${L.ic('next')}</a>`:''}</nav>
  </article></div>`;
- enhance($('#reader .page'));L.main.focus({preventScroll:true});
+ pin=null;prepare($('#reader .page'),sec);L.main.focus({preventScroll:true});
  if(sec)jump(sec,h);else scrollTo(0,0);
  watch()}
 const testOf=(c,s,d)=>c.tests?.find(t=>d.q.some(q=>q.test===t.id&&q.sec===s.id));
@@ -42,6 +43,17 @@ function section(s,c,e){
  <footer class="sf"><button class="btn ghost" data-act="read" data-k="${key}" aria-pressed="${L.isRead(c.id,s.id)}">${L.ic('check')}<span>${L.isRead(c.id,s.id)?'পড়া হয়েছে':'পড়া শেষ'}</span></button>${s.n&&!paper&&!t?extra:''}</footer></section>`}
 function chapterLinks(id){const l=L.RES.links.filter(x=>x.at?.includes(id));return l.length?`<section class="block"><h2>আরও দেখুন</h2><ul class="lines two">${l.map(L.linkItem).join('')}</ul></section>`:''}
 function noteView(k){const n=L.S.get('notes')[k];return n?`<p class="pre">${L.esc(n.t)}</p>`:''}
+/* A long chapter has hundreds of questions and formulas. The part on screen is finished first; the rest follows in idle moments, one lesson at a time. */
+let todo=[],pin=null;
+const unpin=()=>{pin=null};for(const t of['wheel','touchmove','keydown','pointerdown'])addEventListener(t,unpin,{passive:true});
+const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:600}):setTimeout(f,30);
+function finish(e){if(!e||e.dataset.done)return;e.dataset.done=1;enhance(e)}
+function finishAll(){for(const e of todo)finish(e);todo=[]}
+function prepare(root,first){
+ todo=[...root.querySelectorAll('.intro,.sec')];finish(todo[0]);finish(todo[1]);if(first)finish(document.getElementById(first));
+ const mine=cur,step=()=>{if(cur!==mine)return;todo=todo.filter(e=>!e.dataset.done);if(!todo.length)return;
+  finish(todo[0]);pin?.scrollIntoView({block:pin.dataset.pin||'start'});idle(step)};
+ const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){finish(e.target);near.unobserve(e.target);L.fitSoon()}}),{rootMargin:'900px 0px'});todo.forEach(e=>near.observe(e));idle(step)}
 function enhance(root){
  for(const e of root.querySelectorAll('.banknote'))e.textContent=(cur.c.v===2?'Codes: ':'সংক্ষেপ: ')+(L.LEGEND[e.dataset.bn]||'');
  for(const e of root.querySelectorAll('.q[data-q]')){const q=cur.q.get(e.dataset.q);if(q)Quiz.card(e,q,{inline:true})}
@@ -52,11 +64,11 @@ function enhance(root){
  L.tex(root);terms(root)}
 /* first mention of a checked term in a section becomes a link to its encyclopedia page */
 function terms(root){const T=L.RES.terms||{},keys=Object.keys(T).filter(k=>cur.d.sec.some(s=>s.html.includes(k))).sort((a,b)=>b.length-a.length);if(!keys.length)return;const re=new RegExp('(^|[^\\u0980-\\u09ffA-Za-z])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0980-\\u09ffA-Za-z])');
- for(const s of root.querySelectorAll('.sec')){const seen=new Set;const w=document.createTreeWalker(s.querySelector('.body'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,h2,h3,h4,h5,button,.q,.m,.M,.mm,.tbox,.kobita,summary')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(const s of root.matches('.sec')?[root]:[]){const seen=new Set;const w=document.createTreeWalker(s.querySelector('.body'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,h2,h3,h4,h5,button,.q,.m,.M,.mm,.tbox,.kobita,summary')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
   for(let n of nodes){let m;while(n&&(m=re.exec(n.data))){const k=m[2],i=m.index+m[1].length;if(seen.has(k)){n=n.splitText(i+k.length);continue}seen.add(k);const mid=n.splitText(i),rest=mid.splitText(k.length),a=document.createElement('a');a.className='term';a.href=T[k];a.target='_blank';a.rel='noopener noreferrer';a.title='বিস্তারিত পড়ুন (নতুন ট্যাব)';mid.replaceWith(a);a.append(mid);n=rest}}}}
 function jump(sec,h){
  const e=(h&&document.getElementById(sec)?.querySelector('#'+CSS.escape(h)))||document.getElementById(sec);if(!e)return;$('#toc')?.classList.remove('open');
- e.scrollIntoView({block:'start'});const f=sessionStorage.getItem('jp_find');if(f){sessionStorage.removeItem('jp_find');const s=document.getElementById(sec);const w=C.fold(f);for(const x of s.querySelectorAll('td,li,p,h3,h5'))if(C.fold(x.textContent).includes(w)){x.classList.add('found');x.scrollIntoView({block:'center'});break}}}
+ finish(e.closest('.sec'));e.scrollIntoView({block:'start'});pin=e;const f=sessionStorage.getItem('jp_find');if(f){sessionStorage.removeItem('jp_find');const s=document.getElementById(sec);const w=C.fold(f);for(const x of s.querySelectorAll('td,li,p,h3,h5'))if(C.fold(x.textContent).includes(w)){x.classList.add('found');x.dataset.pin='center';x.scrollIntoView({block:'center'});pin=x;break}}}
 function watch(){io?.disconnect();let t;io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const s=e.target.dataset.sec;document.querySelectorAll('[data-toc]').forEach(a=>a.toggleAttribute('data-on',a.dataset.toc===s));clearTimeout(t);t=setTimeout(()=>{if(cur)L.S.pref('last',{c:cur.id,s,t:cur.c.sec.find(x=>x.id===s)?.t})},1500)}},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.sec').forEach(s=>io.observe(s))}
 function leave(id){if(cur&&cur.id!==id){io?.disconnect();stop();cur=null}}
 
@@ -80,7 +92,7 @@ function shine(b,s,e){clear();b.el.classList.add('saying');const r=rangeOf(b,s,e
 function clear(){document.querySelectorAll('.saying').forEach(e=>e.classList.remove('saying','saying-all'));CSS.highlights?.delete('say')}
 async function listen(from){
  if(!synth||!window.SpeechSynthesisUtterance){L.toast('এই ব্রাউজারে পড়ে শোনানোর সুবিধা নেই। Chrome বা Edge ব্যবহার করুন।');return}
- stop();await pick();const root=$('#reader .page');if(!root||!cur)return;const blocks=collect(root);let i=0;
+ stop();await pick();const root=$('#reader .page');if(!root||!cur)return;finishAll();const blocks=collect(root);let i=0;
  if(from){const s=typeof from==='string'?document.getElementById(from):from;i=blocks.findIndex(b=>b.el===s||s.contains(b.el)||s.compareDocumentPosition(b.el)&4)}
  st={blocks,i:Math.max(0,i),j:0,on:true,tok:0,miss:!V.bn};panel();
  if(!V.bn){if(!V.en||cur.c.v!==2){how();st=null;panel();return}L.toast('বাংলা কণ্ঠ নেই; শুধু ইংরেজি অংশ পড়া হচ্ছে।')}

@@ -11,7 +11,7 @@
    const timeout=setTimeout(()=>finish(['Timed out waiting for study-ready']),16000);
    frame.onload=()=>{
     frame.contentWindow.addEventListener('study-ready',()=>setTimeout(()=>finish(frame.contentWindow.QA_ERRORS.map(x=>x.message)),400),{once:true});
-    if(frame.contentWindow.StudyStore?.status().uid && frame.contentDocument.getElementById('ag-overlay')?.style.display==='none')setTimeout(()=>finish(frame.contentWindow.QA_ERRORS.map(x=>x.message)),400);
+    if(frame.contentWindow.StudyStore?.status().uid && frame.contentDocument.getElementById('ag-overlay')?.dataset.state==='open')setTimeout(()=>finish(frame.contentWindow.QA_ERRORS.map(x=>x.message)),400);
    };
    frame.src='../'+mod.path;
   });

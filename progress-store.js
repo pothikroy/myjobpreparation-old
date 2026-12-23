@@ -163,7 +163,13 @@
     await Promise.allSettled(oldParts.filter(id => !parts.includes(id)).map(id => collection().doc(id).delete()));
   }
   let syncModules = [];
-  async function hydrate() {
+  // A page that opens from this device before the cloud answers remembers what it opened with.
+  let opened = null, hydrating = null, cleared = false;
+  const elsewhere = new Set();
+  const hydrate = () => hydrating ||= readAll().finally(() => { hydrating = null; });
+  async function readAll() {
+    const changed = [];
+    elsewhere.clear();
     const snapshots = whole(activePage)
       ? await deadline(collection().get())
       : await deadline(Promise.all(syncModules.map(m => collection().doc(m.id).get())));
@@ -175,11 +181,23 @@
       const mod = all.find(m => m.id === snap.id); if (!mod || !syncModules.some(m => m.id === mod.id)) continue;
       found.add(mod.id);
       // An open module owns its in-memory state until it closes.
-      if (hydrated && Number(rawGet(prefix + '__live:' + mod.id)) > Date.now()) continue;
-      const cloud = snap.data(), meta = metadata()[mod.id] || {};
+      if ((hydrated || (opened && mod.id !== activePage.id)) && Number(rawGet(prefix + '__live:' + mod.id)) > Date.now()) {
+        if (opened) elsewhere.add(mod.id); // the tab that has it open joins and uploads it
+        continue;
+      }
+      const cloud = snap.data();
       const data = await readCloud(mod,cloud,documents);
-      if (data && (!meta.dirty || stamp(cloud) > (meta.savedAt || 0))) {
-        await apply(mod, data); mark(mod.id, stamp(cloud), false);
+      if (!data) continue;
+      const was = opened && opened[mod.id], mine = opened && mod.storage.type !== 'indexeddb' ? local(mod.storage) : null;
+      const meta = metadata()[mod.id] || {};
+      if (opened && meta.dirty && window.StudyMerge.modules.has(mod.id)) {
+        const news = was.data ? !StudyMerge.same(was.data,data) : stamp(cloud) > was.savedAt;
+        if (!news) continue;
+        const joined = StudyMerge.merge(mine,was.data,data);
+        await apply(mod,joined); mark(mod.id,Date.now(),!StudyMerge.same(joined,data)); changed.push(mod.id);
+      } else if (!meta.dirty || stamp(cloud) > (meta.savedAt || 0)) {
+        if (!mine || !StudyMerge.same(mine,data)) { await apply(mod, data); changed.push(mod.id); }
+        mark(mod.id, stamp(cloud), false);
       }
     }
     for (const mod of syncModules) {
@@ -188,16 +206,17 @@
       const hasData = mod.storage.type === 'indexeddb' ? Object.values(data).some(rows => rows.length) : Object.keys(data).length > 0;
       if (hasData) mark(mod.id);
     }
-    hydrated = true; notify();
+    hydrated = true; opened = null; notify();
+    if (changed.length) window.dispatchEvent(new CustomEvent('study-synced',{detail:{changed}}));
   }
   async function flush() {
-    if (!uid || !db || busy) return;
+    if (!uid || !db || busy || !cleared) return;
     busy = true;
     try {
       if (!hydrated) await hydrate();
       const dirty = metadata();
       for (const mod of syncModules) {
-        if (!dirty[mod.id] || !dirty[mod.id].dirty) continue;
+        if (!dirty[mod.id] || !dirty[mod.id].dirty || elsewhere.has(mod.id)) continue;
         const before = dirty[mod.id].savedAt;
         const data = await gather(mod);
         await writeCloud(mod,data);
@@ -208,15 +227,27 @@
     } catch (e) { state('Saved on this device · sync pending', e.message); }
     finally { busy = false; }
   }
-  async function connect(database, id, page) {
+  async function connect(database, id, page, confirmed) {
     if (uid === id && activePage) return;
     if (uid !== id) cloudParts.clear();
     db = database; activePage = page;
     await bindUser(id);
     syncModules = whole(page) ? all : [all.find(m => m.id === page.id), hub].filter(Boolean);
     state('Loading your progress…');
-    try { await hydrate(); state('Cloud synced'); lastSync = Date.now(); }
-    catch (e) { state('Saved on this device · sync pending', e.message); }
+    // The dashboard and the book library read saved records afresh each time, so they can open at once.
+    // A single tool keeps its records in memory and still waits for the cloud.
+    const early = whole(page) && !!window.StudyMerge, known = Object.keys(metadata()).length > 0;
+    if (early) {
+      const meta = metadata(); opened = {};
+      for (const mod of syncModules) if (StudyMerge.modules.has(mod.id)) opened[mod.id] = { savedAt:meta[mod.id]?.savedAt || 0, data:meta[mod.id]?.dirty ? null : local(mod.storage) };
+    }
+    const sync = (async () => {
+      try { await confirmed; cleared = true; await hydrate(); state('Cloud synced'); lastSync = Date.now(); if (early) flush(); }
+      catch (e) { state('Saved on this device · sync pending', e.message); }
+    })();
+    // A device seen for the first time gives the cloud a moment, then opens and fills in.
+    if (!early) await sync;
+    else if (!known) await Promise.race([sync, new Promise(done => setTimeout(done, 2500))]);
     timer = setInterval(flush, 25000);
     window.addEventListener('pagehide', flush);
     window.addEventListener('online', flush);

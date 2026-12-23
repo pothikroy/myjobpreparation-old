@@ -6,7 +6,7 @@
   document.getElementById('status').textContent='Checking '+mod.id;
   const frame=document.createElement('iframe');host.replaceChildren(frame);let error='';
   try{
-   const win=await new Promise((resolve,reject)=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);setTimeout(()=>resolve(frame.contentWindow),200);};const timer=setTimeout(()=>reject(new Error('Timed out initializing interface')),18000);frame.onload=()=>{frame.contentWindow.addEventListener('study-ready',finish,{once:true});if(frame.contentDocument.getElementById('ag-overlay')?.style.display==='none')finish();};frame.src='../'+mod.path+'?qa-user='+testUID;});
+   const win=await new Promise((resolve,reject)=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);setTimeout(()=>resolve(frame.contentWindow),200);};const timer=setTimeout(()=>reject(new Error('Timed out initializing interface')),18000);frame.onload=()=>{frame.contentWindow.addEventListener('study-ready',finish,{once:true});if(frame.contentDocument.getElementById('ag-overlay')?.dataset.state==='open')finish();};frame.src='../'+mod.path+'?qa-user='+testUID;});
    const doc=win.document;
    if(mod.id==='tfp502-exam-tutor'){
     assert(doc.getElementById('examDateInput').value==='','An exam date was invented');

@@ -14,7 +14,7 @@
  const assert=(value,message)=>{if(!value)throw new Error(message);};
  async function test(name,fn){try{await fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}const item=results.at(-1),li=document.createElement('li');li.className=item.passed?'pass':'fail';li.textContent=name+': '+(item.passed?'PASS':item.error);document.getElementById('results').append(li);}
  async function load(query){
-  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Homepage initialization timed out')),15000);frame.onload=()=>{const done=()=>{clearTimeout(timer);resolve();};frame.contentWindow.addEventListener('study-ready',done,{once:true});if(frame.contentDocument.getElementById('ag-overlay')?.style.display==='none')done();};frame.src='../index.html?'+query+'#overview';});
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Homepage initialization timed out')),15000);frame.onload=()=>{const done=()=>{clearTimeout(timer);resolve();};frame.contentWindow.addEventListener('study-ready',done,{once:true});if(frame.contentDocument.getElementById('ag-overlay')?.dataset.state==='open')done();};frame.src='../index.html?'+query+'#overview';});
   await pause(250);return frame.contentWindow;
  }
  let win=await load('qa-user='+uid),doc=win.document;

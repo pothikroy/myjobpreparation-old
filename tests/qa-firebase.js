@@ -6,11 +6,12 @@
   window.addEventListener('unhandledrejection',e => report('rejection',String(e.reason?.message || e.reason)));
   const params=new URL(location.href).searchParams;
   const uid=()=>params.get('qa-user') || localStorage.getItem('__qa_uid') || 'qa-user';
-  const auth={onAuthStateChanged(fn){queueMicrotask(()=>fn(sessionStorage.getItem('__qaSignedOut_'+uid()) ? null : {uid:uid(),email:params.get('qa-role')==='guest' ? 'qa.guest@example.test' : OWNER_EMAIL}));},signOut:async()=>{sessionStorage.setItem('__qaSignedOut_'+uid(),'true');},signInWithPopup:async()=>{sessionStorage.removeItem('__qaSignedOut_'+uid());location.reload();}};
+  const auth={onAuthStateChanged(fn){const wait=+localStorage.getItem('__qaDelay')||0;(wait?f=>setTimeout(f,wait):queueMicrotask)(()=>fn(sessionStorage.getItem('__qaSignedOut_'+uid()) ? null : {uid:uid(),email:params.get('qa-role')==='guest' ? 'qa.guest@example.test' : OWNER_EMAIL}));},signOut:async()=>{sessionStorage.setItem('__qaSignedOut_'+uid(),'true');},signInWithPopup:async()=>{sessionStorage.removeItem('__qaSignedOut_'+uid());location.reload();}};
   function snapshot(id,data){return {id,exists:!!data,data:()=>({...data,updatedAt:{toMillis:()=>data?.__time || 0}})};}
   function ref(path){return {
     collection:name=>ref(path+'/'+name), doc:id=>ref(path+'/'+id),
     get:async()=>{
+      const wait=+localStorage.getItem('__qaDelay')||0;if(wait)await new Promise(r=>setTimeout(r,wait));
       if(localStorage.getItem('__qaOffline')) throw new Error('Simulated offline connection');
       const memory=JSON.parse(localStorage.getItem('__qaCloud') || '{}');
       const entries=Object.entries(memory).filter(([k])=>k.startsWith(path+'/') && k.slice(path.length+1).indexOf('/')===-1).map(([k,v])=>snapshot(k.split('/').pop(),v));
