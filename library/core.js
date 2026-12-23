@@ -73,6 +73,13 @@ function overlay(rows,alias,legacy,now=Date.now()){
  const merged={...out};for(const id in rows){const o=out[id],r=[...rows[id]];if(o){if(!r[A])for(let i=BOX;i<MARK;i++)r[i]=o[i];r[A]+=o[A];r[C]+=o[C];if(o[MARK]&&r[MARK]!==-1)r[MARK]=1}merged[id]=r}
  return{rows:merged,notes,count:Object.keys(out).length}}
 
+/* questions that left the site: their answers are shown on the question that replaced them, or not at all; the stored record is not touched */
+function follow(rows,moved){
+ if(!moved||!Object.keys(moved).some(i=>rows[i]))return rows;const out={...rows};
+ for(const i in moved){const o=rows[i];if(!o)continue;delete out[i];const t=moved[i];if(!t)continue;const n=out[t]?[...out[t]]:null;
+  if(!n){out[t]=[...o];continue}const late=!n[A]||(o[A]&&o[LAST]>n[LAST])?o:n;for(let k=BOX;k<MARK;k++)n[k]=late[k];n[A]+=o[A];n[C]+=o[C];if(o[MARK]===1&&n[MARK]!==-1)n[MARK]=1;out[t]=n}
+ return out}
+
 /* ---- search ---- */
 const BN='০১২৩৪৫৬৭৮৯';
 const fold=s=>String(s).normalize('NFC').toLowerCase().replace(/[০-৯]/g,c=>BN.indexOf(c)).replace(/[\u200c\u200d]/g,'').replace(/[‘’“”'"`]/g,'').replace(/[‐-—]/g,'-');
@@ -117,4 +124,4 @@ function sayMath(x,lang='bn'){
   .replace(/\\(?:left|right|quad|qquad|,|;|!|:| )/g,' ').replace(/\\([A-Za-z]+)/g,' $1 ').replace(/[{}_\\$]/g,' ').replace(/\s+/g,' ').trim()}
 /* the row to store after an answer: continues the schedule of an older record without copying its counts */
 function next(own,merged,ok,now=Date.now()){const r=own?[...own]:blank();if(!r[A]&&merged)for(const i of[BOX,DUE,LAST,RIGHT])r[i]=merged[i];return answer(r,ok,now)}
-return{next,DAY,STEPS,today,blank,answer,isDue,isWrong,mastered,right,scorable,mark,decodeRow,legacyRows,overlay,fold,search,snippet,shares,runs,sentences,sayMath,A,C,BOX,DUE,LAST,RIGHT,MARK}});
+return{next,DAY,STEPS,today,blank,answer,isDue,isWrong,mastered,right,scorable,mark,decodeRow,legacyRows,overlay,follow,fold,search,snippet,shares,runs,sentences,sayMath,A,C,BOX,DUE,LAST,RIGHT,MARK}});

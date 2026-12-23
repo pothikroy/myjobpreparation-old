@@ -101,9 +101,15 @@ def keep_ids(new, old, key, prefix=''):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--books', default='D:/Book Generation/books'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--no-figures', action='store_true'); ap.add_argument('--out', default=OUT)
-    a = ap.parse_args(); t0 = time.time(); out = a.out; snap = snapshot(a.books); errors = []; warns = []; figs = {}; chapters = []; total = collections.Counter(); gone = []; allids = set()
+    ap = argparse.ArgumentParser(); ap.add_argument('--books', default='D:/Book Generation/books'); ap.add_argument('--partial', action='store_true'); ap.add_argument('--no-figures', action='store_true'); ap.add_argument('--out', default=OUT); ap.add_argument('--vols', default='12345', help='volumes to convert, e.g. 12; the others keep their present content')
+    a = ap.parse_args(); t0 = time.time(); out = a.out; snap = snapshot(a.books); errors = []; warns = []; figs = {}; chapters = []; total = collections.Counter(); gone = []; allids = set(); kept = {}
+    for v in VOLS:                     # volumes left out: their files stay as they are and their ids stay taken
+        if str(v) in a.vols: continue
+        old = [f'{out}/v{v}/{c["id"].split("/")[1]}' for z in jload(f'{out}/index.json')['vols'] if z['v'] == v for p in z['parts'] for c in p['ch']]
+        kept[v] = [(jload(f + '.json'), jload(f + '.cards.json', [])) for f in old]
+        allids |= {q['id'] for c, _ in kept[v] for q in c['q']}
     for v in VOLS:
+        if v in kept: chapters += kept[v]; continue
         read = lambda n, v=v: open(os.path.join(snap, f'vol{v}', n + ('' if n.endswith(('.tex', '.sty')) else '.tex')), encoding='utf8').read()
         base = Converter(v, read); mt = strip_comments(read('main'))
         picfiles = [read(x) for x in re.findall(r'\\input\{(figures/[^}]+)\}', mt)]; base.pics |= {x for t in picfiles for x in picmacros(t)}
@@ -130,7 +136,7 @@ def main():
     if errors and not a.partial: print(f'\n{len(errors)} chapters failed; nothing written. Use --partial to keep their previous version.'); return 1
     link(chapters, warns)
     missing = figures.build(figs, snap, a.books, os.path.join(out, 'fig'), a.no_figures)
-    write(chapters, out, figs, errors)
+    write(chapters, out, figs, errors, gone)
     shutil.rmtree(snap, ignore_errors=True)
     for w in warns: print('WARN', w)
     if missing: print('MISSING FIGURES', len(missing), missing[:5])
@@ -216,7 +222,7 @@ def dump(p, d):
     open(p, 'w', encoding='utf8', newline='\n').write(s)
 
 
-def write(chapters, out, figs, errors):
+def write(chapters, out, figs, errors, gone):
     vols = []
     for v, (t, en, col) in VOLS.items():
         parts = []; search = []
@@ -236,7 +242,9 @@ def write(chapters, out, figs, errors):
                 'sec': [{k: s[k] for k in ('id', 'n', 't', 'x', 'h', 'w') if k in s} for s in c['sec']], 'tests': [{k: t[k] for k in ('id', 't', 'm', 'd', 'min', 'neg', 'x')} | {'n': len(t['q'])} for t in c['tests']]})
             search += [[c['id'], s['id'], plain(s['t']), readable(plain(re.sub(r'<h5>.*?</h5>', ' ', s['html'])))] for s in c['sec']]
         dump(f'{out}/search/v{v}.json', search); vols.append({'v': v, 't': t, 'en': en, 'c': col, 'parts': parts})
-    dump(f'{out}/index.json', {'built': time.strftime('%Y-%m-%d'), 'vols': vols, 'stale': [e.split(' ')[0] for e in errors]})
+    # ids that left the site: '' when the question was dropped, or the id that now stands for it (build_bank.cjs adds those)
+    live = {q['id'] for c, _ in chapters for q in c['q']}; moved = {**jload(f'{out}/index.json', {}).get('moved', {}), **{i: '' for i in gone}}
+    dump(f'{out}/index.json', {'built': time.strftime('%Y-%m-%d'), 'vols': vols, 'stale': [e.split(' ')[0] for e in errors], 'moved': {i: t for i, t in moved.items() if i not in live}})
     keep = {f'{c["id"].split("/")[1]}' for c, _ in chapters}
     for f in glob.glob(f'{out}/v[1-5]/*.json'):
         if os.path.basename(f).split('.')[0] not in keep: os.remove(f); print('removed old', f)

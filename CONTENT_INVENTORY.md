@@ -4,10 +4,10 @@ What the site held before the five-book library, and where each part is now. Wri
 
 ## Decision
 
-The five books cannot replace the repository completely. They cover every syllabus line, but the older tools hold 14,545 questions that are not in the books, and some tools do a job a book cannot do (GRE tests, trackers, vocabulary drills). So the books are the backbone, the unique questions sit under the matching chapter, and only tools with their own job stay on the shelf.
+The five books cannot replace the repository completely. They cover every syllabus line, but the older tools hold 14,540 questions that are not in the books, and some tools do a job a book cannot do (GRE tests, trackers, vocabulary drills). So the books are the backbone, the unique questions sit under the matching chapter, and only tools with their own job stay on the shelf.
 
-- Books: 5 volumes, 71 chapters, 4,240 questions.
-- Older tools: 20,473 questions read. 1,811 were already in the books, 4,117 repeated between tools, 14,545 added to the library's question bank.
+- Books: 5 volumes, 71 chapters, 4,274 questions.
+- Older tools: 20,473 questions read. 1,816 were already in the books, 4,117 repeated between tools, 14,540 added to the library's question bank.
 - Flashcards carried over: 4,253.
 - Kept as tools: 13. Merged: 24. TFP coursework moved to a small separate link: 4. Archived: 1.
 
@@ -28,7 +28,7 @@ What moved is questions and flashcards. The merged tools' own notes and tables w
 | Tool | Module ID | Subject | Questions | Also in books | Only here | Wrong keys / compared | Now | Why |
 |---|---|---|---:|---:|---:|---:|---|---|
 | BCS প্রস্তুতি প্ল্যাটফর্ম — ৪৪-৫০তম | `exam-simulator` | Question Bank — Previous Year Questions | 1,000 | 463 | 117 | 0/456 | রাখা | ৪৪–৫০তম বিসিএসের পূর্ণ সেট, নিজস্ব টাইমার ও ইতিহাস। প্রশ্নগুলো লাইব্রেরিতেও আছে। |
-| বাংলা ভাষা | `bangla-uttaran-system` | Question Bank — Previous Year Questions | 434 | 156 | 159 | 4/155 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
+| বাংলা ভাষা | `bangla-uttaran-system` | Question Bank — Previous Year Questions | 434 | 161 | 154 | 4/160 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | বাংলা সাহিত্য | `bangla-uttaran-app` | Question Bank — Previous Year Questions | 509 | 167 | 182 | 0/166 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | English Language | `english-language` | Question Bank — Previous Year Questions | 690 | 124 | 378 | 1/123 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |
 | English Literature | `english-literature` | Question Bank — Previous Year Questions | 209 | 27 | 80 | 0/27 | মেশানো | প্রশ্ন ও ফ্ল্যাশকার্ড লাইব্রেরির অধ্যায়ে গেছে; পুরোনো পাতা, নোট ও রেকর্ড আগের ঠিকানায় আছে। |

@@ -113,14 +113,20 @@ for(const q of load('computer-ict-study-system').DB_B64.qas)cardOut('computer-ic
 for(const l of load('geography-study-app').b64.lectures)for(const q of l.facts||[])cardOut('geography-study-app',q.prompt,q.answer,l.title+' '+(q.topic||''),'gk');
 for(const q of load('lal-neel-dipaboli').CONTENT.flashcards)cardOut('lal-neel-dipaboli',q.front,q.back,'বাংলা সাহিত্য প্রাচীন মধ্যযুগ আধুনিক','bn');
 for(const q of load('budget-2026-27').FLASH_DATA)cardOut('budget-2026-27',q.f,q.b,'বাজেট','gk');
+const was=(()=>{try{return JSON.parse(fs.readFileSync(path.join(OUT,'alias.json')))}catch(_){return{}}})();
 fs.rmSync(OUT,{recursive:true,force:true});const bi={};for(const[c,qs]of Object.entries(out)){const f=path.join(OUT,c+'.json');fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify(qs));bi[c]={n:qs.length,pyq:qs.filter(q=>q.x).length}}
 for(const[c,l]of Object.entries(cards)){fs.mkdirSync(path.dirname(path.join(OUT,c)),{recursive:true});fs.writeFileSync(path.join(OUT,c+'.cards.json'),JSON.stringify(l));(bi[c]??={n:0,pyq:0}).c=l.length}
 fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(bi));fs.writeFileSync(path.join(OUT,'alias.json'),JSON.stringify(alias));
 fs.writeFileSync(path.join(__dirname,'report.json'),JSON.stringify({collected:all.length,skipped:skip,inBooks:dupBook,duplicatesBetweenTools:dupTools,added:Object.values(out).flat().length,noKey,guessedKey:guess,disputedKey:disp,tools:stat,errorRate:rate,cards:Object.values(cards).flat().length,chapters:bi,conflicts},null,1));
 console.log({inBooks:dupBook,dupTools,added:Object.values(out).flat().length,noKey,guess,disp,cards:Object.values(cards).flat().length,bookConflicts:conflicts.filter(c=>c.type=='book-vs-tool').length});
 // question or card id -> chapter (questions without a key are left out), so revision can find an item without loading every chapter
-{const ix=JSON.parse(fs.readFileSync(path.join(OUT,'..','index.json'))),map={};
+{const IXF=path.join(OUT,'..','index.json'),ix=JSON.parse(fs.readFileSync(IXF)),map={};
 for(const v of ix.vols)for(const p of v.parts)for(const c of p.ch){const rd=f=>{try{return JSON.parse(fs.readFileSync(f))}catch(_){return null}};
  const d=rd(path.join(OUT,'..','v'+c.id+'.json')),k=rd(path.join(OUT,'..','v'+c.id+'.cards.json'))||[],b=rd(path.join(OUT,c.id+'.json'))||[],bc=rd(path.join(OUT,c.id+'.cards.json'))||[];
  map[c.id]=[d.q.map(q=>q.id).join(' '),b.filter(q=>q.u!==3).map(q=>q.id).join(' '),[...k,...bc].map(q=>q.id).join(' ')]}
-fs.writeFileSync(path.join(OUT,'..','qindex.json'),JSON.stringify(map))}
+fs.writeFileSync(path.join(OUT,'..','qindex.json'),JSON.stringify(map));
+// a bank question that the books now contain: its saved answers follow it to the book's copy
+const live=new Set(Object.values(map).flatMap(m=>(m[0]+' '+m[1]).split(' '))),mv=ix.moved||{},bank=new Set(Object.values(out).flat().map(q=>q.id));
+for(const m in was)for(const r in was[m]){const a=was[m][r],b=alias[m]?.[r];if(a!==b&&!live.has(a)&&!bank.has(a))mv[a]=b||''}
+for(const a in mv){if(live.has(a)||bank.has(a))delete mv[a];else{let t=mv[a]||(live.has(a.replace(/-\d+$/,''))?a.replace(/-\d+$/,''):'');for(let n=0;n<9&&t&&t in mv;n++)t=mv[t];mv[a]=t}}
+ix.moved=mv;fs.writeFileSync(IXF,JSON.stringify(ix));console.log('moved ids',mv)}

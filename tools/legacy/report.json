@@ -4,18 +4,18 @@
   "bcs-english-command": 3,
   "mod-ad-study": 2
  },
- "inBooks": 1811,
+ "inBooks": 1816,
  "duplicatesBetweenTools": 4117,
- "added": 14545,
+ "added": 14540,
  "noKey": 147,
  "guessedKey": 3226,
  "disputedKey": 306,
  "tools": {
   "bangla-uttaran-system": {
    "n": 434,
-   "inBook": 156,
+   "inBook": 161,
    "shared": 119,
-   "unique": 159
+   "unique": 154
   },
   "bangla-sahitya-study-app": {
    "n": 2536,
@@ -188,7 +188,7 @@
  },
  "errorRate": {
   "bangla-uttaran-system": {
-   "n": 155,
+   "n": 160,
    "bad": 4
   },
   "bangla-sahitya-study-app": {
@@ -291,9 +291,9 @@
  "cards": 4253,
  "chapters": {
   "4/08-bishwo-bhugol": {
-   "n": 388,
-   "pyq": 115,
-   "c": 224
+   "n": 389,
+   "pyq": 116,
+   "c": 223
   },
   "3/09-porimiti": {
    "n": 149,
@@ -314,11 +314,11 @@
   "4/09-bd-bhugol": {
    "n": 349,
    "pyq": 122,
-   "c": 91
+   "c": 89
   },
   "4/13-ict": {
-   "n": 1002,
-   "pyq": 197,
+   "n": 1001,
+   "pyq": 196,
    "c": 404
   },
   "3/12-manosik": {
@@ -342,14 +342,14 @@
    "pyq": 58
   },
   "2/09-literature": {
-   "n": 1114,
+   "n": 1113,
    "pyq": 324,
    "c": 60
   },
   "1/08-bangladesher-sahitto": {
-   "n": 341,
-   "pyq": 273,
-   "c": 217
+   "n": 346,
+   "pyq": 275,
+   "c": 216
   },
   "3/03-anupat": {
    "n": 149,
@@ -360,9 +360,9 @@
    "pyq": 13
   },
   "1/03-pod-bakko": {
-   "n": 395,
-   "pyq": 318,
-   "c": 191
+   "n": 388,
+   "pyq": 312,
+   "c": 190
   },
   "4/14-noitikota": {
    "n": 573,
@@ -370,13 +370,13 @@
    "c": 42
   },
   "1/01-dhoni-borno-banan": {
-   "n": 528,
-   "pyq": 355,
+   "n": 523,
+   "pyq": 350,
    "c": 103
   },
   "1/02-shobdo-gothon": {
-   "n": 490,
-   "pyq": 193,
+   "n": 491,
+   "pyq": 195,
    "c": 68
   },
   "1/04-shobdobhandar": {
@@ -384,14 +384,14 @@
    "pyq": 87
   },
   "1/06-prachin-moddhojug": {
-   "n": 584,
+   "n": 585,
    "pyq": 150,
    "c": 398
   },
   "1/07-adhunik-jug": {
-   "n": 490,
-   "pyq": 361,
-   "c": 170
+   "n": 486,
+   "pyq": 358,
+   "c": 171
   },
   "4/11-rosayon": {
    "n": 246,
@@ -401,47 +401,47 @@
   "4/12-jibbiggyan": {
    "n": 282,
    "pyq": 129,
-   "c": 69
+   "c": 68
   },
   "4/10-podartho": {
-   "n": 392,
-   "pyq": 156,
-   "c": 105
+   "n": 394,
+   "pyq": 157,
+   "c": 106
   },
   "4/07-bishwo-orthoniti": {
-   "n": 201,
+   "n": 203,
    "pyq": 84,
-   "c": 103
+   "c": 104
   },
   "4/05-antorjatik-songothon": {
-   "n": 279,
-   "pyq": 154,
-   "c": 138
+   "n": 277,
+   "pyq": 153,
+   "c": 137
   },
   "4/16-atlas": {
    "n": 216,
    "pyq": 72,
-   "c": 112
+   "c": 113
   },
   "4/06-bishwo": {
-   "n": 611,
-   "pyq": 247,
-   "c": 552
+   "n": 609,
+   "pyq": 246,
+   "c": 553
   },
   "4/18-antorjatik-somporko": {
-   "n": 108,
-   "pyq": 81,
-   "c": 5
+   "n": 109,
+   "pyq": 82,
+   "c": 4
   },
   "4/01-bd-itihas": {
-   "n": 494,
+   "n": 493,
    "pyq": 188,
    "c": 6
   },
   "4/03-bd-orthoniti": {
-   "n": 468,
+   "n": 467,
    "pyq": 77,
-   "c": 280
+   "c": 281
   },
   "4/02-songbidhan": {
    "n": 476,
@@ -449,14 +449,14 @@
    "c": 3
   },
   "4/04-bd-jonosongkha": {
-   "n": 259,
-   "pyq": 73,
-   "c": 101
+   "n": 261,
+   "pyq": 74,
+   "c": 102
   },
   "1/05-chondo-alonkar": {
-   "n": 59,
-   "pyq": 35,
-   "c": 3
+   "n": 64,
+   "pyq": 40,
+   "c": 4
   },
   "4/15-banking": {
    "n": 60,
@@ -472,8 +472,8 @@
    "pyq": 39
   },
   "4/17-rajniti-gonomaddhom": {
-   "n": 112,
-   "pyq": 23,
+   "n": 111,
+   "pyq": 22,
    "c": 47
   },
   "4/10a-torit-electronics": {
@@ -486,42 +486,42 @@
    "pyq": 24
   },
   "2/01-parts-of-speech": {
-   "n": 506,
-   "pyq": 135,
-   "c": 186
-  },
-  "2/03-voice-narration": {
-   "n": 196,
-   "pyq": 39,
-   "c": 17
+   "n": 496,
+   "pyq": 124,
+   "c": 189
   },
   "2/06-corrections": {
-   "n": 198,
-   "pyq": 93,
-   "c": 39
+   "n": 204,
+   "pyq": 98,
+   "c": 42
+  },
+  "2/03-voice-narration": {
+   "n": 199,
+   "pyq": 42,
+   "c": 19
   },
   "2/05-transformation": {
-   "n": 410,
+   "n": 411,
    "pyq": 117,
-   "c": 302
+   "c": 299
   },
   "2/02-verbs": {
-   "n": 216,
-   "pyq": 93,
-   "c": 77
+   "n": 201,
+   "pyq": 83,
+   "c": 72
   },
   "2/04-prepositions": {
-   "n": 74,
-   "pyq": 51,
+   "n": 84,
+   "pyq": 61,
    "c": 9
   },
-  "2/08-reading": {
-   "n": 59,
-   "pyq": 49
-  },
   "2/07-vocabulary": {
-   "n": 137,
-   "pyq": 114
+   "n": 138,
+   "pyq": 115
+  },
+  "2/08-reading": {
+   "n": 63,
+   "pyq": 51
   }
  },
  "conflicts": [

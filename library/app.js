@@ -20,7 +20,7 @@ const S={
  edit(k,f){const v=structuredClone(S.get(k));const r=f(v);S.put(k,r===undefined?v:r)},
  pref(k,v){if(v===undefined)return S.get('prefs')[k];S.edit('prefs',p=>{p[k]=v})}};
 let legacy={},alias={},ov={s:0};
-const rows=()=>{const own=S.get('rows');if(ov.s!==mem.rows.s||!ov.v){ov={s:mem.rows.s,v:C.overlay(own,alias,legacy)}}return ov.v.rows};
+const rows=()=>{const own=S.get('rows');if(ov.s!==mem.rows.s||!ov.v){ov={s:mem.rows.s,v:C.overlay(C.follow(own,IX?.moved),alias,legacy)}}return ov.v.rows};
 const legacyNote=id=>{rows();return ov.v.notes[id]||''};
 async function loadLegacy(){
  const mods=(window.STUDY_CATALOG||[]).filter(m=>m.feeds);const got={};
@@ -144,7 +144,7 @@ function saved(){
 const KIND={official:'সরকারি ও দাপ্তরিক',reference:'তথ্যকোষ ও অভিধান',tool:'গণিত ও অনুশীলনের টুল',video:'ভিডিও',news:'সংবাদ'};
 const linkItem=l=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.t)}</b><small>${esc(l.d)}</small></a>${ic(l.k==='video'?'film':'out')}</li>`;
 function links(){return`${crumbs([['দরকারি লিংক']])}<header class="lead"><div><h1>দরকারি লিংক</h1><p>প্রতিটি লিংক ${RES.checked?bn(RES.checked)+' তারিখে ':''}খুলে দেখা হয়েছে। সব বাইরের সাইট নতুন ট্যাবে খোলে।</p></div></header>${Object.entries(KIND).map(([k,t])=>{const l=RES.links.filter(x=>x.k===k);return l.length?`<section class="block"><h2>${t}</h2><ul class="lines two">${l.map(linkItem).join('')}</ul></section>`:''}).join('')}`}
-function clips(){return`${crumbs([['অ্যানিমেশন']])}<header class="lead"><h1>চলমান সমাধান</h1></header>${media.clips.length?`<div class="clips">${media.clips.map(clip).join('')}</div>`:'<p class="empty">অ্যানিমেশনগুলো তৈরি হচ্ছে; তৈরি হলেই এখানে ও সংশ্লিষ্ট পাঠে দেখা যাবে।</p>'}`}
+function clips(){return`${crumbs([['অ্যানিমেশন']])}<header class="lead"><h1>চলমান সমাধান</h1></header>${media.clips.length?IX.vols.map(v=>[v,media.clips.filter(c=>String(c.ch).split('/')[0]==v.v)]).filter(([,l])=>l.length).map(([v,l])=>`<details class="clipvol"${l.length===media.clips.length?' open':''}><summary><b>${esc(v.t)}</b> <small>${num(l.length)}টি</small></summary><div class="clips">${l.map(clip).join('')}</div></details>`).join(''):'<p class="empty">অ্যানিমেশনগুলো তৈরি হচ্ছে; তৈরি হলেই এখানে ও সংশ্লিষ্ট পাঠে দেখা যাবে।</p>'}`}
 const clip=c=>`<figure class="clip"><video controls preload="none" playsinline poster="${esc(c.poster)}" src="${esc(c.src)}"></video><figcaption><b>${esc(c.t)}</b><small>${esc(c.x||'')}${c.s?` · ${bn(Math.round(c.s))} সেকেন্ড`:''}</small>${c.cap?`<details><summary>লেখায় পড়ুন</summary><p>${esc(c.cap)}</p></details>`:''}${c.ch?`<a href="#/${c.ch}/${c.sec||''}">পাঠে যান</a>`:''}</figcaption></figure>`;
 
 /* ---------- search ---------- */
@@ -200,7 +200,7 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/
 const shelf=meta();shelf.catch(()=>{});                       // starts while the sign-in is still being checked
 async function start(){
  try{
-  look();let b;[IX,b,media,RES,SYL]=await shelf;IX.bank=b;REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
+  look();let b;[IX,b,media,RES,SYL]=await shelf;IX.bank=b;ov={s:0};REV=IX.rev||IX.built||'';CACHE='jp-books-'+REV;
   caches.keys?.().then(l=>l.filter(k=>/^jp-books-/.test(k)&&k!==CACHE).forEach(k=>caches.delete(k))).catch(()=>{});
   for(const v of IX.vols)for(const p of v.parts)for(const c of p.ch){c.v=v.v;c.part=p.p;CH[c.id]=c;order.push(c)}
   // older apps' records join as soon as they are read; a slow line does not hold the shelf back

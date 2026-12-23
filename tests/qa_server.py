@@ -46,4 +46,5 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(204); self.end_headers()
 
 print('Local QA server: http://127.0.0.1:4173 (mock Firebase; no production writes)',flush=True)
+ThreadingHTTPServer.request_queue_size=128
 ThreadingHTTPServer(('127.0.0.1',4173),Handler).serve_forever()
