@@ -89,4 +89,4 @@ dialog{width:min(480px,calc(100vw - 28px));padding:24px;border:1px solid var(--l
 @media(min-width:700px){.drills{columns:2;column-gap:28px}.drills .vq{break-inside:avoid}}
 @media(max-width:480px){th,td{padding:8px}}
 @media screen and (max-width:640px){.fig.big{text-align:left;overscroll-behavior-x:contain}.fig.big img{width:var(--fw)!important;max-width:none;display:block;margin:auto}}
-.swipe{margin:-.6em 0 1em;text-align:center;font-size:.82em;color:var(--mut)}.q-s .swipe{margin:4px 0 8px;font-weight:400}@media print{.swipe{display:none}}
+.nb{font-weight:400}.swipe{margin:-.6em 0 1em;text-align:center;font-size:.82em;color:var(--mut)}.q-s .swipe{margin:4px 0 8px;font-weight:400}@media print{.swipe{display:none}}

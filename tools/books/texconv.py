@@ -22,7 +22,7 @@ IGNORE = {'zebra': '', 'small': '', 'footnotesize': '', 'scriptsize': '', 'norma
           'addtocounter': 'mm', 'stepcounter': 'm', 'phantom': 'm', 'vspace': 'm', 'tablestart': '', 'tableend': '', 'JPshowansfalse': '',
           'JPshowanstrue': '', 'printanswerkey': '', 'relax': '', 'columnbreak': '', 'sloppy': '', 'samepage': '', 'strut': '',
           'enlargethispage': 'm', 'interlinepenalty': 'k', 'hyphenpenalty': 'k', 'exhyphenpenalty': 'k', 'hangindent': 'k', 'hangafter': 'k',
-          'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '', 'urlstyle': 'm',
+          'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '', 'urlstyle': 'm', 'jplatin': '',
           'upshape': '', 'FloatBarrier': '', 'nobreak': '', 'vskip': 'k', 'protect': '', 'global': '', 'goodbreak': '', 'filbreak': '', 'JPenglishtrue': '', 'JPoptlabels': ''}
 SYMB = {'dots': '…', 'ldots': '…', 'textbar': '|', 'textasciitilde': '~', 'textbackslash': '\\', '%': '%', '#': '#', '$': '$', '&': '&amp;',
         '_': '_', '{': '{', '}': '}', ' ': ' ', '\n': ' ', ',': '\u202f', ';': ' ', ':': ' ', '!': '', '/': '', '-': '', '@': '', '*': '',
@@ -266,6 +266,7 @@ class Converter:
             t = {'bfseries': 'b', 'ttfamily': 'code'}.get(name, 'i'); b.open(f'<{t}>', f'</{t}>'); return i
         if name in ('nolinkurl', 'url'):     # a web address, printed as it stands; it is not a link in the books either
             a, i = self.arg(s, i); b.add('<span class="url">' + html.escape(re.sub(r'\\([_%#&])', r'\1', a)).replace('.', '.<wbr>') + '</span>'); return i
+        if name == 'mdseries': b.open('<span class="nb">', '</span>'); return i     # ordinary weight inside a bold heading
         if name == 'color':
             a, i = self.arg(s, i); k = self.color(a)
             if k: b.open(f'<span class="{k}">', '</span>')
@@ -284,6 +285,7 @@ class Converter:
         if name == 'rule':
             _, i = self.opt(s, i); (w, h), i = self.args(s, i, 2)
             if 'linewidth' in w: b.block('<hr>')
+            elif re.match(r'0\s*pt|[\d.]+\s*ex$', w.strip()): pass     # a strut or a small square, not a gap to fill
             else: b.add('<span class="blank">____</span>')
             return i
         if name == 'hrule': i += re.match(r'\s*(?:(?:height|width|depth)\s*-?[.\d]+\s*(?:pt|em|ex|mm|cm)\s*)*', s[i:]).end(); return i
@@ -463,7 +465,7 @@ class Converter:
         w = self.inline(why) if why.strip() else ''
         if w: q['w'] = w
         e = self.inline(src) if src.strip() else ''
-        if e: q['e'] = e
+        if e: q['e'] = html.unescape(e)     # the page escapes it
         if sub: q['sub'] = plain(self.inline(sub))
         if num is not None: q['n'] = int(num.translate(EN))
         if self.subh and kind == 'mcq': q['h'] = self.subh
