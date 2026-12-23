@@ -6,7 +6,7 @@ What the site held before the five-book library, and where each part is now. Wri
 
 The five books cannot replace the repository completely. They cover every syllabus line, but the older tools hold 14,540 questions that are not in the books, and some tools do a job a book cannot do (GRE tests, trackers, vocabulary drills). So the books are the backbone, the unique questions sit under the matching chapter, and only tools with their own job stay on the shelf.
 
-- Books: 5 volumes, 71 chapters, 4,295 questions.
+- Books: 5 volumes, 71 chapters, 4,311 questions.
 - Older tools: 20,473 questions read. 1,816 were already in the books, 4,117 repeated between tools, 14,540 added to the library's question bank.
 - Flashcards carried over: 4,253.
 - Kept as tools: 13. Merged: 24. TFP coursework moved to a small separate link: 4. Archived: 1.
