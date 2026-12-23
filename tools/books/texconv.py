@@ -512,7 +512,7 @@ class Converter:
         if env == 'minipage':
             _, k = self.opt(body, 0); _, k = self.arg(body, k); b.block('<div class="tbox">' + self.conv(body[k:]) + '</div>'); return e
         if env in ('tbox', 'jpletter'): b.block('<div class="tbox">' + self.conv(body) + '</div>'); return e
-        if env == 'jptable': b.block(self.conv(body)); return e
+        if env == 'jptable': _, k = self.opt(body, 0); b.block(self.conv(body[k:])); return e     # [9] = lines to keep together in print
         if env == 'rulerows':
             self.count('rulerows'); rows = []; k = 0
             while True:
