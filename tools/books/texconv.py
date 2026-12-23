@@ -22,7 +22,7 @@ IGNORE = {'zebra': '', 'small': '', 'footnotesize': '', 'scriptsize': '', 'norma
           'addtocounter': 'mm', 'stepcounter': 'm', 'phantom': 'm', 'vspace': 'm', 'tablestart': '', 'tableend': '', 'JPshowansfalse': '',
           'JPshowanstrue': '', 'printanswerkey': '', 'relax': '', 'columnbreak': '', 'sloppy': '', 'samepage': '', 'strut': '',
           'enlargethispage': 'm', 'interlinepenalty': 'k', 'hyphenpenalty': 'k', 'exhyphenpenalty': 'k', 'hangindent': 'k', 'hangafter': 'k',
-          'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '',
+          'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '', 'urlstyle': 'm',
           'upshape': '', 'FloatBarrier': '', 'nobreak': '', 'vskip': 'k', 'protect': '', 'global': '', 'goodbreak': '', 'filbreak': '', 'JPenglishtrue': '', 'JPoptlabels': ''}
 SYMB = {'dots': '…', 'ldots': '…', 'textbar': '|', 'textasciitilde': '~', 'textbackslash': '\\', '%': '%', '#': '#', '$': '$', '&': '&amp;',
         '_': '_', '{': '{', '}': '}', ' ': ' ', '\n': ' ', ',': '\u202f', ';': ' ', ':': ' ', '!': '', '/': '', '-': '', '@': '', '*': '',
@@ -264,6 +264,8 @@ class Converter:
             return i
         if name in ('bfseries', 'itshape', 'em', 'ttfamily'):
             t = {'bfseries': 'b', 'ttfamily': 'code'}.get(name, 'i'); b.open(f'<{t}>', f'</{t}>'); return i
+        if name in ('nolinkurl', 'url'):     # a web address, printed as it stands; it is not a link in the books either
+            a, i = self.arg(s, i); b.add('<span class="url">' + html.escape(re.sub(r'\\([_%#&])', r'\1', a)).replace('.', '.<wbr>') + '</span>'); return i
         if name == 'color':
             a, i = self.arg(s, i); k = self.color(a)
             if k: b.open(f'<span class="{k}">', '</span>')
