@@ -22,7 +22,7 @@ IGNORE = {'zebra': '', 'small': '', 'footnotesize': '', 'scriptsize': '', 'norma
           'addtocounter': 'mm', 'stepcounter': 'm', 'phantom': 'm', 'vspace': 'm', 'tablestart': '', 'tableend': '', 'JPshowansfalse': '',
           'JPshowanstrue': '', 'printanswerkey': '', 'relax': '', 'columnbreak': '', 'sloppy': '', 'samepage': '', 'strut': '',
           'enlargethispage': 'm', 'interlinepenalty': 'k', 'hyphenpenalty': 'k', 'exhyphenpenalty': 'k', 'hangindent': 'k', 'hangafter': 'k',
-          'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '', 'urlstyle': 'm', 'jplatin': '',
+          'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '', 'urlstyle': 'm', 'jplatin': '', 'videoqr': 'm',
           'upshape': '', 'FloatBarrier': '', 'nobreak': '', 'vskip': 'k', 'protect': '', 'global': '', 'goodbreak': '', 'filbreak': '', 'JPenglishtrue': '', 'JPoptlabels': ''}
 SYMB = {'dots': '…', 'ldots': '…', 'textbar': '|', 'textasciitilde': '~', 'textbackslash': '\\', '%': '%', '#': '#', '$': '$', '&': '&amp;',
         '_': '_', '{': '{', '}': '}', ' ': ' ', '\n': ' ', ',': '\u202f', ';': ' ', ':': ' ', '!': '', '/': '', '-': '', '@': '', '*': '',

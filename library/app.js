@@ -150,7 +150,11 @@ const KIND={official:'সরকারি ও দাপ্তরিক',reference
 const linkItem=l=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.t)}</b><small>${esc(l.d)}</small></a>${ic(l.k==='video'?'film':'out')}</li>`;
 function links(){return`${crumbs([['দরকারি লিংক']])}<header class="lead"><div><h1>দরকারি লিংক</h1><p>প্রতিটি লিংক ${RES.checked?bn(RES.checked)+' তারিখে ':''}খুলে দেখা হয়েছে। সব বাইরের সাইট নতুন ট্যাবে খোলে।</p></div></header>${Object.entries(KIND).map(([k,t])=>{const l=RES.links.filter(x=>x.k===k);return l.length?`<section class="block"><h2>${t}</h2><ul class="lines two">${l.map(linkItem).join('')}</ul></section>`:''}).join('')}`}
 function clips(){return`${crumbs([['অ্যানিমেশন']])}<header class="lead"><h1>চলমান সমাধান</h1></header>${media.clips.length?IX.vols.map(v=>[v,media.clips.filter(c=>String(c.ch).split('/')[0]==v.v)]).filter(([,l])=>l.length).map(([v,l])=>`<details class="clipvol"${l.length===media.clips.length?' open':''}><summary><b>${esc(v.t)}</b> <small>${num(l.length)}টি</small></summary><div class="clips">${l.map(clip).join('')}</div></details>`).join(''):'<p class="empty">অ্যানিমেশনগুলো তৈরি হচ্ছে; তৈরি হলেই এখানে ও সংশ্লিষ্ট পাঠে দেখা যাবে।</p>'}`}
-const clip=c=>`<figure class="clip"><video controls preload="none" playsinline poster="${esc(c.poster)}" src="${esc(c.src)}"></video><figcaption><b>${esc(c.t)}</b><small>${esc(c.x||'')}${c.s?` · ${bn(Math.round(c.s))} সেকেন্ড`:''}</small>${c.cap?`<details><summary>লেখায় পড়ুন</summary><p>${esc(c.cap)}</p></details>`:''}${c.ch?`<a href="#/${c.ch}/${c.sec||''}">পাঠে যান</a>`:''}</figcaption></figure>`;
+const clip=c=>`<figure class="clip" data-clip="${esc(c.k)}"><div class="screen">${ClipPlayer.face(c)}</div><figcaption><b>${esc(c.t)}</b><small>${esc(c.x||'')}${c.s?`${c.x?' · ':''}${bn(c.s)} সেকেন্ড`:''}</small>${ClipPlayer.outside(c)}<details data-cap="${esc(c.k)}"><summary>লেখায় পড়ুন</summary><p></p></details>${c.ch?`<a class="tolesson" href="#/${c.ch}/${c.sec||''}">পাঠে যান</a>`:''}</figcaption></figure>`;
+const clipOf=k=>media.clips.find(c=>c.k===k);
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset?.cap||d.dataset.got)return;d.dataset.got=1;const p=d.querySelector('p'),c=clipOf(d.dataset.cap);p.textContent='আনা হচ্ছে…';
+ data(`content/media/cap/${c.ch.replace('/','-')}.json`,{fresh:true}).then(j=>{p.textContent=j[c.k]||'লেখা নেই।'},()=>{p.textContent='আনা গেল না; সংযোগ দেখে আবার খুলুন।';delete d.dataset.got})},true);
+function clipPage(k){const c=clipOf(String(k||'').toUpperCase());return`${crumbs([['অ্যানিমেশন','#/clips'],[c?c.t:'ভিডিও']])}<header class="lead"><h1>${c?esc(c.t):'ভিডিও'}</h1></header>${c?`<div class="one">${clip(c)}</div>`:'<p class="empty">এই ভিডিওটি এখনো সাইটে যোগ হয়নি। <a href="#/clips">সব ভিডিও দেখুন</a></p>'}`}
 
 /* ---------- search ---------- */
 let entries=null;
@@ -189,6 +193,7 @@ async function route(){
   if(a==='syllabus')return show(syllabus(b||exam()||'BCS'),'সিলেবাস');
   if(a==='links')return show(links(),'দরকারি লিংক');
   if(a==='clips')return show(clips(),'অ্যানিমেশন');
+  if(a==='clip')return show(clipPage(b),clipOf(String(b||'').toUpperCase())?.t||'ভিডিও');
   if(a==='search')return searchPage(b?decodeURIComponent(b):'');
   show(`<p class="empty">এই পাতাটি পাওয়া গেল না। <a href="#/">পাঠাগারে ফিরুন</a></p>`)
  }catch(e){console.error(e);show(`<div class="empty"><p>এই পাতার তথ্য আনা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</p><button class="btn" onclick="location.reload()">আবার চেষ্টা</button></div>`)}}
@@ -199,7 +204,7 @@ async function saveVolume(v,btn){btn.disabled=true;let n=0;const cs=chapters(v),
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-look],[data-find]');if(!t)return;
  if(t.dataset.look){const[k,v]=t.dataset.look.split(':');return setLook(k,k==='theme'?v:Number(v))}
  if(t.dataset.find!==undefined){sessionStorage.setItem('jp_find',t.dataset.find);return}
- const a=t.dataset.act;if(a==='look'){lookPanel();$('#look').showModal()}else if(a==='close')t.closest('dialog').close();else if(a==='account')window.AG_OPEN_ACCOUNT?.();else if(a==='save-vol')saveVolume(t.dataset.v,t);else Quiz.act(a,t)||Reader.act(a,t)});
+ const a=t.dataset.act;if(a==='look'){lookPanel();$('#look').showModal()}else if(a==='close')t.closest('dialog').close();else if(a==='account')window.AG_OPEN_ACCOUNT?.();else if(a==='save-vol')saveVolume(t.dataset.v,t);else if(a==='play')ClipPlayer.play(clipOf(t.dataset.k),t,clipOf);else Quiz.act(a,t)||Reader.act(a,t)});
 document.addEventListener('change',e=>{if(e.target.id==='exam-pick'){S.pref('exam',e.target.value);const y=scrollY;route().then(()=>scrollTo(0,y))}});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!e.ctrlKey){e.preventDefault();location.hash='#/search'}});
 const shelf=meta();shelf.catch(()=>{});                       // starts while the sign-in is still being checked
