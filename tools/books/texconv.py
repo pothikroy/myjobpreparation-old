@@ -23,7 +23,7 @@ IGNORE = {'zebra': '', 'small': '', 'footnotesize': '', 'scriptsize': '', 'norma
           'JPshowanstrue': '', 'printanswerkey': '', 'relax': '', 'columnbreak': '', 'sloppy': '', 'samepage': '', 'strut': '',
           'enlargethispage': 'm', 'interlinepenalty': 'k', 'hyphenpenalty': 'k', 'exhyphenpenalty': 'k', 'hangindent': 'k', 'hangafter': 'k',
           'parskip': 'k', 'parindent': 'k', 'looseness': 'k', 'emergencystretch': 'k', 'tolerance': 'k', 'selectfont': '', 'leavevmode': '', 'urlstyle': 'm', 'jplatin': '', 'videoqr': 'm',
-          'upshape': '', 'FloatBarrier': '', 'nobreak': '', 'vskip': 'k', 'protect': '', 'global': '', 'goodbreak': '', 'filbreak': '', 'JPenglishtrue': '', 'JPoptlabels': ''}
+          'upshape': '', 'FloatBarrier': '', 'nobreak': '', 'vskip': 'k', 'kern': 'k', 'tcbbreak': '', 'protect': '', 'global': '', 'goodbreak': '', 'filbreak': '', 'JPenglishtrue': '', 'JPoptlabels': ''}
 SYMB = {'dots': '…', 'ldots': '…', 'textbar': '|', 'textasciitilde': '~', 'textbackslash': '\\', '%': '%', '#': '#', '$': '$', '&': '&amp;',
         '_': '_', '{': '{', '}': '}', ' ': ' ', '\n': ' ', ',': '\u202f', ';': ' ', ':': ' ', '!': '', '/': '', '-': '', '@': '', '*': '',
         'quad': '\u2003', 'qquad': '\u2003', 'tk': 'Tk\u202f', 'pc': '%', 'jpstar': '<i class="st" title="৩+ পরীক্ষায় এসেছে">★</i>', 'S': '§',
@@ -308,7 +308,10 @@ class Converter:
             nm, i = self.arg(s, i); _, i = self.opt(s, i); _, i = self.opt(s, i); _, i = self.arg(s, i)
             if nm not in ('tbox', 'jpletter'): raise ConvertError('new box needs support in texconv.py: ' + nm)
             return i
-        if name == 'tikzset': a, i = self.arg(s, i); self.figdefs += '\\tikzset{' + a + '}\n'; return i
+        if name == 'tikzset':     # "every picture" squeezes one block to fit its page; spread over the chapter it would flatten squares and circles
+            a, i = self.arg(s, i)
+            if 'every picture' not in a: self.figdefs += '\\tikzset{' + a + '}\n'
+            return i
         if name == 'begin': return self.environment(s, i, b, start)
         if name == 'item': raise ConvertError('\\item outside a list')
         if name == 'input':
