@@ -206,6 +206,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data
  if(t.dataset.find!==undefined){sessionStorage.setItem('jp_find',t.dataset.find);return}
  const a=t.dataset.act;if(a==='look'){lookPanel();$('#look').showModal()}else if(a==='close')t.closest('dialog').close();else if(a==='account')window.AG_OPEN_ACCOUNT?.();else if(a==='save-vol')saveVolume(t.dataset.v,t);else if(a==='play')ClipPlayer.play(clipOf(t.dataset.k),t,clipOf);else Quiz.act(a,t)||Reader.act(a,t)});
 document.addEventListener('change',e=>{if(e.target.id==='exam-pick'){S.pref('exam',e.target.value);const y=scrollY;route().then(()=>scrollTo(0,y))}});
+ClipPlayer.onsound=()=>Reader.pause();                       // reading aloud and a video's music never sound together
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&!e.ctrlKey){e.preventDefault();location.hash='#/search'}});
 const shelf=meta();shelf.catch(()=>{});                       // starts while the sign-in is still being checked
 async function start(){

@@ -133,4 +133,4 @@ function act(a,t){
  else if(a==='note'){const b=document.querySelector(`[data-note="${CSS.escape(t.dataset.k)}"]`);if(b.querySelector('textarea')){b.innerHTML=noteView(t.dataset.k);t.setAttribute('aria-pressed',!!L.S.get('notes')[t.dataset.k])}else editor(b,t.dataset.k)}
  else if(a==='draft'){let b=t.nextElementSibling;if(b?.classList.contains('draft'))b.remove();else{b=document.createElement('div');b.className='draft';t.after(b);editor(b,t.dataset.k,true)}}
  else return false;return true}
-return{open,leave,act,stop,listen,editor,noteView,collect,get state(){return st}}})();
+return{open,leave,act,stop,pause(){if(st?.on)toggle()},listen,editor,noteView,collect,get state(){return st}}})();
