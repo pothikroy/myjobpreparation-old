@@ -1,6 +1,6 @@
 """Link every clip that is really online on our own video sites; write content/media/links.json.
 
-python tools/books/video_links.py [--write] [--all] [--base https://pothikroy.github.io] [--animations D:/.../animations]
+python tools/books/video_links.py [--write] [--all] [--only A0324,A0465] [--base https://pothikroy.github.io] [--animations D:/.../animations]
 Asks <base>/mjp-videos-<volume>/<clip id>.mp4 for each clip in the tracker: linked only if it answers and has the size of the local file.
 Clips already linked are asked again only with --all; one that is gone then loses its link ("coming soon"). Drive and YouTube links are never changed.
 It asks slowly and waits when the server says "too many requests": no answer is never taken as "missing".
@@ -9,7 +9,7 @@ import argparse, collections, csv, http.client, json, time
 from pathlib import Path
 from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[2]; L = ROOT / 'content/media/links.json'
-a = argparse.ArgumentParser(); a.add_argument('--write', action='store_true'); a.add_argument('--all', action='store_true'); a.add_argument('--base', default='https://pothikroy.github.io')
+a = argparse.ArgumentParser(); a.add_argument('--write', action='store_true'); a.add_argument('--all', action='store_true'); a.add_argument('--only', default='', help='ask only for these codes'); a.add_argument('--base', default='https://pothikroy.github.io')
 a.add_argument('--animations', type=Path, default=Path('D:/Book Generation/animations')); a = a.parse_args()
 u = urlsplit(a.base); Con = http.client.HTTPSConnection if u.scheme == 'https' else http.client.HTTPConnection; con = Con(u.netloc, timeout=30)
 def ask(path):
@@ -25,6 +25,7 @@ def ask(path):
 old = json.loads(L.read_text('utf8')) if L.exists() else {}; new = dict(old); n = collections.Counter(); bad, missing, gone = [], [], []
 for r in csv.DictReader(open(a.animations / 'video-tracker.csv', encoding='utf-8-sig', newline='')):
     k, want = r['code'], f"g:{r['volume']}/{r['id']}"; had = old.get(k)
+    if a.only and k not in a.only.split(','): continue
     if had and had[:2] != 'g:': n['from Drive or YouTube, left alone'] += 1; continue
     if had == want and not a.all: n['linked before'] += 1; continue
     status, size = ask(f"/mjp-videos-{r['volume']}/{r['id']}.mp4"); time.sleep(.15 if u.scheme == 'https' else 0)
