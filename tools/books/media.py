@@ -1,7 +1,8 @@
 """Bring covers and linked explainer clips into the site. Run after convert.py, or after content/media/links.json changes.
 
 python tools/books/media.py [--books D:/.../books] [--animations D:/.../animations]
-content/media/links.json is the only place that says where a clip plays: {"A0453":"d:<Google Drive file id>"} or {"A0453":"y:<YouTube id>"}.
+content/media/links.json is the only place that says where a clip plays: {"A0453":"g:1/<clip id>"} for our own
+video sites (https://pothikroy.github.io/mjp-videos-1/<clip id>.mp4), "d:<Google Drive file id>" or "y:<YouTube id>".
 Change a value there and run this again: the clip's page address (#/clip/A0453) stays the same.
 Writes content/media/index.json {covers, clips:[{k,id,t,ch,sec,s,x,y}]}, small posters in content/media/p, captions in content/media/cap.
 Writes v/q/Q001.json ... for the QR codes printed in the books, from books/common/qr-topics.csv. It stops if a code already on the site is missing there.
@@ -31,7 +32,7 @@ if links:
     for r in csv.DictReader(open(a.animations / 'video-tracker.csv', encoding='utf-8-sig', newline='')):
         k, ch, sec = r['code'], r['chapter_id'], r['website_section_id']; y = left.pop(k, None)
         if not y: continue
-        if not re.fullmatch(r'd:[\w-]{20,}|y:[\w-]{11}', y): raise SystemExit(f'{k}: not a Drive or YouTube id: {y}')
+        if not re.fullmatch(r'd:[\w-]{20,}|y:[\w-]{11}', y) and y != f"g:{r['volume']}/{r['id']}": raise SystemExit(f'{k}: not one of our videos, nor a Drive or YouTube id: {y}')
         if ch not in known: raise SystemExit(f'{k}: no chapter {ch}')
         if sec not in known[ch]: print(k, 'section not on the site, shown on the clips page only:', r['section']); sec = ''
         post, to = a.animations / r['poster'], OUT / 'p' / f'{k}.webp'

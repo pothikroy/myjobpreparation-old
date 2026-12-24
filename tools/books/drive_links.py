@@ -3,7 +3,7 @@
 python tools/books/drive_links.py LIST [--write] [--check N] [--animations D:/.../animations]
 LIST is the table from tools/books/drive-list.gs saved as CSV (name, id, size), or a saved copy of a public
 folder page (https://drive.google.com/embeddedfolderview?id=<folder id>). Files are matched by name only.
-Without --write it only reports. --check N opens N of the files as a stranger would, with no sign-in, to see that they are shared. A clip that already plays from YouTube is never changed here.
+Without --write it only reports. --check N opens N of the files as a stranger would, with no sign-in, to see that they are shared. A clip that already plays from YouTube or from our own video sites is never changed here.
 """
 import argparse, collections, csv, html, json, re, time, urllib.error, urllib.request
 from pathlib import Path
@@ -26,7 +26,7 @@ for r in rows:
     if r.get('size', '').isdigit() and f.exists() and int(r['size']) != f.stat().st_size: size.append(r['name'])
 old = json.loads(L.read_text('utf8')) if L.exists() else {}; new = dict(old); same = changed = 0
 for k, ids in found.items():
-    if old.get(k, '').startswith('y:'): continue
+    if old.get(k, 'd:')[:2] != 'd:': continue
     pick = old[k][2:] if old.get(k, '')[2:] in ids else ids[0]            # with two copies, the one already in use stays
     if new.get(k) == 'd:' + pick: same += 1
     else: changed += k in new; new[k] = 'd:' + pick
