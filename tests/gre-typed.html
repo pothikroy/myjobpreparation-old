@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Typed GRE workflow checks</title><style>body{font:15px system-ui;margin:24px}iframe{width:1250px;height:850px;border:1px solid #ccc}li{padding:5px}.pass{color:#235e3b}.fail{color:#a22}</style></head><body><h1>Typed GRE workflow checks</h1><p id="status">Running…</p><ol id="results"></ol><iframe id="frame" title="Isolated study account"></iframe><script>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Typed GRE workflow checks</title><style>body{font:15px system-ui;margin:24px}iframe{width:1250px;height:850px;border:1px solid #ccc}li{padding:5px}.pass{color:#235e3b}.fail{color:#a22}</style></head><body><h1>Typed GRE workflow checks</h1><p id="status">Running…</p><ol id="results"></ol><iframe id="frame" title="Isolated study account"></iframe><script>
 (async()=>{
  const frame=document.getElementById('frame'),uid='qa-gre-typed-'+Date.now(),results=[];let w,d;
  const pause=ms=>new Promise(r=>setTimeout(r,ms)),assert=(x,m)=>{if(!x)throw Error(m);};

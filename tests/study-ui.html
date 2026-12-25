@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Study interface workflow checks</title><script src="../study-catalog.js"></script><style>body{font:14px system-ui;margin:24px;background:#f5f7fa}iframe{width:1200px;height:800px;border:0}li{padding:5px}.fail{color:#a03535}.pass{color:#236a43}</style></head><body><h1>Study interface workflow checks</h1><p id="status">Starting…</p><ol id="results"></ol><div id="host"></div><script>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Study interface workflow checks</title><script src="../study-catalog.js"></script><style>body{font:14px system-ui;margin:24px;background:#f5f7fa}iframe{width:1200px;height:800px;border:0}li{padding:5px}.fail{color:#a03535}.pass{color:#236a43}</style></head><body><h1>Study interface workflow checks</h1><p id="status">Starting…</p><ol id="results"></ol><div id="host"></div><script>
 (async()=>{
  const host=document.getElementById('host'),list=document.getElementById('results'),testUID='qa-ui-workflow-'+Date.now();let failed=0;
  const assert=(value,message)=>{if(!value)throw new Error(message);};

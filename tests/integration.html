@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Unified progress integration checks</title><style>body{font:14px system-ui;margin:25px;background:#f5f3ed}iframe{width:1200px;height:700px;border:1px solid #ccc}.pass{color:green}.fail{color:crimson}li{padding:6px}</style></head><body><h1>Unified progress integration checks</h1><p id="status">Starting…</p><ol id="results"></ol><div id="host"></div><script>
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Unified progress integration checks</title><style>body{font:14px system-ui;margin:25px;background:#f5f3ed}iframe{width:1200px;height:700px;border:1px solid #ccc}.pass{color:green}.fail{color:crimson}li{padding:6px}</style></head><body><h1>Unified progress integration checks</h1><p id="status">Starting…</p><ol id="results"></ol><div id="host"></div><script>
 (async function(){
  const results=document.getElementById('results'),host=document.getElementById('host');let failed=0,passed=0;
  const assert=(value,message)=>{if(!value)throw new Error(message);};

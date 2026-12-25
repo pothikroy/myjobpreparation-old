@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Study UI audit</title><script src="../study-catalog.js"></script><style>body{font:14px system-ui;margin:24px;background:#f5f7fa}iframe{width:1280px;height:850px;border:0;display:block}li{padding:5px}.fail{color:#b91c1c}#host{overflow:auto}</style></head><body><h1>Study UI audit · all pages</h1><p id="status">Starting…</p><ol id="results"></ol><div id="host"></div><script>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Study UI audit</title><script src="../study-catalog.js"></script><style>body{font:14px system-ui;margin:24px;background:#f5f7fa}iframe{width:1280px;height:850px;border:0;display:block}li{padding:5px}.fail{color:#b91c1c}#host{overflow:auto}</style></head><body><h1>Study UI audit · all pages</h1><p id="status">Starting…</p><ol id="results"></ol><div id="host"></div><script>
 (async function(){
  const results=[],host=document.getElementById('host'),list=document.getElementById('results');
  const selector=el=>el.tagName.toLowerCase()+(el.id?'#'+el.id:el.classList.length?'.'+Array.from(el.classList).slice(0,2).join('.'):'');

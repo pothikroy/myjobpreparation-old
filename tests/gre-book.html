@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>GRE book workflow checks</title><style>body{font:14px system-ui;background:#f5f7fa;margin:24px}iframe{width:1250px;height:850px;border:1px solid #dbe4e9}li{padding:5px}.pass{color:#236a43}.fail{color:#a03535}</style></head><body><h1>GRE book workflow checks</h1><p id="status">Running…</p><ol id="results"></ol><iframe id="app-frame" title="GRE test account"></iframe><script>
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>GRE book workflow checks</title><style>body{font:14px system-ui;background:#f5f7fa;margin:24px}iframe{width:1250px;height:850px;border:1px solid #dbe4e9}li{padding:5px}.pass{color:#236a43}.fail{color:#a03535}</style></head><body><h1>GRE book workflow checks</h1><p id="status">Running…</p><ol id="results"></ol><iframe id="app-frame" title="GRE test account"></iframe><script>
 (async()=>{
  const frame=document.getElementById('app-frame'),uid='qa-gre-'+Date.now(),results=[];let win,doc;
  const pause=ms=>new Promise(r=>setTimeout(r,ms)),assert=(x,m)=>{if(!x)throw new Error(m);};
