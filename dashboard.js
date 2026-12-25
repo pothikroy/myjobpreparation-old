@@ -26,8 +26,8 @@
   const shortDate = ts => ts ? new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : 'Not opened yet';
   let summaries = [], category = 'all', view = 'overview', currentModule = null, refreshTimer, pendingBackup;
   const mobileNavigation = matchMedia('(max-width:800px)');
-  let sidebarCollapsed = false;
-  try { sidebarCollapsed = localStorage.getItem('study_sidebar_collapsed') === 'true'; } catch (_) {}
+  let sidebarCollapsed = true;
+  try { sidebarCollapsed = localStorage.getItem('study_sidebar_collapsed') !== 'false'; } catch (_) {}
   function syncNavigation() {
     const open = mobileNavigation.matches ? $('sidebar').classList.contains('open') : !sidebarCollapsed;
     const hidden = view === 'study' || !open;
@@ -75,6 +75,26 @@
     const foot = s.error ? 'Records unavailable' : s.hasData ? `${format(s.attempted)} answers · ${format(s.mastered)} mastered` : 'Unread';
     return `<article class="book cat-${mod.category}" style="--tone:${style.tone};--book-h:${style.height}px"><a class="book-cover" href="${href(mod)}" title="${esc(mod.bn)} — ${esc(mod.en)}"><span class="book-shelfmark">${esc(mod.sectionName || mod.subject)}</span><span class="book-title">${esc(mod.bn)}</span><span class="book-sub">${esc(mod.en)}</span><span class="book-foot">${esc(foot)}</span></a><button class="save-module ${saved ? 'saved' : ''}" data-save="${mod.id}" aria-pressed="${saved}" aria-label="${saved?'Remove bookmark from':'Bookmark'} ${esc(mod.bn)}" title="${saved?'Bookmarked':'Bookmark'}"></button>${s.due ? `<span class="book-due">${format(s.due)} due</span>` : ''}</article>`;
   }
+  // ---- the opening bookcase (case.css) ----
+  const bn = n => format(n).replace(/\d/g,d => '০১২৩৪৫৬৭৮৯'[d]);
+  const short = {1:'বাংলা',2:'English',3:'গণিত',4:'সাধারণ জ্ঞান',5:'প্লেবুক'};
+  let caseWide = null, caseRows = '';
+  function renderCase() {
+    const wide = !mobileNavigation.matches;
+    if (caseWide !== wide) {
+      caseWide = wide;
+      const vol = (b,i) => `<a class="vol" href="learn.html#/${b.v}" style="--deep:${b.deep};--i:${i}" aria-label="খণ্ড ${bn(b.v)}: ${esc(b.bn)}"><span class="hard"></span><span class="leaves"></span><span class="page">${esc(b.bn)}</span><span class="inside"></span><span class="front"><img src="content/media/cover-${b.v}.jpg?v=3" alt=""></span></a>`;
+      const bay = (list,two) => `<div class="bay"><div class="lamps" aria-hidden="true">${'<b></b>'.repeat(9)}</div><div class="vols ${two ? 'two' : ''}">${list.map(b => vol(b,b.v-1)).join('')}</div><div class="board">${list.map(b => `<span class="tag"><a href="learn.html#/${b.v}" tabindex="-1" aria-hidden="true">${short[b.v]}</a></span>`).join('')}</div></div>`;
+      $('case-volumes').innerHTML = wide ? bay(volumes) : bay(volumes.slice(0,3)) + bay(volumes.slice(3),true);
+    }
+    const tools = modules.filter(m => m.role === 'tool' || (wide && m.role === 'archive')), per = wide ? Math.ceil(tools.length/2) : 5, rows = [];
+    for (let i=0;i<tools.length;i+=per) rows.push(tools.slice(i,i+per));
+    const html = rows.map(row => `<div class="bay"><div class="spines">${row.map(m => { const l = look[m.id]; return `<a class="spine" href="${href(m)}" title="${esc(m.bn)} — ${esc(m.en)}" aria-label="${esc(m.bn)}" ${metric(m.id).due ? 'data-due' : ''} style="--tone:${l.tone};--h:${Math.round(l.height*.86)}px"><span>${esc(m.bn.split(/ [—–-] |:/)[0])}</span></a>`; }).join('')}</div><div class="board"></div></div>`).join('');
+    if (html !== caseRows) $('case-spines').innerHTML = caseRows = html;
+  }
+  // A volume opens its cover before its page arrives.
+  document.addEventListener('click',e => { const v = e.target.closest?.('.vol'); if (!v || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return; e.preventDefault(); if (v.classList.contains('opens')) return; v.classList.add('opens'); setTimeout(() => { location.href = v.href; },620); });
+  window.addEventListener('pageshow',e => { if (e.persisted) document.querySelectorAll('.vol.opens').forEach(v => v.classList.remove('opens')); });
   const plain = list => `<section class="shelf"><div class="shelf-row">${list.map(card).join('')}</div></section>`;
   function bookcase(list) {
     return shelves.map(shelf => { const books = list.filter(m => m.role === shelf.id); if (!books.length) return '';
@@ -104,32 +124,31 @@
     const total = summaries.reduce((a,s) => ({attempted:a.attempted+s.attempted,correct:a.correct+s.correct,due:a.due+s.due}),{attempted:0,correct:0,due:0});
     $('stat-active').innerHTML = `${summaries.filter(s => s.hasData || recent[s.id]).length} <small>/ ${modules.length}</small>`;
     $('stat-answers').textContent = format(total.attempted); $('stat-accuracy').textContent = accuracy(total);
-    $('accuracy-detail').textContent = total.attempted ? `${format(total.correct)} correct of ${format(total.attempted)} recorded` : 'Answer questions to begin';
+    $('accuracy-detail').textContent = total.attempted ? `${bn(total.attempted)}টির মধ্যে ${bn(total.correct)}টি সঠিক` : 'প্রশ্নের উত্তর দিলে দেখাবে';
     $('stat-due').textContent = format(total.due); $('review-count').textContent = format(total.due);
     const last = [...modules].sort((a,b) => (recent[b.id] || 0)-(recent[a.id] || 0)).filter(m => recent[m.id]);
     $('continue-button').href = last.length ? href(last[0]) : 'learn.html';
-    $('continue-button').innerHTML = (last.length ? 'Continue studying ' : 'Open the library ') + icon('arrow');
-    $('continue-detail').textContent = last.length ? last[0].bn + ' · ' + shortDate(recent[last[0].id]) : 'Bangla · English · Math · GK · Exam playbooks';
-    $('recent-description').textContent = last.length ? 'Pick up where you left off.' : 'Choose a starting point for today.';
-    $('recent-modules').innerHTML = last.length ? last.slice(0,4).map(card).join('') : volumes.map(volume).join('');
-    $('recent-modules').classList.toggle('volumes',!last.length);
-    const row = (hash,group,name,spines,n) => `<a class="mini-shelf" href="${hash}"><span class="mini-label"><small>${group}</small>${name}</span><span class="mini-spines" aria-hidden="true">${spines.map(([t,h]) => `<i style="--tone:${t};--h:${h}%"></i>`).join('')}</span><b>${n}</b></a>`;
-    $('shelf-summary').innerHTML = row('learn.html','Job exams','Five-book library',volumes.map(b => [b.tone,100]),5) + shelves.filter(shelf => shelf.id !== 'course').map(shelf => { const books = modules.filter(m => m.role === shelf.id); return row('#library/'+shelf.id,shelf.group,shelf.name,books.map(m => [look[m.id].tone,Math.round(look[m.id].height/226*100)]),books.length); }).join('');
+    $('continue-button').innerHTML = (last.length ? 'পড়া চালিয়ে যান ' : 'বই খুলুন ') + icon('arrow');
+    $('continue-detail').textContent = last.length ? last[0].bn : 'বাংলা, English, গণিত, সাধারণ জ্ঞান, প্লেবুক';
+    $('recent-description').textContent = last.length ? 'যেখানে থেমেছিলেন' : 'আজ কোথা থেকে শুরু করবেন?';
+    $('today-line').textContent = new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dhaka'});
+    $('slip-top').innerHTML = total.due ? `<b>${bn(total.due)}</b>আজ দেখার` : 'আজ কিছু বাকি নেই';
+    renderCase();
     const examDays = data.examDate ? Math.ceil((new Date(data.examDate+'T23:59:59+06:00')-Date.now())/86400000) : null;
     $('exam-chip').hidden = examDays === null || examDays < 0;
-    if (examDays !== null && examDays >= 0) $('exam-chip').innerHTML = `<b>${examDays}</b> ${examDays === 1 ? 'day' : 'days'} to your exam`;
+    if (examDays !== null && examDays >= 0) $('exam-chip').innerHTML = `পরীক্ষার আর <b>${bn(examDays)}</b> দিন`;
     const due = [...summaries].filter(s => s.due).sort((a,b) => b.due-a.due);
-    $('review-preview').innerHTML = due.length ? due.slice(0,3).map(s => `<a class="review-item" href="${href(modules.find(m => m.id === s.id))}"><span>${esc(modules.find(m => m.id === s.id).bn)}</span><strong>${format(s.due)} due</strong></a>`).join('') : '<p class="review-empty">No scheduled reviews due right now. Your question and flashcard schedules will appear here as you study.</p>';
+    $('review-preview').innerHTML = due.length ? due.slice(0,3).map(s => `<a class="review-item" href="${href(modules.find(m => m.id === s.id))}"><span>${esc(modules.find(m => m.id === s.id).bn)}</span><strong>${format(s.due)} due</strong></a>`).join('') : '<p class="review-empty">এখন কিছু বাকি নেই। পড়তে থাকলে এখানে রিভিশনের তালিকা আসবে।</p>';
     $('review-grid').innerHTML = due.length ? plain(due.map(s => modules.find(m => m.id === s.id))) : empty('A clear review queue.','No saved review schedules are due. Study a subject to build your revision routine.',true);
     const now = new Date(), chart = [];
     for (let i=6;i>=0;i--) { const date = new Date(now.getTime()-i*86400000), key = day(date); chart.push({date,key,seconds:Object.values(days[key] || {}).reduce((a,b) => a+Number(b || 0),0)}); }
     const seconds = chart.reduce((a,b) => a+b.seconds,0), todayMinutes = Math.floor(chart[6].seconds/60), goal = data.goal || 30;
-    $('today-minutes').innerHTML = format(todayMinutes) + '<span>min</span>';
-    $('daily-goal-label').textContent = 'of your '+goal+' min goal';
+    $('today-minutes').innerHTML = bn(todayMinutes) + '<span>মিনিট</span>';
+    $('daily-goal-label').textContent = 'লক্ষ্য '+bn(goal)+' মিনিট';
     $('goal-circle').style.strokeDashoffset = String(371*(1-Math.min(1,todayMinutes/goal)));
-    $('week-time').textContent = format(seconds/60)+' min'; $('week-days').textContent = chart.filter(d => d.seconds>0).length+' active days';
+    $('week-time').textContent = bn(seconds/60)+' মিনিট'; $('week-days').textContent = bn(chart.filter(d => d.seconds>0).length)+' দিন পড়েছেন';
     const max = Math.max(goal*60,...chart.map(d => d.seconds));
-    $('activity-chart').innerHTML = chart.map(d => `<div class="chart-col" title="${d.key}: ${Math.round(d.seconds/60)} min" aria-label="${d.key}: ${Math.round(d.seconds/60)} minutes"><div class="chart-bar" style="--bar:${Math.max(0,d.seconds/max*95)}%"></div><small>${d.date.toLocaleDateString('en-GB',{weekday:'short',timeZone:'Asia/Dhaka'})}</small></div>`).join('');
+    $('activity-chart').innerHTML = chart.map(d => `<div class="chart-col" title="${d.key}: ${Math.round(d.seconds/60)} min" aria-label="${d.key}: ${Math.round(d.seconds/60)} minutes"><div class="chart-bar" style="--bar:${Math.max(0,d.seconds/max*95)}%"></div><small>${d.date.toLocaleDateString('bn-BD',{weekday:'short',timeZone:'Asia/Dhaka'})}</small></div>`).join('');
     $('progress-table').innerHTML = modules.map(m => { const s = metric(m.id); return `<tr><td><a href="${href(m)}">${esc(m.bn)}</a><small>${esc(m.en)} · ${esc(m.categoryName)}</small></td><td>${s.error ? 'Unavailable' : format(s.attempted)}</td><td>${accuracy(s)}</td><td>${format(s.mastered)}</td><td>${format(s.due)}</td><td>${esc(shortDate(recent[m.id]))}</td></tr>`; }).join('');
   }
   async function refresh() {
@@ -157,7 +176,7 @@
     const studying = target === 'study', mod = studying && modules.find(m => m.id === id);
     if (mod && mod.role === 'hub') { location.replace(mod.path); return; }
     if (studying && !mod) { location.hash = '#library'; toast('That study tool was not found.'); return; }
-    document.documentElement.classList.toggle('studying',studying);
+    document.documentElement.classList.toggle('studying',studying); document.documentElement.classList.toggle('in-case',target === 'overview');
     $('dashboard-view').hidden = studying; $('study-view').hidden = !studying;
     $('breadcrumb').textContent = studying ? mod.categoryName : {overview:'Overview',library:'Study Library',review:'Review Queue',progress:'Progress Record'}[target];
     for (const v of ['overview','library','review','progress']) $(v+'-content').hidden = v !== target;
@@ -189,6 +208,8 @@
   $('account-button').onclick=() => { if (window.AG_OPEN_ACCOUNT) window.AG_OPEN_ACCOUNT(); };
   $('header-account-button').onclick=() => { if (window.AG_OPEN_ACCOUNT) window.AG_OPEN_ACCOUNT(); };
   $('approvals-button').onclick=() => { if (window.AG_OPEN_APPROVALS) window.AG_OPEN_APPROVALS(); };
+  $('goal-drawer').onclick=() => $('settings-button').click();
+  mobileNavigation.addEventListener('change',() => { if (summaries.length) renderCase(); });
   $('settings-button').onclick=() => { const data=StudyStore.hubData(); $('goal-input').value=data.goal || 30; $('exam-input').value=data.examDate || ''; countdown(); $('settings-dialog').showModal(); };
   document.querySelectorAll('[data-close-dialog]').forEach(b => b.onclick=() => b.closest('dialog').close());
   $('exam-input').oninput=countdown;

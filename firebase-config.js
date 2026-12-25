@@ -17,3 +17,8 @@ const FIREBASE_CONFIG = {
 // Only this Gmail address is let in automatically.
 // Everyone else has to request access and wait for your approval.
 const OWNER_EMAIL = "donyroy9@gmail.com";
+
+// Ways to sign in that the front door offers: 'google', 'email', 'phone'.
+// Add one here only after switching it on in the Firebase console
+// (Authentication -> Sign-in method). 'phone' also needs the paid plan.
+const SIGN_IN_WAYS = ['google'];

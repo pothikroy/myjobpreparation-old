@@ -86,6 +86,8 @@
       '.sync-status{font-size:13px;line-height:1.8;color:var(--ui-muted,#526875);margin:0 0 18px;}#ag-home-btn{min-height:46px;font-size:14px;color:var(--ui-accent,#17665d);background:var(--ui-accent-soft,#e5f2ed);border-color:var(--ui-border,#dbe4e9);}',
       '#ag-signout-btn{min-height:46px;font-size:14px;color:#a03535;background:#faeaea;border-color:#edcaca;}#ag-admin-section{border-color:var(--ui-border,#dbe4e9);}#ag-admin-section h4{font-size:15px;color:var(--ui-text,#192f3b);}',
       '.ag-req-row{font-size:14px;border-color:var(--ui-border,#dbe4e9);}.ag-req-row .tm,.ag-req-row .st{font-size:12px;color:var(--ui-muted,#526875);}.ag-req-actions button{min-height:42px;font-size:13px;}',
+      '.ag-register{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0 0 6px;border-radius:9px;background:#7a2331;color:#fdeecb;font-weight:700;font-size:14px;text-decoration:none;}',
+      '.ag-mine{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:14px 0 0;font-size:13px;}.ag-mine a{color:inherit;}.ag-mine button{min-height:40px;padding:0;border:0;background:none;color:#a03535;font:inherit;text-decoration:underline;cursor:pointer;}',
       '#ag-sidebar :focus-visible{outline:3px solid #315f92;outline-offset:3px;}'
     ].join('');
     document.head.appendChild(css);
@@ -94,7 +96,7 @@
     // The two main pages carry the front door in their own HTML, so it shows before any script; other pages get it here.
     if(!document.querySelector('link[href*="gate.css"]')){
       var link = document.createElement('link');
-      link.rel = 'stylesheet'; link.href = new URL('gate.css?v=1', HOME_URL || location.href).href;
+      link.rel = 'stylesheet'; link.href = new URL('gate.css?v=2', HOME_URL || location.href).href;
       document.head.appendChild(link);
       ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0a1519';
       link.onload = link.onerror = function(){ ov.style.background = ''; };
@@ -124,33 +126,168 @@
   function openDoors(overlay){
     overlay.setAttribute('data-state','open');
     setTimeout(function(){ if(overlay.getAttribute('data-state') === 'open') overlay.style.display = 'none'; },
-      matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 640);
+      matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 960);
   }
 
+  var $id = function(id){ return document.getElementById(id); };
+  var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  // Which ways of signing in are shown is set in firebase-config.js. Each one must first be switched on in the Firebase console.
+  var WAYS = window.AG_SIGN_IN_WAYS || (typeof SIGN_IN_WAYS === 'undefined' ? ['google'] : SIGN_IN_WAYS);
+  var EXAMS = ['বিসিএস','ব্যাংক','শিক্ষক নিয়োগ ও নিবন্ধন','অন্যান্য সরকারি চাকরি','এখনো ঠিক করিনি'];
+  // Owner rights need an address Google or a confirmation mail has proved, not only one that was typed.
+  function isOwner(user){ return !!user && user.email === OWNER_EMAIL && user.emailVerified === true; }
+  function proved(user){ return user.emailVerified || !!user.phoneNumber; }
+
+  function why(e){
+    return {
+      'auth/invalid-email':'ইমেইল ঠিকানাটি ঠিক নয়। আবার দেখে লিখুন।',
+      'auth/email-already-in-use':'এই ইমেইলে আগেই অ্যাকাউন্ট আছে। সাইন ইন করুন, অথবা Google দিয়ে চেষ্টা করুন।',
+      'auth/weak-password':'পাসওয়ার্ড আরও বড় দিন, অন্তত ৮ অক্ষর।',
+      'auth/wrong-password':'ইমেইল বা পাসওয়ার্ড মেলেনি।','auth/user-not-found':'ইমেইল বা পাসওয়ার্ড মেলেনি।',
+      'auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড মেলেনি।','auth/invalid-login-credentials':'ইমেইল বা পাসওয়ার্ড মেলেনি।',
+      'auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।',
+      'auth/network-request-failed':'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না।',
+      'auth/operation-not-allowed':'এই উপায়টি এখনো চালু হয়নি। Google দিয়ে সাইন ইন করুন।',
+      'auth/invalid-phone-number':'মোবাইল নম্বরটি ঠিক নয়। ০১ দিয়ে ১১ সংখ্যা লিখুন।',
+      'auth/invalid-verification-code':'কোড মেলেনি। এসএমএসের ৬ সংখ্যার কোডটি লিখুন।',
+      'auth/code-expired':'কোডের মেয়াদ শেষ। নতুন কোড নিন।',
+      'auth/popup-blocked':'ব্রাউজার Google-এর জানালা আটকে দিয়েছে। পপ-আপ চালু করে আবার চাপুন।'
+    }[e && e.code] || 'কাজটি হয়নি: '+(e && e.message || '');
+  }
+  function say(text, good){ var el = $id('ag-say'); if(el){ el.textContent = text || ''; el.className = 'gate-say'+(good ? ' good' : ''); } }
+  // Runs one form action: the button waits, a problem is written on the card.
+  function doing(button, work){
+    if(button.disabled) return; button.disabled = true; say('');
+    Promise.resolve().then(work).catch(function(e){
+      if(e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      say(why(e));
+    }).then(function(){ if(button.isConnected) button.disabled = false; });
+  }
+  // Bangla or English digits, with or without +88, become +8801XXXXXXXXX. Anything else gives ''.
+  function mobile(text){
+    var d = String(text).replace(/[০-৯]/g,function(c){ return '০১২৩৪৫৬৭৮৯'.indexOf(c); }).replace(/[^\d]/g,'').replace(/^(00)?88(?=01)/,'');
+    return /^01[3-9]\d{8}$/.test(d) ? '+88'+d : '';
+  }
+  var FIELD = function(id, label, attrs){ return '<label class="gate-field" for="'+id+'">'+label+'<input id="'+id+'" '+attrs+'></label>'; };
+  var SAY = '<p id="ag-say" class="gate-say" role="alert"></p>';
+
   function showLogin(overlay, auth, provider){
+    var more = WAYS.indexOf('email') > -1 || WAYS.indexOf('phone') > -1;
     card(overlay,
       '<h2>নাম লিখিয়ে ভেতরে আসুন</h2>'+
       '<p>আপনার বই, নোট ও অগ্রগতি এই কার্ডেই জমা থাকে।</p>'+
-      '<div class="gate-row" aria-hidden="true">নাম <span><svg viewBox="0 0 150 30"><path pathLength="1" d="M4 21c6-14 12-15 11-8s-8 11-6 11 7-9 12-9-3 10 2 9 6-10 10-10-4 11 1 10 7-14 11-19-8 20-3 19 8-9 12-9-5 10 0 9 9-10 14-9-4 10 1 9c9-2 20-12 40-13"/></svg></span></div>'+
-      '<button class="ag-primary" id="ag-signin">'+GOOGLE+'Google দিয়ে সাইন ইন</button>');
-    document.getElementById('ag-signin').onclick = function(){
-      auth.signInWithPopup(provider).catch(function(e){ alert('Sign-in failed: '+e.message); });
+      (more ? '' : '<div class="gate-row" aria-hidden="true">নাম <span><svg viewBox="0 0 150 30"><path pathLength="1" d="M4 21c6-14 12-15 11-8s-8 11-6 11 7-9 12-9-3 10 2 9 6-10 10-10-4 11 1 10 7-14 11-19-8 20-3 19 8-9 12-9-5 10 0 9 9-10 14-9-4 10 1 9c9-2 20-12 40-13"/></svg></span></div>')+
+      '<button class="ag-primary" id="ag-signin">'+GOOGLE+'Google দিয়ে সাইন ইন</button>'+
+      (more ? '<div class="gate-or">অথবা</div><div class="gate-ways">'+
+        (WAYS.indexOf('email') > -1 ? '<button class="ag-ghost" id="ag-by-email">ইমেইল দিয়ে</button>' : '')+
+        (WAYS.indexOf('phone') > -1 ? '<button class="ag-ghost" id="ag-by-phone">মোবাইল দিয়ে</button>' : '')+'</div>' : '')+SAY);
+    $id('ag-signin').onclick = function(){ doing(this, function(){ return auth.signInWithPopup(provider); }); };
+    if($id('ag-by-email')) $id('ag-by-email').onclick = function(){ showEmail(overlay, auth, provider, false); };
+    if($id('ag-by-phone')) $id('ag-by-phone').onclick = function(){ showPhone(overlay, auth, provider); };
+  }
+
+  function showEmail(overlay, auth, provider, fresh, typed){
+    card(overlay,
+      '<h2>'+(fresh ? 'নতুন অ্যাকাউন্ট' : 'ইমেইল দিয়ে সাইন ইন')+'</h2><form id="ag-form" novalidate>'+
+      FIELD('ag-email','ইমেইল','type="email" autocomplete="email" inputmode="email" required')+
+      FIELD('ag-pass','পাসওয়ার্ড'+(fresh ? ' (অন্তত ৮ অক্ষর)' : ''),'type="password" autocomplete="'+(fresh ? 'new-password' : 'current-password')+'" required')+
+      SAY+'<button class="ag-primary" type="submit">'+(fresh ? 'অ্যাকাউন্ট খুলুন' : 'সাইন ইন')+'</button></form>'+
+      '<div class="gate-links"><button type="button" id="ag-swap">'+(fresh ? 'আগের অ্যাকাউন্ট আছে' : 'নতুন অ্যাকাউন্ট খুলুন')+'</button>'+
+      (fresh ? '' : '<button type="button" id="ag-forgot">পাসওয়ার্ড ভুলে গেছি</button>')+'<button type="button" id="ag-back">ফিরে যান</button></div>');
+    var email = $id('ag-email'), pass = $id('ag-pass'); email.value = typed || ''; email.focus();
+    $id('ag-form').onsubmit = function(e){
+      e.preventDefault();
+      doing(e.target.querySelector('[type=submit]'), function(){
+        var address = email.value.trim();
+        if(!/^\S+@\S+\.\S+$/.test(address)){ email.focus(); throw {code:'auth/invalid-email'}; }
+        if(fresh && pass.value.length < 8){ pass.focus(); throw {code:'auth/weak-password'}; }
+        if(!pass.value){ pass.focus(); throw {code:'auth/wrong-password'}; }
+        return fresh ? auth.createUserWithEmailAndPassword(address, pass.value).then(function(r){ return r.user.sendEmailVerification(); }) : auth.signInWithEmailAndPassword(address, pass.value);
+      });
+    };
+    $id('ag-swap').onclick = function(){ showEmail(overlay, auth, provider, !fresh, email.value); };
+    $id('ag-back').onclick = function(){ showLogin(overlay, auth, provider); };
+    if($id('ag-forgot')) $id('ag-forgot').onclick = function(){
+      doing(this, function(){
+        if(!/^\S+@\S+\.\S+$/.test(email.value.trim())){ email.focus(); throw {code:'auth/invalid-email'}; }
+        var told = function(){ say('এই ইমেইলে অ্যাকাউন্ট থাকলে নতুন পাসওয়ার্ডের লিংক পাঠানো হয়েছে।', true); };
+        return auth.sendPasswordResetEmail(email.value.trim()).then(told, function(e){ if(e.code === 'auth/user-not-found') told(); else throw e; });
+      });
+    };
+  }
+
+  function showPhone(overlay, auth, provider){
+    var sent = null, robot = null;
+    card(overlay,
+      '<h2>মোবাইল দিয়ে সাইন ইন</h2><form id="ag-form" novalidate>'+
+      FIELD('ag-phone','মোবাইল নম্বর','type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX" required')+
+      '<div id="ag-code-row" hidden>'+FIELD('ag-code','এসএমএসের ৬ সংখ্যার কোড','type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="6"')+'</div><div id="ag-robot"></div>'+
+      SAY+'<button class="ag-primary" type="submit">কোড পাঠান</button></form><div class="gate-links"><button type="button" id="ag-back">ফিরে যান</button></div>');
+    var phone = $id('ag-phone'); phone.focus();
+    $id('ag-back').onclick = function(){ if(robot) robot.clear(); showLogin(overlay, auth, provider); };
+    $id('ag-form').onsubmit = function(e){
+      e.preventDefault(); var button = e.target.querySelector('[type=submit]');
+      doing(button, function(){
+        if(sent) return sent.confirm($id('ag-code').value.replace(/[০-৯]/g,function(c){ return '০১২৩৪৫৬৭৮৯'.indexOf(c); }).trim());
+        var number = mobile(phone.value); if(!number){ phone.focus(); throw {code:'auth/invalid-phone-number'}; }
+        robot = robot || new firebase.auth.RecaptchaVerifier('ag-robot', {size:'invisible'});
+        return auth.signInWithPhoneNumber(number, robot).then(function(r){
+          sent = r; phone.readOnly = true; $id('ag-code-row').hidden = false; $id('ag-code').focus(); button.textContent = 'যাচাই করুন'; say('কোড পাঠানো হয়েছে।', true);
+        });
+      });
+    };
+  }
+
+  // A typed address counts only after its owner has opened the mail.
+  function showVerify(overlay, auth, user, next){
+    card(overlay,
+      '<h2>ইমেইল যাচাই করুন</h2><p><b>'+esc(user.email)+'</b> ঠিকানায় একটি লিংক গেছে। লিংকটি খুলে এখানে ফিরে আসুন। না পেলে স্প্যাম ফোল্ডার দেখুন।</p>'+SAY+
+      '<button class="ag-primary" id="ag-checked">লিংক খুলেছি</button><div class="gate-links"><button type="button" id="ag-again">আবার পাঠান</button><button type="button" id="ag-signout">সাইন আউট</button></div>');
+    $id('ag-checked').onclick = function(){ doing(this, function(){
+      return user.reload().then(function(){ user = auth.currentUser || user; if(!user.emailVerified){ say('এখনো যাচাই হয়নি। ইমেইলের লিংকটি আগে খুলুন।'); return; } return user.getIdToken(true).then(function(){ next(user); }); });
+    }); };
+    $id('ag-again').onclick = function(){ doing(this, function(){ return user.sendEmailVerification().then(function(){ say('আবার পাঠানো হয়েছে।', true); }); }); };
+    $id('ag-signout').onclick = function(){ auth.signOut(); };
+  }
+
+  // Everyone new fills in the same card, whichever way they came.
+  function showDetails(overlay, auth, user, ref, done){
+    card(overlay,
+      '<h2>আপনার পরিচয় দিন</h2><form id="ag-form" novalidate>'+
+      FIELD('ag-name','আপনার নাম','type="text" autocomplete="name" maxlength="80" required')+
+      (user.phoneNumber ? '' : FIELD('ag-phone','মোবাইল নম্বর <i>(না দিলেও চলবে)</i>','type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX"'))+
+      '<label class="gate-field" for="ag-exam">কোন পরীক্ষার প্রস্তুতি<select id="ag-exam">'+EXAMS.map(function(x){ return '<option>'+x+'</option>'; }).join('')+'</select></label>'+
+      '<label class="gate-tick"><input type="checkbox" id="ag-agree"><span>আমার তথ্য <a href="'+new URL('privacy.html', HOME_URL || location.href).href+'" target="_blank" rel="noopener">যেভাবে রাখা হয়</a> তাতে আমি রাজি</span></label>'+
+      SAY+'<button class="ag-primary" type="submit">কার্ড জমা দিন</button></form><div class="gate-links"><button type="button" id="ag-signout">সাইন আউট</button></div>');
+    $id('ag-name').value = user.displayName || ''; $id('ag-name').focus();
+    $id('ag-signout').onclick = function(){ auth.signOut(); };
+    $id('ag-form').onsubmit = function(e){
+      e.preventDefault();
+      doing(e.target.querySelector('[type=submit]'), function(){
+        var name = $id('ag-name').value.trim(), typed = $id('ag-phone') ? $id('ag-phone').value.trim() : '', phone = user.phoneNumber || (typed ? mobile(typed) : '');
+        if(name.length < 2){ $id('ag-name').focus(); say('আপনার নাম লিখুন।'); return; }
+        if(typed && !phone){ $id('ag-phone').focus(); throw {code:'auth/invalid-phone-number'}; }
+        if(!$id('ag-agree').checked){ $id('ag-agree').focus(); say('তথ্য রাখার নিয়মে টিক দিন।'); return; }
+        var now = firebase.firestore.FieldValue.serverTimestamp(), from = (user.providerData && user.providerData[0] || {}).providerId || '';
+        return ref.set({email:user.email || '', phone:phone, name:name, exam:$id('ag-exam').value,
+          method:from === 'phone' ? 'phone' : from === 'password' ? 'email' : 'google', status:'pending', requestedAt:now, consentAt:now}).then(done);
+      });
     };
   }
 
   function showPending(overlay, auth){
     card(overlay,
       '<h2>কার্ড তৈরি হচ্ছে</h2><span class="gate-stamp wait">অনুমোদনের অপেক্ষায়</span>'+
-      '<p>আপনার অ্যাক্সেস রিকোয়েস্ট পাঠানো হয়েছে। সাইট মালিকের অনুমোদনের পর আপনি প্রবেশ করতে পারবেন।</p>'+
-      '<button class="ag-ghost" id="ag-signout">Sign out</button>');
+      '<p>আপনার আবেদন জমা হয়েছে। অনুমোদন হলে এই অ্যাকাউন্ট দিয়েই ভেতরে আসতে পারবেন।</p>'+
+      '<button class="ag-ghost" id="ag-signout">সাইন আউট</button>');
     document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
   }
 
   function showDenied(overlay, auth){
     card(overlay,
       '<h2>প্রবেশ করা গেল না</h2><span class="gate-stamp no">অনুমোদিত নয়</span>'+
-      '<p>আপনার অ্যাক্সেস রিকোয়েস্টটি অনুমোদিত হয়নি।</p>'+
-      '<button class="ag-ghost" id="ag-signout">Sign out</button>');
+      '<p>এই অ্যাকাউন্ট দিয়ে এখন ভেতরে আসা যাবে না।</p>'+
+      '<button class="ag-ghost" id="ag-signout">সাইন আউট</button>');
     document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
   }
 
@@ -175,13 +312,14 @@
       '<div id="ag-sb-head"><b>অ্যাকাউন্ট</b><button id="ag-sb-close">'+ICON_CLOSE+'</button></div>'+
       '<div id="ag-sb-body">'+
         '<div class="ag-acct">'+ICON_USER+
-          '<div><div class="em">'+(user.email||'')+'</div>'+
+          '<div><div class="em">'+esc(user.email || user.phoneNumber)+'</div>'+
           '<div class="role">'+(role==='owner'?'Owner':'Guest')+'</div></div>'+
         '</div>'+
         '<div id="ag-sync-status" class="sync-status">সিঙ্ক করার অপেক্ষায়…</div>'+
         (HOME_URL && !isHomePage() ? '<a id="ag-home-btn" href="'+HOME_URL+'">'+ICON_HOME+' হোমপেজ</a>' : '')+
         '<button id="ag-signout-btn">'+ICON_POWER+' Sign out</button>'+
-        (page.admin && role==='owner' ? '<div id="ag-admin-section"><h4 id="ag-requests-title" tabindex="-1">'+ICON_SHIELD+' Access approvals</h4><div id="ag-admin-list">Loading...</div></div>' : '')+
+        (role==='guest' ? '<p class="ag-mine"><a href="'+new URL('privacy.html', HOME_URL || location.href).href+'">আপনার তথ্য যেভাবে রাখা হয়</a><button type="button" id="ag-erase">আমার তথ্য মুছতে বলুন</button></p>' : '')+
+        (page.admin && role==='owner' ? '<div id="ag-admin-section"><h4 id="ag-requests-title" tabindex="-1">'+ICON_SHIELD+' Access approvals</h4>'+(window.self===window.top ? '<a class="ag-register" href="'+new URL('members.html', HOME_URL || location.href).href+'">সদস্য খাতা খুলুন</a>' : '')+'<div id="ag-admin-list">Loading...</div></div>' : '')+
       '</div>';
     document.body.appendChild(sb);
     if(window.self !== window.top){ tab.style.display = 'none'; }
@@ -212,6 +350,14 @@
       else if(!e.shiftKey && document.activeElement === items[items.length-1]){e.preventDefault();items[0].focus();}
     });
     document.getElementById('ag-signout-btn').onclick = async function(){ await StudyStore.flush(); localStorage.removeItem('ag_owner'); await auth.signOut(); location.reload(); };
+
+    if($id('ag-erase')) $id('ag-erase').onclick = function(){
+      var b = this;
+      if(!confirm('আপনার নাম, যোগাযোগের তথ্য ও পড়ার রেকর্ড মুছতে মালিকের কাছে অনুরোধ যাবে। পাঠাবেন?')) return;
+      b.disabled = true;
+      db.collection('accessRequests').doc(user.uid).set({deleteAskedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+        .then(function(){ b.textContent = 'অনুরোধ পাঠানো হয়েছে'; }, function(){ b.disabled = false; b.textContent = 'পাঠানো যায়নি, আবার চাপুন'; });
+    };
 
     var tabWasDragged = makeTabDraggable(tab);
 
@@ -282,9 +428,9 @@
         var d = doc.data(), row = document.createElement('div');
         row.className = 'ag-req-row';
         var statusColor = d.status==='approved' ? '#7fbf9e' : d.status==='denied' ? '#e08a8a' : '#e0b27a';
-        row.innerHTML = '<div class="em">'+(d.email||doc.id)+'</div>'+
+        row.innerHTML = '<div class="em">'+esc((d.name ? d.name+' · ' : '')+(d.email||d.phone||doc.id))+'</div>'+
           '<div class="tm">'+ICON_CLOCK+' '+formatDuration(d.totalTimeSpent)+' on site</div>'+
-          '<div class="st" style="color:'+statusColor+';">'+d.status+'</div>'+
+          '<div class="st" style="color:'+statusColor+';">'+esc(d.status)+'</div>'+
           '<div class="ag-req-actions"></div>';
         var actions = row.querySelector('.ag-req-actions');
         var mkBtn = function(label, status, bg){
@@ -399,7 +545,7 @@
         watchSharedSync();
         if(role === 'guest') setupTimeTracking(db, user.uid);
         openDoors(overlay);
-        if(typeof window.AG_ON_GRANT === 'function') window.AG_ON_GRANT(db, user.uid);
+        if(typeof window.AG_ON_GRANT === 'function') window.AG_ON_GRANT(db, user.uid, role);
         window.dispatchEvent(new CustomEvent('study-ready', {detail:{uid:user.uid}}));
       }catch(e){
         card(overlay, '<h2>Progress could not load</h2><p id="ag-load-error"></p><button class="ag-primary" id="ag-retry">Retry</button>');
@@ -412,11 +558,11 @@
     // library open from this device while it does. If the check fails, the door closes again.
     // Guests always wait for it, because their approval can be withdrawn.
     var known = page.fast ? localStorage.getItem('ag_owner') : null, letIn = null;
-    if(known) grant({uid:known, email:OWNER_EMAIL}, 'owner', new Promise(function(done){ letIn = done; }));
+    if(known) grant({uid:known, email:OWNER_EMAIL, emailVerified:true}, 'owner', new Promise(function(done){ letIn = done; }));
 
     auth.onAuthStateChanged(function(user){
       if(known){
-        if(user && user.uid === known && user.email === OWNER_EMAIL){ letIn(); return; }
+        if(isOwner(user) && user.uid === known){ letIn(); return; }
         localStorage.removeItem('ag_owner'); location.reload(); return;
       }
 
@@ -425,7 +571,12 @@
         return;
       }
 
-      if(user.email === OWNER_EMAIL){
+      enter(user);
+    });
+
+    function enter(user){
+      if(!proved(user)){ showVerify(overlay, auth, user, enter); return; }
+      if(isOwner(user)){
         localStorage.setItem('ag_owner', user.uid);
         grant(user, 'owner');
         return;
@@ -434,15 +585,7 @@
       var reqRef = db.collection('accessRequests').doc(user.uid);
       reqRef.get().then(function(snap){
         if(!snap.exists){
-          reqRef.set({
-            email: user.email, name: user.displayName || '',
-            status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
-          }).then(function(){ showPending(overlay, auth); })
-            .catch(function(e){
-              render(overlay, '<h2>সমস্যা হয়েছে</h2><p>রিকোয়েস্ট পাঠানো যায়নি: '+(e&&e.message)+'</p>'+
-                '<button class="ag-ghost" id="ag-signout">Sign out</button>');
-              document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
-            });
+          showDetails(overlay, auth, user, reqRef, function(){ showPending(overlay, auth); });
           return;
         }
         var status = snap.data().status;
@@ -450,10 +593,10 @@
         else if(status === 'denied') showDenied(overlay, auth);
         else showPending(overlay, auth);
       }).catch(function(e){
-        render(overlay, '<h2>সমস্যা হয়েছে</h2><p>অ্যাক্সেস চেক করা যায়নি: '+(e&&e.message)+'</p>'+
-          '<button class="ag-ghost" id="ag-signout">Sign out</button>');
+        render(overlay, '<h2>সমস্যা হয়েছে</h2><p>অ্যাক্সেস চেক করা যায়নি: '+esc(e&&e.message)+'</p>'+
+          '<button class="ag-ghost" id="ag-signout">সাইন আউট</button>');
         document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
       });
-    });
+    }
   });
 })();
