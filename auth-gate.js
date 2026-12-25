@@ -113,7 +113,7 @@
     overlay.style.display = 'flex';
     overlay.querySelector('#ag-box').innerHTML = html;
   }
-  function card(overlay, html){ render(overlay, '<div class="gate-card">'+LOCK+'<small>পথিক পাঠাগার · সদস্য কার্ড</small>'+html+'</div>'); }
+  function card(overlay, html){ render(overlay, '<div class="gate-card">'+LOCK+'<small>MathMinistration পাঠাগার · সদস্য কার্ড</small>'+html+'</div>'); }
 
   function showLoading(overlay, msg){
     var line = overlay.querySelector('.gate-load p');

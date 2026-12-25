@@ -178,7 +178,7 @@ async function route(){
  const h=decodeURI(location.hash.replace(/^#\/?/,'')),[a,b,c,d]=h.split('/');const here=h;current=here;
  Reader.leave(a+'/'+b);Quiz.leave(a);document.body.dataset.page=a||'home';
  document.querySelectorAll('[data-nav]').forEach(x=>{const on=x.dataset.nav===(/^\d$/.test(a)||!a?'':a);x.toggleAttribute('aria-current',on);if(on)x.setAttribute('aria-current','page')});
- const show=(html,title)=>{if(current!==here)return;main.innerHTML=html;document.title=(title?title+' · ':'')+'পথিক পাঠাগার';tex(main);scrollTo(0,0);main.focus({preventScroll:true})};
+ const show=(html,title)=>{if(current!==here)return;main.innerHTML=html;document.title=(title?title+' · ':'')+'MathMinistration পাঠাগার';tex(main);scrollTo(0,0);main.focus({preventScroll:true})};
  try{
   if(!a)return show(home());
   if(/^[1-5]$/.test(a)){if(!b||TABS.some(t=>t[0]===b))return show(hub(+a,b),SHORT[a]);if(CH[a+'/'+b])return await Reader.open(a+'/'+b,c,d,()=>current===here);}

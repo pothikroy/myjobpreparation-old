@@ -21,7 +21,7 @@ test('all catalogued modules have unique IDs, existing paths and safe empty summ
     assert.ok(source.includes('progress-store.js?v=19'),mod.id);
     assert.ok(source.includes('cloud-records.js?v=16') && source.indexOf('cloud-records.js')<source.indexOf('progress-store.js'),mod.id+' cloud transport must load before persistence');
     if (mod.role === 'hub') continue; // the library starts on study-ready and has its own reading interface
-    assert.ok(source.includes('study-ui.css?v=14') && source.includes('study-ui.js?v=14'),mod.id+' shared reading interface');
+    assert.ok(source.includes('study-ui.css?v=15') && source.includes('study-ui.js?v=15'),mod.id+' shared reading interface');
     assert.ok(source.includes('text/x-study-script'),mod.id);
     for(const m of source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       assert.ok(/src=|type=/.test(m[1]) || /window.AG_PAGE\s*=/.test(m[2]),'Executable script before hydration: '+mod.id);

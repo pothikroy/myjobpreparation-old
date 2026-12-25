@@ -10,7 +10,7 @@ async function open(id,sec,h,alive){
  // only a chapter that is really on its way shows the opening book
  const wait=setTimeout(()=>{if(alive())L.main.innerHTML=`<div class="reader" style="--tone:${L.TONE[c.v]};--deep:${L.DEEP[c.v]}"><i></i><article class="page"><header class="chead"><span class="no">${L.esc(c.n)}</span><h1>${L.esc(c.t)}</h1></header>${L.opening('বইটি খোলা হচ্ছে…')}<div class="ghostlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div></article></div>`},120);
  let d;try{d=await L.chapter(id)}finally{clearTimeout(wait)}if(!alive())return;
- cur={id,c,d,q:new Map(d.q.map(q=>[q.id,{...q,ch:id}]))};document.title=c.t+' · পথিক পাঠাগার';
+ cur={id,c,d,q:new Map(d.q.map(q=>[q.id,{...q,ch:id}]))};document.title=c.t+' · MathMinistration পাঠাগার';
  const i=L.order.indexOf(c),prev=L.order[i-1],next=L.order[i+1],e=L.exam();
  const toc=`<ol>${c.sec.map(s=>`<li><a href="#/${id}/${s.id}" data-toc="${s.id}">${s.n?`<small>${L.esc(s.n)}</small>`:''}<span>${L.esc(s.t)}</span>${L.stars(L.weight(s,e))}</a></li>`).join('')}</ol>`;
  L.main.innerHTML=`<div id="reader" class="reader" style="--tone:${L.TONE[c.v]};--deep:${L.DEEP[c.v]}">

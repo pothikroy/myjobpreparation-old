@@ -5,23 +5,23 @@
 <meta name="description" content="One library for job exam and academic preparation, with combined progress and revision.">
 <link rel="stylesheet" href="gate.css?v=1"><link rel="preload" as="image" href="assets/bookcase.svg">
 <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-<title>পথিক — Unified Study Dashboard</title>
-<link rel="stylesheet" href="dashboard.css?v=22">
+<title>MathMinistration — Study Dashboard</title><link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+<link rel="stylesheet" href="dashboard.css?v=23">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script src="firebase-config.js?v=14" defer></script><script>window.AG_PAGE={fast:true,id:'index',title:'Unified Study Dashboard',admin:true};</script>
-<script src="study-catalog.js?v=21" defer></script><script src="shared-progress.js?v=20" defer></script><script src="cloud-records.js?v=16" defer></script><script src="progress-merge.js?v=1" defer></script><script src="progress-store.js?v=19" defer></script><script src="auth-gate.js?v=16" defer></script><script src="dashboard.js?v=20" defer></script><script src="signature.js?v=1" defer></script>
+<script src="study-catalog.js?v=21" defer></script><script src="shared-progress.js?v=20" defer></script><script src="cloud-records.js?v=16" defer></script><script src="progress-merge.js?v=1" defer></script><script src="progress-store.js?v=19" defer></script><script src="auth-gate.js?v=17" defer></script><script src="dashboard.js?v=20" defer></script><script src="signature.js?v=1" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;650;700&family=Noto+Sans+Bengali:wght@400;500;600;650;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="study-ui.css?v=14">
-<script src="study-ui.js?v=14" defer></script>
+<link rel="stylesheet" href="study-ui.css?v=15">
+<script src="study-ui.js?v=15" defer></script>
 </head>
 <body>
 <div id="ag-overlay" class="gate"><span class="gate-door l"></span><span class="gate-door r"></span><div id="ag-box"><div class="gate-load" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>পাঠাগারের দরজা খোলা হচ্ছে…</p></div></div></div><a class="skip" href="#main">Skip to content</a>
 <div class="ambient" aria-hidden="true"></div>
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
 <div class="sidebar-header">
-<a href="#overview" class="brand"><img class="brand-photo" src="assets/pothik-avatar.jpg" width="46" height="46" alt=""><span>পথিক<small>STUDY LIBRARY</small></span></a>
+<a href="#overview" class="brand"><img class="brand-photo" src="assets/brand.svg" width="46" height="46" alt=""><span>MathMinistration<small>পথিক রায়</small></span></a>
 <button type="button" class="icon-button sidebar-close" id="sidebar-close" aria-label="Hide sidebar" title="Hide sidebar" aria-controls="sidebar"><span data-icon="close"></span></button>
 </div>
 <div class="sidebar-scroll">
@@ -39,7 +39,7 @@
 <button type="button" class="navigation-backdrop" id="navigation-backdrop" aria-label="Close navigation" hidden></button>
 <div class="page-shell"><header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Show navigation" title="Show navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button><span class="breadcrumb">Library <span>/</span> <b id="breadcrumb">Overview</b></span></div><div class="topbar-right"><span class="sync-pill" id="sync-status" role="status"><i></i>Connecting</span><button class="icon-button" id="settings-button" aria-label="Study goal and exam date" title="Study goal and exam date"><span data-icon="settings"></span></button><button type="button" class="header-action" id="approvals-button" aria-label="Access approvals" title="Access approvals" aria-haspopup="dialog" hidden><span data-icon="shield"></span><span>Approvals</span></button><button type="button" class="header-action" id="header-account-button" aria-label="Account and sign out" title="Account and sign out" aria-haspopup="dialog"><span data-icon="user"></span><span>Account</span></button></div></header>
 <main id="main" tabindex="-1"><section id="dashboard-view">
-<div class="page-heading"><div><div class="eyebrow">Pothik’s Personal Library</div><h1 id="page-title">Preparation, all together.</h1><p id="page-description">এক জায়গায় সব বিষয়, প্রতিদিনের অগ্রগতি।</p></div><span class="today" id="today"></span></div>
+<div class="page-heading"><div><div class="eyebrow">MathMinistration Library</div><h1 id="page-title">Preparation, all together.</h1><p id="page-description">এক জায়গায় সব বিষয়, প্রতিদিনের অগ্রগতি।</p></div><span class="today" id="today"></span></div>
 
 <div id="overview-content" class="desk">
 <section class="hero"><div class="hero-photo" aria-hidden="true"></div><div class="hero-copy"><div class="hero-label">A little progress, every day</div><h2>প্রতিদিন একটু এগিয়ে।</h2><p>Your next chapter starts here. Pick up where you left off, or pull a new book off the shelf.</p><a href="#library" class="button" id="continue-button">Explore study library <span data-icon="arrow"></span></a><small id="continue-detail">BCS · Bank Preparation · TFP</small></div><canvas class="signature hero-signature" data-signature role="img" aria-label="Pothik’s signature" tabindex="0" title="Replay signature"></canvas></section>
@@ -63,7 +63,7 @@
 
 <section id="progress-content" hidden><div class="glass record-banner"><div><h2>Your whole preparation. One record.</h2><p>Original question history, notes, bookmarks and schedules are preserved for every tool.</p></div><div class="button-row"><button class="button" id="export-button"><span data-icon="download"></span>Export all progress</button><button class="button secondary" id="import-button"><span data-icon="upload"></span>Restore backup</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></div><div class="glass table-panel"><div class="section-heading"><div><h2>The ledger</h2><p>Answer counts and accuracy reflect each tool’s available records.</p></div><button class="text-link" id="sync-button"><span data-icon="repeat"></span>Sync now</button></div><div class="table-scroll"><table><thead><tr><th>Study module</th><th>Recorded answers</th><th>Accuracy</th><th>Mastered</th><th>Due</th><th>Last opened</th></tr></thead><tbody id="progress-table"></tbody></table></div></div><p class="metric-note">Tools store different kinds of progress. Latest-answer records count once; cumulative counters retain repeated attempts. Questions, words, topics and flashcards are not treated as a single completion percentage. Study time starts tracking with this unified workspace.</p></section>
 
-<footer class="page-footer"><span>পথিক <i>·</i> Make a little progress, every day.</span><span id="footer-sync">Your records stay with your account.</span></footer>
+<footer class="page-footer"><span>MathMinistration <i>·</i> Make a little progress, every day.</span><span id="footer-sync">Your records stay with your account.</span></footer>
 </section><section id="study-view" hidden><div class="study-toolbar"><a href="#library" class="text-link"><span data-icon="back"></span>Library</a><div><b id="study-title"></b><small id="study-subtitle"></small></div><a id="standalone-link" class="text-link" target="_blank" rel="noopener">Open in new tab <span data-icon="external"></span></a></div><div id="study-frame-host"></div></section></main></div>
 <dialog id="settings-dialog"><form id="settings-form"><div class="dialog-heading"><h2>Make space for study.</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close settings"><span data-icon="close"></span></button></div><p>Set a daily focus goal and your own exam date.</p><label>Daily study goal (minutes)<input type="number" id="goal-input" min="5" max="720" required></label><label>Exam date (optional)<input type="date" id="exam-input"></label><small>The countdown uses your date. No official exam date is assumed.</small><p id="exam-countdown"></p><button class="button" type="submit">Save study settings</button></form></dialog>
 <dialog id="restore-dialog"><div class="dialog-heading"><h2>Restore your progress</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cancel restore"><span data-icon="close"></span></button></div><p id="restore-description"></p><p>The included modules will be replaced by this backup. A backup of your current records will download first.</p><div class="button-row"><button class="button" id="confirm-restore">Back up & restore</button><button class="button secondary" data-close-dialog>Cancel</button></div></dialog><div id="toast" role="status" aria-live="polite"></div>

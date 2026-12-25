@@ -12,7 +12,7 @@ svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-wi
 #ag-tab{display:none!important}
 .ambient{position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url(../assets/pothik-ambient.jpg) center/cover}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;height:var(--top);padding:0 max(16px,calc((100vw - 1180px)/2));background:#0d1e24;color:#eef4f1;border-bottom:1px solid #c9a45c66}
-.brand{display:flex;align-items:center;gap:10px;font:600 21px/1 var(--bn);color:#fbf4e2}.brand img{border-radius:11px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px/1.25 var(--ui);color:#fbf4e2}.brand img{border-radius:9px}.brand span{white-space:nowrap}@media(max-width:480px){.brand{font-size:15px;gap:8px}}.brand small{display:block;font:500 12.5px/1.35 var(--bn);color:#ecd9ab}
 .nav{display:flex;gap:2px;margin-left:auto}.nav a{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:11px;font-weight:550;font-size:14.5px;color:#c9d6d2;white-space:nowrap}.nav a svg{width:17px;height:17px}.nav a:hover{background:#ffffff14}.nav a[aria-current]{color:#ecd9ab;background:#ecd9ab1f}
 .acts{display:flex}.ib{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:11px;background:none;color:inherit;flex-shrink:0}.ib:hover{background:color-mix(in srgb,currentColor 11%,transparent)}.ib[aria-pressed=true]{color:var(--gold)}.ib[aria-pressed=true] svg{fill:currentColor;fill-opacity:.35}
 main{max-width:1180px;margin:auto;padding:22px 16px 90px}body.playing main{padding-bottom:170px}
