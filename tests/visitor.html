@@ -1,0 +1,54 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Reading before sign-in</title><h1>Reading before sign-in</h1><p id="s">Running</p><pre id="o"></pre><iframe id="f" style="width:390px;height:740px;border:0"></iframe>
+<script>
+/* Runs on tests/qa_server.py only: visitor, waiting, denied, approved member and owner. ?w=1280 for a wide page. */
+const F=document.getElementById('f'),W=t=>new Promise(r=>setTimeout(r,t)),T=Date.now(),FREE='1/02-shobdo-gothon',SHUT='4/02-songbidhan';let ok=0,bad=0;F.style.width=(new URL(location).searchParams.get('w')||390)+'px';
+const say=(n,v,x='')=>{v?ok++:bad++;document.getElementById('o').textContent+=n+': '+(v?'PASS':'FAIL '+JSON.stringify(x))+'\n'};
+const until=async f=>{for(let i=0;i<240;i++){try{if(f())return true}catch(_){}await W(50)}return false};
+const w=()=>F.contentWindow,d=()=>F.contentDocument,$=s=>d().querySelector(s),text=()=>$('#view').innerText,state=()=>$('#ag-overlay')?.dataset.state;
+const cloud=()=>JSON.parse(localStorage.__qaCloud||'{}'),mine=u=>Object.keys(cloud()).filter(k=>k.includes(u)),out=u=>sessionStorage.setItem('__qaSignedOut_'+u,'true');
+const open=async(page,u,role='',hash='')=>{F.src='about:blank';await W(60);F.src=`../${page}?qa-user=${u}${role?'&qa-role='+role:''}&n=${Math.random()}${hash}`;await until(()=>w().location.pathname.includes('.html')&&$('#ag-overlay'))};
+const go=async h=>{w().location.hash=h;await W(350)},req=(u,s)=>{const c=cloud();c['/accessRequests/'+u]={email:'x@example.test',status:s};localStorage.__qaCloud=JSON.stringify(c)};
+const sizes=()=>d().documentElement.scrollWidth<=w().innerWidth;
+(async()=>{try{
+ for(const k of Object.keys(localStorage))if(k.startsWith('mjp-visitor-'))localStorage.removeItem(k);localStorage.removeItem('ag_owner');sessionStorage.removeItem('mjp-visitor-from');sessionStorage.removeItem('mjp-visitor-waiting');
+ // ---- visitor
+ let u='vis-'+T;out(u);const before=localStorage.__qaCloud||'';
+ await open('index.html',u);say('The dashboard address leads a visitor to the public page',await until(()=>/learn\.html/.test(w().location.pathname)&&$('#free')&&state()==='open'));
+ say('Five covers load',await until(()=>[...d().querySelectorAll('.tome img')].filter(i=>i.complete&&i.naturalWidth).length===5));
+ say('Three channel links, from the bookcase frame',[...d().querySelectorAll('.vlinks a')].map(a=>new URL(a.href).hostname.replace('www.','')).join()==='youtube.com,facebook.com,instagram.com');
+ say('Five free chapters are listed',d().querySelectorAll('#free li').length===5);say('Fits the page',sizes(),d().documentElement.scrollWidth);
+ say('Says request access, not free for ever',/অ্যাক্সেসের অনুরোধ/.test(text())&&!/চিরকাল|আজীবন/.test(text()));
+ const asked=()=>w().performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/content\/(v\d|bank\/\d|search)\//.test(n)||/content\/search/.test(n));
+ await W(2200);say('No chapter is fetched ahead',asked().length===0,asked());
+ const free=[...d().querySelectorAll('#free a')].map(a=>a.getAttribute('href'));
+ for(const h of free){await go(h);say('Opens in full: '+h,await until(()=>$('#reader .sec')&&$('#reader .vcard')&&d().querySelectorAll('#reader .sec').length>4)&&sizes(),text().slice(0,80));}
+ await go('#/'+FREE);await until(()=>$('#reader .q .opt'));say('Clips are in the free chapter',d().querySelectorAll('#reader .clip').length>0);
+ $('#reader .q .opt').click();say('Inline answer is kept on this device',await until(()=>Object.keys(JSON.parse(localStorage['mjp-visitor-rows']||'{}')).length===1));
+ $('#reader [data-act=start][data-ch]').click();say('Chapter quiz runs',await until(()=>$('#s-q .opt')));$('#s-q .opt').click();await W(200);say('Quiz answer too',Object.keys(JSON.parse(localStorage['mjp-visitor-rows'])).length===2);
+ w().StudyStore&&await w().StudyStore.flush().catch(()=>{});
+ say('Nothing reached the cloud',(localStorage.__qaCloud||'')===before);say('No account key was written',!Object.keys(localStorage).some(k=>k.startsWith('study:'+u)),Object.keys(localStorage).filter(k=>k.includes(u)));
+ await go('#/tests/paper/5~01-bcs~'+w().Lib.CH['5/01-bcs'].sec.find(s=>/সমাধান/.test(s.t)).id);say('A solved paper of a free chapter can be sat',await until(()=>$('[data-act=t-begin]')));
+ await go('#/'+SHUT);const c=w().Lib.CH[SHUT];say('Another chapter shows its title and headings, then the card',c.sec.every(s=>text().includes(s.t))&&text().includes(c.t)&&!!$('.vcard [data-visitor=in]')&&!$('#reader'));say('It fits the page',sizes());
+ say('Its text was not fetched',!asked().some(n=>n.includes('02-songbidhan')),asked());
+ for(const h of['#/tests','#/revise','#/search/x','#/saved','#/syllabus','#/clips','#/tests/new','#/tests/'+(w().Lib.order.flatMap(c=>c.tests||[])[0]?.id||'none'),'#/3','#/signin']){await go(h);say('Closed or public: '+h,!!$('.vcard')&&!$('#reader')&&!$('#t-list')&&!$('.setup'),text().slice(0,60))}
+ w().Lib.S.pref('x',1);$('[data-act=look]').click();$('[data-look="theme:dark"]').click();say('Colours work and stay here',d().documentElement.dataset.theme==='dark'&&!localStorage.studyHub_v1?.includes('"theme":"dark"'));
+ say('No page errors',!w().QA_ERRORS.length,w().QA_ERRORS);
+ // ---- the visitor signs in: request, waiting, denied, approved
+ u='new-'+T;out(u);await open('learn.html',u,'guest','#/'+FREE);await until(()=>$('#reader .q .opt'));$('#reader .q .opt').click();await go('#/'+SHUT);await until(()=>$('.vcard [data-visitor=in]'));$('.vcard [data-visitor=in]').click();
+ say('A newcomer is asked for a name first',await until(()=>$('#ag-form #ag-name'))&&mine(u).length===0,mine(u));$('#ag-name').value='পরীক্ষা পাঠক';$('#ag-agree').click();$('#ag-form [type=submit]').click();
+ say('The card sends one request and shows the waiting stamp',await until(()=>$('.gate-stamp.wait')));say('The request is pending',cloud()['/accessRequests/'+u]?.status==='pending');say('Visitor answers do not follow into the account',mine(u).length===1&&!Object.keys(localStorage).some(k=>k.startsWith('study:'+u)),mine(u));
+ $('#ag-read').click();say('Waiting: free chapters stay readable',await until(()=>state()==='open'&&$('.vcard')&&/অনুমোদনের অপেক্ষায়/.test(text())));say('Waiting: other chapters stay shut',!$('#reader')&&!$('[data-visitor=in]'));
+ await open('index.html',u,'guest','#study/exam-simulator');await until(()=>$('#ag-read'));say('Waiting on the dashboard: same card',!!$('.gate-stamp.wait'));$('#ag-read').click();say('and its button leads to the free chapters',await until(()=>/learn/.test(w().location.pathname)&&$('#free')&&state()==='open'));
+ say('Waiting: nothing more was written',mine(u).length===1,mine(u));
+ req(u,'denied');await open('learn.html',u,'guest');say('Denied: the same message, no way in',await until(()=>$('.gate-stamp.no'))&&state()!=='open'&&!$('#ag-read')&&!w().Visitor.on);
+ req(u,'approved');await open('learn.html',u,'guest','#/'+SHUT);say('Approved: a members\' chapter opens',await until(()=>$('#reader .sec')&&state()==='open')&&!$('.vcard')&&!d().body.classList.contains('visitor'));
+ say('Approved: visitor answers are not in the account',!Object.keys(w().Lib.S.get('rows')).length);w().Lib.answer('q-x',true);await w().StudyStore.flush();say('Approved: own answers reach the account',!!JSON.parse(cloud()['/users/'+u+'/progress/books-hub'].data.jp_lib_rows)['q-x']);
+ await open('index.html',u,'guest');say('Approved: the dashboard opens',await until(()=>state()==='open')&&/index/.test(w().location.pathname));
+ // ---- owner
+ u='own-'+T;out(u);await open('index.html',u);await until(()=>$('.vcard [data-visitor=in]'));$('.vcard [data-visitor=in]').click();
+ say('Owner signs in from the public page and is back on the dashboard',await until(()=>/index\.html/.test(w().location.pathname)&&state()==='open'&&localStorage.ag_owner===u));
+ await open('learn.html',u,'','#/'+SHUT);say('Owner: everything opens at once',await until(()=>$('#reader .sec')&&state()==='open')&&!$('.vcard')&&!w().Visitor.on);say('Owner: menu is whole',w().getComputedStyle($('.nav')).display!=='none'&&!$('.vin'));
+ out(u);await open('learn.html',u);say('Owner signed out elsewhere: the public page',await until(()=>$('#free')&&state()==='open')&&!localStorage.ag_owner);
+ out('t'+T);await open('index.html','t'+T,'','#study/exam-simulator');say('A direct tool address still asks for sign-in',await until(()=>$('#ag-signin')));say('Card asks to request access',/অনুমোদনের পর/.test($('#ag-box').innerText));
+}catch(e){say('Error',false,e.stack)}localStorage.removeItem('ag_owner');document.getElementById('s').textContent=`Complete: ${ok} passed, ${bad} failed`})();
+</script>

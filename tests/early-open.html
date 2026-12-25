@@ -22,8 +22,8 @@ const until=async f=>{for(let i=0;i<200;i++){if(f())return true;await W(50)}retu
  localStorage.__qaDelay='2000';const d=await open('index.html');say('Dashboard opens early ('+d+' ms)',d<1800,d);
  const old=await open('bcs/books/Computer_ICT_Study_System.html');say('An older app still waits for the cloud ('+old+' ms)',old>=3900,old);
  localStorage.removeItem('__qaDelay');
- sessionStorage.setItem('__qaSignedOut_'+U,'true');await open();await until(()=>F.contentDocument?.querySelector('#ag-signin'));
- say('A signed-out owner meets the sign-in card again',!!F.contentDocument.querySelector('#ag-signin')&&!localStorage.ag_owner);sessionStorage.removeItem('__qaSignedOut_'+U);
+ sessionStorage.setItem('__qaSignedOut_'+U,'true');await open();await until(()=>F.contentDocument?.querySelector('.vcard [data-visitor=in]'));
+ say('A signed-out owner meets the public page with its sign-in card',!!F.contentDocument.querySelector('.vcard [data-visitor=in]')&&!localStorage.ag_owner);sessionStorage.removeItem('__qaSignedOut_'+U);
  localStorage.setItem('ag_owner',U);await open('learn.html','&qa-role=guest');await until(()=>F.contentDocument?.querySelector('.gate-stamp,#ag-form'));
  say('Someone else on this device is stopped',!!F.contentDocument.querySelector('.gate-stamp,#ag-form')&&F.contentDocument.querySelector('#ag-overlay').dataset.state!=='open'&&!localStorage.ag_owner);
  localStorage.setItem('__qaOffline','1');localStorage.setItem('ag_owner',U);const off=await open();say('Opens without a connection',off<3000&&!!F.contentWindow.Lib.rows()['q-here'],off);localStorage.removeItem('__qaOffline');

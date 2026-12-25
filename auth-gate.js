@@ -171,16 +171,35 @@
   var FIELD = function(id, label, attrs){ return '<label class="gate-field" for="'+id+'">'+label+'<input id="'+id+'" '+attrs+'></label>'; };
   var SAY = '<p id="ag-say" class="gate-say" role="alert"></p>';
 
+  // Reading before sign-in (library/visitor.js), on the two main pages only. False: show the usual card.
+  function visit(overlay, auth, provider, waiting){
+    var page = window.AG_PAGE || {}, home = page.id === 'index', more = WAYS.length > 1;
+    if(!window.Visitor || (home && !waiting && location.hash.length > 1)) return false;
+    if(Visitor.on) return true;
+    Visitor.open({
+      home: home, waiting: waiting, google: more ? '' : GOOGLE,
+      signIn: function(){
+        if(more){ showLogin(overlay, auth, provider); return; }
+        auth.signInWithPopup(provider).catch(function(e){ if(!/popup-closed|cancelled-popup/.test(e && e.code)) Lib.toast(why(e)); });
+      },
+      open: function(){ openDoors(overlay); },
+      fail: function(){ if(waiting) showPending(overlay, auth); else showLogin(overlay, auth, provider); }
+    });
+    return true;
+  }
+
   function showLogin(overlay, auth, provider){
     var more = WAYS.indexOf('email') > -1 || WAYS.indexOf('phone') > -1;
     card(overlay,
       '<h2>নাম লিখিয়ে ভেতরে আসুন</h2>'+
-      '<p>আপনার বই, নোট ও অগ্রগতি এই কার্ডেই জমা থাকে।</p>'+
+      '<p>সদস্য হলে সাইন ইন করলেই ঢুকবেন। নতুন হলে কার্ড জমা দিন, অনুমোদনের পর ঢুকতে পারবেন।</p>'+
       (more ? '' : '<div class="gate-row" aria-hidden="true">নাম <span><svg viewBox="0 0 150 30"><path pathLength="1" d="M4 21c6-14 12-15 11-8s-8 11-6 11 7-9 12-9-3 10 2 9 6-10 10-10-4 11 1 10 7-14 11-19-8 20-3 19 8-9 12-9-5 10 0 9 9-10 14-9-4 10 1 9c9-2 20-12 40-13"/></svg></span></div>')+
       '<button class="ag-primary" id="ag-signin">'+GOOGLE+'Google দিয়ে সাইন ইন</button>'+
       (more ? '<div class="gate-or">অথবা</div><div class="gate-ways">'+
         (WAYS.indexOf('email') > -1 ? '<button class="ag-ghost" id="ag-by-email">ইমেইল দিয়ে</button>' : '')+
-        (WAYS.indexOf('phone') > -1 ? '<button class="ag-ghost" id="ag-by-phone">মোবাইল দিয়ে</button>' : '')+'</div>' : '')+SAY);
+        (WAYS.indexOf('phone') > -1 ? '<button class="ag-ghost" id="ag-by-phone">মোবাইল দিয়ে</button>' : '')+'</div>' : '')+SAY+
+      (window.Visitor && Visitor.on ? '<div class="gate-links"><button type="button" id="ag-free">ফ্রি অধ্যায়ে ফিরে যান</button></div>' : ''));
+    if($id('ag-free')) $id('ag-free').onclick = function(){ openDoors(overlay); };
     $id('ag-signin').onclick = function(){ doing(this, function(){ return auth.signInWithPopup(provider); }); };
     if($id('ag-by-email')) $id('ag-by-email').onclick = function(){ showEmail(overlay, auth, provider, false); };
     if($id('ag-by-phone')) $id('ag-by-phone').onclick = function(){ showPhone(overlay, auth, provider); };
@@ -275,12 +294,14 @@
     };
   }
 
-  function showPending(overlay, auth){
+  function showPending(overlay, auth, read){
     card(overlay,
       '<h2>কার্ড তৈরি হচ্ছে</h2><span class="gate-stamp wait">অনুমোদনের অপেক্ষায়</span>'+
       '<p>আপনার আবেদন জমা হয়েছে। অনুমোদন হলে এই অ্যাকাউন্ট দিয়েই ভেতরে আসতে পারবেন।</p>'+
+      (read && window.Visitor ? '<button class="ag-primary" id="ag-read" style="margin-bottom:10px">ফ্রি অধ্যায় পড়ুন</button>' : '')+
       '<button class="ag-ghost" id="ag-signout">সাইন আউট</button>');
     document.getElementById('ag-signout').onclick = function(){ auth.signOut(); };
+    if($id('ag-read')) $id('ag-read').onclick = read;
   }
 
   function showDenied(overlay, auth){
@@ -567,9 +588,10 @@
       }
 
       if(!user){
-        showLogin(overlay, auth, provider);
+        if(!visit(overlay, auth, provider, false)) showLogin(overlay, auth, provider);
         return;
       }
+      if(window.Visitor && Visitor.on){ Visitor.leave(); return; }
 
       enter(user);
     });
@@ -582,16 +604,20 @@
         return;
       }
 
+      function pending(){
+        function read(){ visit(overlay, auth, provider, true); }
+        if(window.Visitor && Visitor.wantsIn()) read(); else showPending(overlay, auth, read);
+      }
       var reqRef = db.collection('accessRequests').doc(user.uid);
       reqRef.get().then(function(snap){
         if(!snap.exists){
-          showDetails(overlay, auth, user, reqRef, function(){ showPending(overlay, auth); });
+          showDetails(overlay, auth, user, reqRef, pending);
           return;
         }
         var status = snap.data().status;
         if(status === 'approved') grant(user, 'guest');
         else if(status === 'denied') showDenied(overlay, auth);
-        else showPending(overlay, auth);
+        else pending();
       }).catch(function(e){
         render(overlay, '<h2>সমস্যা হয়েছে</h2><p>অ্যাক্সেস চেক করা যায়নি: '+esc(e&&e.message)+'</p>'+
           '<button class="ag-ghost" id="ag-signout">সাইন আউট</button>');

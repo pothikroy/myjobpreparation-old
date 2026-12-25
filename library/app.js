@@ -14,9 +14,10 @@ LEGEND[3]=LEGEND[4]='বিসিএস ৪৪ = ৪৪তম বিসিএস
 
 /* ---------- saved records (keys belong to module "books-hub") ---------- */
 const INIT={rows:{},cards:{},read:{},notes:{},marks:{},tests:[],run:null,prefs:{}},mem={};
+const own=k=>(window.Visitor?.on?Visitor.KEY:'jp_lib_')+k;    // a visitor's answers stay out of every account
 const S={
- get(k){const s=localStorage.getItem('jp_lib_'+k);if(!mem[k]||mem[k].s!==s){let v;try{v=s?JSON.parse(s):null}catch(_){v=null}mem[k]={s,v:v??structuredClone(INIT[k])}}return mem[k].v},
- put(k,v){const s=JSON.stringify(v);try{localStorage.setItem('jp_lib_'+k,s)}catch(e){toast('এই ডিভাইসে জায়গা শেষ; অগ্রগতি সংরক্ষণ করা গেল না।');throw e}mem[k]={s,v}},
+ get(k){const s=localStorage.getItem(own(k));if(!mem[k]||mem[k].s!==s){let v;try{v=s?JSON.parse(s):null}catch(_){v=null}mem[k]={s,v:v??structuredClone(INIT[k])}}return mem[k].v},
+ put(k,v){const s=JSON.stringify(v);try{localStorage.setItem(own(k),s)}catch(e){toast('এই ডিভাইসে জায়গা শেষ; অগ্রগতি সংরক্ষণ করা গেল না।');throw e}mem[k]={s,v}},
  edit(k,f){const v=structuredClone(S.get(k));const r=f(v);S.put(k,r===undefined?v:r)},
  pref(k,v){if(v===undefined)return S.get('prefs')[k];S.edit('prefs',p=>{p[k]=v})}};
 let legacy={},alias={},ov={s:0};
@@ -68,9 +69,9 @@ let busy=0;
 const near=e=>{const m=e.target.closest?.('a[href^="#/"]')?.getAttribute('href').match(/^#\/([1-5]\/[\w-]+)/);if(m&&CH[m[1]])chapter(m[1]).catch(()=>{})};
 document.addEventListener('pointerdown',near,{passive:true});document.addEventListener('pointerover',near,{passive:true});
 const opening=t=>`<div class="opening" role="status"><span class="obook" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>${esc(t)}</p></div>`;
-const chapter=id=>data(`content/v${id}.json`);
-const bank=id=>IX.bank[id]?data(`content/bank/${id}.json`).catch(()=>[]):Promise.resolve([]);
-const cards=async id=>{const c=CH[id];const[a,b]=await Promise.all([c.nc?data(`content/v${id}.cards.json`).catch(()=>[]):[],IX.bank[id]?.c?data(`content/bank/${id}.cards.json`).catch(()=>[]):[]]);return[...a,...b]};
+const may=id=>window.Visitor?.on?Visitor.may(id):true,chapter=id=>may(id)?data(`content/v${id}.json`):Promise.reject(new Error('members only'));
+const bank=id=>IX.bank[id]&&may(id)?data(`content/bank/${id}.json`).catch(()=>[]):Promise.resolve([]);
+const cards=async id=>{const c=CH[id];if(!may(id))return[];const[a,b]=await Promise.all([c.nc?data(`content/v${id}.cards.json`).catch(()=>[]):[],IX.bank[id]?.c?data(`content/bank/${id}.cards.json`).catch(()=>[]):[]]);return[...a,...b]};
 async function qindex(){if(QI)return QI;const j=await data('content/qindex.json');QI={q:new Map,c:new Map,by:{}};for(const id in j){const[a,b,k]=j[id].map(s=>s?s.split(' '):[]);QI.by[id]={book:a,bank:b,cards:k};for(const x of a)QI.q.set(x,id);for(const x of b)QI.q.set(x,id);for(const x of k)QI.c.set(x,id)}return QI}
 async function questions(ids){const qi=await qindex(),want=new Set(ids),chs=new Set(ids.map(i=>qi.q.get(i)).filter(Boolean)),out=new Map;await Promise.all([...chs].map(async c=>{const need=ids.some(i=>i[0]==='L'&&qi.q.get(i)===c);for(const q of[...(await chapter(c)).q,...(need?await bank(c):[])])if(want.has(q.id))out.set(q.id,{...q,ch:c})}));return ids.map(i=>out.get(i)).filter(Boolean)}
 
@@ -167,9 +168,9 @@ async function searchPage(q=''){
  let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(go,160)};$('#search-form').onsubmit=e=>{e.preventDefault();go()};go()}
 
 /* ---------- appearance ---------- */
-const prefs=()=>({theme:'light',fontSize:18,lineHeight:1.85,...(StudyStore.hubData().reader||{})});
+const prefs=()=>({theme:'light',fontSize:18,lineHeight:1.85,...((window.Visitor?.on?S.pref('reader'):StudyStore.hubData().reader)||{})});
 function look(){const p=prefs(),d=document.documentElement;d.dataset.theme=p.theme==='system'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):p.theme;d.style.setProperty('--fs',Math.max(15,Math.min(26,p.fontSize))+'px');d.style.setProperty('--lh',p.lineHeight)}
-function setLook(k,v){const h=StudyStore.hubData();h.reader={...prefs(),[k]:v};StudyStore.saveHub(h);look();lookPanel()}
+function setLook(k,v){if(window.Visitor?.on)S.pref('reader',{...prefs(),[k]:v});else{const h=StudyStore.hubData();h.reader={...prefs(),[k]:v};StudyStore.saveHub(h)}look();lookPanel()}
 function lookPanel(){const p=prefs();$('#look-body').innerHTML=`<fieldset><legend>রং</legend>${[['light','দিন'],['sepia','কাগজ'],['dark','রাত'],['system','ডিভাইস অনুযায়ী']].map(([k,t])=>`<button class="btn ghost" data-look="theme:${k}" aria-pressed="${p.theme===k}">${t}</button>`).join('')}</fieldset><fieldset><legend>অক্ষরের আকার: ${bn(p.fontSize)}</legend><button class="btn ghost" data-look="fontSize:${p.fontSize-1}">ছোট</button><button class="btn ghost" data-look="fontSize:${p.fontSize+1}">বড়</button></fieldset><fieldset><legend>লাইনের ফাঁক</legend>${[[1.6,'কম'],[1.85,'মাঝারি'],[2.1,'বেশি']].map(([k,t])=>`<button class="btn ghost" data-look="lineHeight:${k}" aria-pressed="${p.lineHeight==k}">${t}</button>`).join('')}</fieldset>`}
 
 /* ---------- router ---------- */
@@ -180,6 +181,7 @@ async function route(){
  document.querySelectorAll('[data-nav]').forEach(x=>{const on=x.dataset.nav===(/^\d$/.test(a)||!a?'':a);x.toggleAttribute('aria-current',on);if(on)x.setAttribute('aria-current','page')});
  const show=(html,title)=>{if(current!==here)return;main.innerHTML=html;document.title=(title?title+' · ':'')+'MathMinistration পাঠাগার';tex(main);scrollTo(0,0);main.focus({preventScroll:true})};
  try{
+  if(window.Visitor?.on){const p=Visitor.page(a,b,c);if(p)return show(p.html,p.title);if(CH[a+'/'+b]){await Reader.open(a+'/'+b,c,d,()=>current===here);if(current===here)Visitor.after();return}}
   if(!a)return show(home());
   if(/^[1-5]$/.test(a)){if(!b||TABS.some(t=>t[0]===b))return show(hub(+a,b),SHORT[a]);if(CH[a+'/'+b])return await Reader.open(a+'/'+b,c,d,()=>current===here);}
   if(a==='tests')return b==='new'?show(Quiz.builder(),'নতুন টেস্ট'):b==='result'?show(await Quiz.result(+c),'ফলাফল'):b?show(await Quiz.start(b,c,d),'টেস্ট'):show(Quiz.tests(),'মডেল টেস্ট');
@@ -215,14 +217,14 @@ async function start(){
   caches.keys?.().then(l=>l.filter(k=>/^jp-books-/.test(k)&&k!==CACHE).forEach(k=>caches.delete(k))).catch(()=>{});
   for(const v of IX.vols)for(const p of v.parts)for(const c of p.ch){c.v=v.v;c.part=p.p;CH[c.id]=c;order.push(c)}
   // older apps' records join as soon as they are read; a slow line does not hold the shelf back
-  const old=loadLegacy().then(()=>1,e=>console.warn(e));const quick=await Promise.race([old,new Promise(r=>setTimeout(r,500))]);
+  const seen=window.Visitor?.on,old=(seen?Promise.resolve():loadLegacy()).then(()=>1,e=>console.warn(e));const quick=await Promise.race([old,new Promise(r=>setTimeout(r,500))]);
   window.addEventListener('hashchange',route);await route();document.body.classList.add('ready');
   if(!quick)old.then(again);
-  setTimeout(ahead,1500);
+  if(!seen)setTimeout(ahead,1500);
  }catch(e){console.error(e);main.innerHTML='<div class="empty"><p>পাঠাগার খোলা গেল না। ইন্টারনেট সংযোগ দেখে পাতাটি আবার খুলুন।</p><button class="btn" onclick="location.reload()">আবার খুলুন</button></div>'}}
 window.Lib={C,S,$,esc,bn,num,ic,EXAMS,SHORT,TONE,DEEP,LEGEND,KIND,rows,answer,markQ,isMark,legacyNote,data,chapter,bank,cards,qindex,questions,toast,tex,figs,fitSoon,bar,crumbs,opening,isRead,secKey,real,vol,chapters,exam,weight,stars,dueIds,wrongIds,route,clip,linkItem,main,get CH(){return CH},get IX(){return IX},get order(){return order},get media(){return media},get RES(){return RES}};
 /* Fresh records from the cloud (another phone, an older app) redraw the lists; a page being read or an exam is left alone. */
 const again=()=>{if(!/^(|[1-5]|[1-5]\/(?!\d).*|revise|saved|syllabus.*|tests)$/.test(current)||CH[current.split('/').slice(0,2).join('/')]||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;const y=scrollY;route().then(()=>scrollTo(0,y))};
 window.addEventListener('study-synced',async e=>{if(!IX)return;const c=e.detail.changed;if(c.some(id=>id!=='books-hub'&&id!=='_hub'))await loadLegacy().catch(()=>{});if(c.some(id=>id!=='_hub')){look();again()}});
-window.addEventListener('study-ready',start,{once:true});
+for(const e of['study-ready','visitor-ready'])window.addEventListener(e,start,{once:true});
 })();

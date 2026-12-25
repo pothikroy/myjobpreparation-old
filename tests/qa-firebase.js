@@ -14,7 +14,7 @@
   const fail=code=>{throw Object.assign(new Error(code),{code});};
   const auth={currentUser:null,onAuthStateChanged(fn){listener=fn;const wait=+localStorage.getItem('__qaDelay')||0;(wait?f=>setTimeout(f,wait):queueMicrotask)(()=>fn(fresh?null:known()));},
     signOut:async()=>{sessionStorage.setItem('__qaSignedOut_'+uid(),'true');if(fresh){person=null;listener(null);}},
-    signInWithPopup:async()=>{if(fresh)return come('google.com',{email:params.get('qa-email')||'new.reader@example.test',emailVerified:true,displayName:'নতুন পাঠক'});sessionStorage.removeItem('__qaSignedOut_'+uid());location.reload();},
+    signInWithPopup:async()=>{if(fresh)return come('google.com',{email:params.get('qa-email')||'new.reader@example.test',emailVerified:true,displayName:'নতুন পাঠক'});sessionStorage.removeItem('__qaSignedOut_'+uid());if(window.Visitor?.on)listener(known());else location.reload();},
     createUserWithEmailAndPassword:async(email)=>email==='used@example.test'?fail('auth/email-already-in-use'):come('password',{email}),
     signInWithEmailAndPassword:async(email,pass)=>pass==='wrong-pass'?fail('auth/invalid-credential'):come('password',{email,emailVerified:true}),
     sendPasswordResetEmail:async()=>{window.QA_RESETS=(window.QA_RESETS||0)+1;},

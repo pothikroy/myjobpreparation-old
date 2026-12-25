@@ -65,6 +65,11 @@ test('the music choice of the clips stays on this device: no progress record hol
  const s=fs.readFileSync(path.join(root,'library/clip-player.js'),'utf8'),key=s.match(/KEY='([^']+)'/)[1],hit=JSON.stringify(catalog,(k,v)=>k==='storage'&&v&&(v.type==='prefix'?key.startsWith(v.prefix):v.keys?.includes(key))?'HIT':v);
  assert.ok(!hit.includes('"HIT"'));assert.ok(!/muted=true;v\.preload|no sound/.test(s));
  const v=f=>['clip-player.js','library.css'].map(n=>fs.readFileSync(path.join(root,f),'utf8').match(new RegExp(n.replace('.','\\.')+'\\?v=(\\d+)'))[1]);assert.deepEqual(v('learn.html'),v('v/index.html'),'both pages load the same player and style')});
+test('reading before sign-in: one real chapter per volume, answers in no progress record',()=>{
+ const free=J('library/free.json').chapters;assert.deepEqual(free.map(i=>i[0]).sort(),['1','2','3','4','5']);for(const i of free)assert.ok(chapters.some(c=>c.id===i),i);
+ const s=fs.readFileSync(path.join(root,'library/visitor.js'),'utf8'),key=s.match(/KEY='([^']+)'/)[1];
+ for(const m of catalog){const x=m.storage||{};assert.ok(x.type!=='prefix'||!key.startsWith(x.prefix)&&!x.prefix.startsWith(key),m.id);assert.ok(!(x.keys||[]).some(k=>k.startsWith(key)),m.id)}
+ assert.ok(!/firestore|collection\(|StudyStore/i.test(s));assert.ok(!/চিরকাল|সবসময় ফ্রি|আজীবন/.test(s),'no promise that it stays free')});
 test('a half or quarter paper adds up exactly',()=>{const b=[30,30,25,25,10,15,15,20,15,15],sum=a=>a.reduce((x,y)=>x+y,0);assert.equal(sum(L.shares(b,.5)),100);assert.equal(sum(L.shares(b,.25)),50);assert.deepEqual(L.shares(b,1),b)});
 test('search text shows symbols, not LaTeX',()=>{for(const v of'12345')assert.ok(!/\\[A-Za-z]/.test(J(`content/search/v${v}.json`).map(x=>x[3]).join(' ')),'v'+v)});
 test('speech text: language runs, sentences and formulas',()=>{
