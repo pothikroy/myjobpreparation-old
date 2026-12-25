@@ -96,3 +96,5 @@
  .mid{height:15px;margin:0 -13px;grid-column:1/-1}.spine{flex-basis:52px;min-width:44px;max-width:none;height:calc(var(--h)*.86)}.spine span{font-size:13px}.spines{row-gap:0}
  .drawers{grid-template-columns:1fr 1fr;padding:10px 9px 16px}.drawer{min-height:88px;padding:11px 6px 32px;font-size:14px}.ledger{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.case *,.lamps b{animation:none!important;transition:none!important}}
+/* a narrow case on a computer or tablet: the middle shelf takes two rows */
+#overview-content{container-type:inline-size}@media(min-width:801px){@container (max-width:930px){.things{grid-template-columns:minmax(208px,1fr) 1.7fr;row-gap:26px}.clock,.slips{width:150px}}}
